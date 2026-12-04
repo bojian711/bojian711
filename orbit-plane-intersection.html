@@ -60,6 +60,7 @@ body{
 .ctl output{font-family:KaTeX_Main,Georgia,serif;color:var(--fg);white-space:nowrap}
 .ctl input{grid-column:1/-1;width:100%;height:24px;min-width:0;accent-color:var(--p2);cursor:pointer}
 .radius-actions{min-width:0}
+.preset-buttons{display:flex;flex-wrap:wrap;gap:5px}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 button{
   background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:7px;
@@ -126,7 +127,7 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
 
   <div class='workspace'>
     <div class='stage'>
-      <div id='statusBadge' class='badge'>红线穿过地心和升、降交点，是两个平面的交线</div>
+      <div id='statusBadge' class='badge'>信号站 A 的正上方射线对准升交点方向</div>
       <canvas id='cv' aria-label='地球、赤道面、卫星圆轨道和交点线的三维示意图'></canvas>
       <div class='scene-footer'>
         <div class='legend' aria-label='图例'>
@@ -165,8 +166,8 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
         </div>
         <div class='ctl'>
           <label for='sRot'>地球自转角 <span class='v c-ray'>α</span></label>
-          <output id='oRot' for='sRot'>322°</output>
-          <input id='sRot' type='range' min='0' max='360' step='1' value='322'>
+          <output id='oRot' for='sRot'>0°</output>
+          <input id='sRot' type='range' min='0' max='360' step='1' value='0'>
         </div>
         <div class='ctl start-ctl'>
           <label for='sSatStart'>卫星初始位置</label>
@@ -175,11 +176,14 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
         </div>
         <div class='ctl radius-ctl'>
           <label for='sRad'>轨道半径</label>
-          <output id='oRad' for='sRad'>2.02 倍地球半径</output>
-          <input id='sRad' type='range' min='1' max='10' step='0.01' value='2.02' aria-describedby='radiusNote'>
+          <output id='oRad' for='sRad'>6.61 倍地球半径</output>
+          <input id='sRad' type='range' min='1' max='10' step='0.01' value='6.61' aria-describedby='radiusNote'>
         </div>
         <div class='radius-actions'>
-          <button id='bSync' type='button' class='sync-target'>定位同步轨道</button>
+          <div class='preset-buttons'>
+            <button id='bSync' type='button' class='sync-target'>同步半径 6.61</button>
+            <button id='bExam' type='button'>四川卷第 6 题</button>
+          </div>
           <p id='syncNotice' class='sync-notice' role='status'></p>
         </div>
         <div class='btns'>
@@ -202,37 +206,39 @@ function $(id){return D.getElementById(id);}
 var cv=$('cv'), ctx=cv.getContext('2d');
 var signalCv=$('signalCv'), signalCtx=signalCv.getContext('2d');
 var signalCursor=$('signalCursor'), signalDot=$('signalDot');
-var signalAxis=$('signalAxis'), signalState=$('signalState'), signalInfo=$('signalInfo');
+var signalState=$('signalState'), signalInfo=$('signalInfo');
 var satPeriod=$('satPeriod'), signalPeriod=$('signalPeriod');
 var sInc=$('sInc'), oInc=$('oInc');
 var sRot=$('sRot'), oRot=$('oRot');
 var sRad=$('sRad'), oRad=$('oRad');
 var sSatStart=$('sSatStart'), oSatStart=$('oSatStart');
-var bPlay=$('bPlay'), bAlign=$('bAlign'), bReset=$('bReset'), bSync=$('bSync');
+var bPlay=$('bPlay'), bAlign=$('bAlign'), bReset=$('bReset'), bSync=$('bSync'), bExam=$('bExam');
 var statusBadge=$('statusBadge'), syncNotice=$('syncNotice'), scaleBar=$('scaleBar');
 
 /* ===== 场景与圆轨道模型 ===== */
 var LW=900, LH=400;
 var PI=Math.PI, TAU=2*PI, DEG=PI/180;
 var R_E=1.0;
-var DEFAULT_ORBIT_RADIUS=2.02;
 // 地球引力参数用 km³/s²，半径用 km，恒星日用 s。
 var EARTH_GM=398600.4418;
 var EARTH_EQUATORIAL_RADIUS=6378.137;
 var SIDEREAL_DAY=86164.09;
-var EARTH_YEAR=365.256*86400;
 var SYNC_RADIUS=Math.cbrt(EARTH_GM*(SIDEREAL_DAY/TAU)**2)/EARTH_EQUATORIAL_RADIUS;
 var SYNC_SLIDER_VALUE=Number(SYNC_RADIUS.toFixed(2));
+// 四川卷第 6 题的相邻峰间隔是 T/2，顺行卫星转速为地球的 3 倍。
+var EXAM_RADIUS=SYNC_RADIUS/3**(2/3);
+var EXAM_SLIDER_VALUE=Number(EXAM_RADIUS.toFixed(2));
 var MIN_EQUATOR_PLANE_RADIUS=3.8;
 var MIN_ORBIT_PLANE_RADIUS=2.72;
 var MIN_STATION_RAY_LENGTH=2.8;
-var DEFAULT_CAMERA_AZIMUTH=56*DEG;
-var DEFAULT_CAMERA_ELEVATION=18*DEG;
+var DEFAULT_CAMERA_AZIMUTH=-8*DEG;
+var DEFAULT_CAMERA_ELEVATION=14*DEG;
+var DEFAULT_INCLINATION=38;
 
 /* ===== 状态（独立声明，默认静止） ===== */
-var orbitRadius=DEFAULT_ORBIT_RADIUS;
-var incDeg=38;
-var stationDeg=322;
+var orbitRadius=SYNC_RADIUS;
+var incDeg=DEFAULT_INCLINATION;
+var stationDeg=0;
 var satStartDeg=0;
 var satDeg=satStartDeg;
 var camPhi=DEFAULT_CAMERA_AZIMUTH;
@@ -241,7 +247,7 @@ var camZoom=1;
 var running=false;
 var tCur=0;
 var lastTs=0;
-var alignTarget=0;
+var alignTarget=180;
 var HALO='#ffffff';
 var signalSeconds=0;
 var signalPlot=null;
@@ -885,13 +891,21 @@ sSatStart.addEventListener('input',function(){
 function setOrbitRadius(){
   arm();
   var selected=Number(sRad.value);
-  orbitRadius=selected===SYNC_SLIDER_VALUE?SYNC_RADIUS:selected;
+  if(selected===SYNC_SLIDER_VALUE) orbitRadius=SYNC_RADIUS;
+  else if(selected===EXAM_SLIDER_VALUE) orbitRadius=EXAM_RADIUS;
+  else orbitRadius=selected;
   refresh();
 }
 
 sRad.addEventListener('input',setOrbitRadius);
 bSync.addEventListener('click',function(){
   sRad.value=String(SYNC_SLIDER_VALUE);
+  setOrbitRadius();
+});
+bExam.addEventListener('click',function(){
+  incDeg=0; stationDeg=0; satStartDeg=0; alignTarget=180;
+  sInc.value='0'; sRot.value='0'; sSatStart.value='0';
+  sRad.value=String(EXAM_SLIDER_VALUE);
   setOrbitRadius();
 });
 bPlay.addEventListener('click',function(){
@@ -912,11 +926,11 @@ bReset.addEventListener('click',function(){
   satStartDeg=0;
   sSatStart.value=String(satStartDeg);
   arm();
-  incDeg=38; stationDeg=322; alignTarget=0;
+  incDeg=DEFAULT_INCLINATION; stationDeg=0; alignTarget=180;
   camPhi=DEFAULT_CAMERA_AZIMUTH; camTheta=DEFAULT_CAMERA_ELEVATION; camZoom=1;
-  sInc.value='38'; sRot.value='322';
-  orbitRadius=DEFAULT_ORBIT_RADIUS;
-  sRad.value=String(orbitRadius);
+  sInc.value=String(incDeg); sRot.value='0';
+  orbitRadius=SYNC_RADIUS;
+  sRad.value=String(SYNC_SLIDER_VALUE);
   refresh();
 });
 
@@ -956,14 +970,14 @@ function createSignalPlot(){
   var half=incDeg*DEG/2;
   var shared=Math.sin(half)**2;
   var difference=(satDeg-stationDeg)*DEG;
+  var syncCenter=(1-shared)*Math.cos(difference);
   var horizon=1/orbitRadius;
   var period=null;
   var repeatKind='mixed';
   if(orbitRadius===1){
     repeatKind='surface';
   } else if(ratio===1){
-    var maxAlignment=(1-shared)*Math.cos(difference)+shared;
-    if(maxAlignment<=horizon){
+    if(syncCenter+shared<=horizon){
       repeatKind='blocked';
     } else if(incDeg===0){
       repeatKind='constant';
@@ -976,7 +990,7 @@ function createSignalPlot(){
     repeatKind='equatorial';
   }
   var duration=period
-    ?Math.max(2.2*orbitPeriod,1.5*period)
+    ?Math.max(2*orbitPeriod,2*period)
     :Math.max(1.25*SIDEREAL_DAY,4*orbitPeriod);
   return {
     radius:orbitRadius,
@@ -991,6 +1005,9 @@ function createSignalPlot(){
     satellitePeriod:orbitPeriod,
     signalPeriod:period,
     repeatKind:repeatKind,
+    syncMinAlignment:syncCenter-shared,
+    syncMaxAlignment:syncCenter+shared,
+    isExam:incDeg===0&&orbitRadius===EXAM_RADIUS,
     duration:duration,
     page:-1,
     samples:[],
@@ -1012,8 +1029,13 @@ function signalPower(plot,alignment){
 
 function periodText(seconds){
   var hours=seconds/3600;
-  var duration=hours>=48?(seconds/86400).toPrecision(3)+' 天':hours.toPrecision(3)+' 小时';
-  return duration+'（'+Number((seconds/EARTH_YEAR).toPrecision(3))+' T）';
+  var duration=hours>=48?(seconds/86400).toPrecision(3)+' 天':hours.toPrecision(4)+' 小时';
+  var multiple=seconds/SIDEREAL_DAY;
+  var symbolic=Number(multiple.toPrecision(3))+' T';
+  if(Math.abs(multiple-1)<1e-10) symbolic='T';
+  else if(Math.abs(multiple-0.5)<1e-10) symbolic='T/2';
+  else if(Math.abs(multiple-1/3)<1e-10) symbolic='T/3';
+  return duration+'（'+symbolic+'）';
 }
 
 function updateSignalLabels(plot){
@@ -1033,7 +1055,14 @@ function updateSignalLabels(plot){
     constant:'卫星相对信号站的位置固定。',
     surface:'贴地极限没有高于地平线的可见时段。'
   }[plot.repeatKind];
-  signalInfo.textContent='T 为地球公转周期，约 365.256 天。地球自转一周约 23 小时 56 分。通视时按距离平方的倒数计算强度，地球遮挡时记为零。'+explanation;
+  if(plot.repeatKind==='inclined-sync'&&plot.syncMinAlignment>plot.horizon){
+    var low=signalPower(plot,plot.syncMinAlignment).toFixed(3);
+    var high=signalPower(plot,plot.syncMaxAlignment).toFixed(3);
+    explanation='全程通视，强度为 '+low+'–'+high+'，每 T/2 重复。';
+  } else if(plot.isExam){
+    explanation='卫星每 T/2 比 A 多转一圈。落到地平线以下时，中断接收。';
+  }
+  signalInfo.textContent='T 为地球自转周期，约 23 小时 56 分。通视时按距离平方的倒数计算强度，地球遮挡时记为零。'+explanation;
 }
 
 function sampleSignalPlot(plot,page){
@@ -1089,16 +1118,12 @@ function paintSignal(plot,page,key){
     chart.fillText(String(value),left-6,y);
   });
 
-  var exponent=Math.floor(Math.log10(plot.duration/EARTH_YEAR));
-  var timeUnit=EARTH_YEAR*10**exponent;
-  signalAxis.innerHTML=exponent===0
-    ?'模拟时间 t（T）':'模拟时间 t（10<sup>'+exponent+'</sup> T）';
   var tickCount=signalWidth<250?2:4;
   chart.textBaseline='top';
   for(var i=0;i<=tickCount;i++){
     var fraction=i/tickCount;
     var x=left+fraction*(right-left);
-    var tick=(page+fraction)*plot.duration/timeUnit;
+    var tick=(page+fraction)*plot.duration/SIDEREAL_DAY;
     chart.strokeStyle=T.graphGrid;
     chart.beginPath(); chart.moveTo(x,top); chart.lineTo(x,bottom+4); chart.stroke();
     chart.textAlign=i===0?'left':i===tickCount?'right':'center';
@@ -1217,7 +1242,7 @@ window.__CORE={
         satellitePeriod:signalPlot.satellitePeriod,
         signalPeriod:signalPlot.signalPeriod,
         repeatKind:signalPlot.repeatKind,
-        yearSeconds:EARTH_YEAR,
+        rotationPeriod:SIDEREAL_DAY,
         samplesAt:function(seconds){return signalPower(signalPlot,signalAlignment(signalPlot,seconds));}
       },
       satPos:orbitPoint(uRad,iRad),
@@ -1226,7 +1251,7 @@ window.__CORE={
   }
 };
 
-bSync.textContent='同步轨道 · '+SYNC_SLIDER_VALUE+' 倍';
+bSync.textContent='同步半径 '+SYNC_SLIDER_VALUE;
 resize();
 refresh();
 requestAnimationFrame(step);
