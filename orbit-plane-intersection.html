@@ -56,7 +56,7 @@ canvas:active{cursor:grabbing}
 .ctl label{font-weight:600;white-space:nowrap}
 .ctl output{font-family:KaTeX_Main,Georgia,serif;color:var(--fg);white-space:nowrap}
 .ctl input{grid-column:1/-1;width:100%;height:24px;min-width:0;accent-color:var(--p2);cursor:pointer}
-.radius-actions{grid-column:1/-1}
+.radius-actions{min-width:0}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 button{
   background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:7px;
@@ -75,7 +75,7 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
   canvas{height:clamp(262px,45vw,343px)}
   .panel{padding:8px 10px}
   .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
-  .btns{align-self:end;justify-content:flex-end}
+  .btns{align-self:start;justify-content:flex-end}
 }
 @media (max-width:550px){
   .wrap{padding:8px 8px 10px}
@@ -86,7 +86,8 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
   canvas{height:clamp(235px,64vw,318px)}
   .scene-footer{padding:5px 8px;gap:4px 10px}
   .row{grid-template-columns:1fr 1fr;gap:4px 10px}
-  .radius-ctl,.btns{grid-column:1/-1;grid-row:auto}
+  .start-ctl,.radius-ctl{grid-template-columns:1fr;gap:0}
+  .radius-actions,.btns{grid-column:1/-1}
   .btns{justify-content:flex-start}
   .rule{font-size:12px;margin-top:6px}
 }
@@ -126,14 +127,19 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
           <output id='oRot' for='sRot'>322°</output>
           <input id='sRot' type='range' min='0' max='360' step='1' value='322'>
         </div>
+        <div class='ctl start-ctl'>
+          <label for='sSatStart'>卫星初始位置</label>
+          <output id='oSatStart' for='sSatStart'>0° · 升交点</output>
+          <input id='sSatStart' type='range' min='0' max='360' step='1' value='0' aria-describedby='satStartNote'>
+        </div>
         <div class='ctl radius-ctl'>
           <label for='sRad'>轨道半径</label>
           <output id='oRad' for='sRad'>2.02 倍地球半径</output>
           <input id='sRad' type='range' min='1' max='10' step='0.01' value='2.02' aria-describedby='radiusNote'>
-          <div class='radius-actions'>
-            <button id='bSync' type='button' class='sync-target'>定位同步轨道</button>
-            <p id='syncNotice' class='sync-notice' role='status'></p>
-          </div>
+        </div>
+        <div class='radius-actions'>
+          <button id='bSync' type='button' class='sync-target'>定位同步轨道</button>
+          <p id='syncNotice' class='sync-notice' role='status'></p>
         </div>
         <div class='btns'>
           <button id='bPlay' type='button' class='on'>开始</button>
@@ -144,7 +150,7 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
     </div>
   </div>
 
-  <p class='rule' id='ruleText'>地球每自转一周，赤道观测站的正上方射线分别对准交点线的两个方向。倾角为 0° 时，两平面重合。<span id='radiusNote'>轨道半径从地心量起，以地球赤道半径为单位。播放时等比例缩短两种运动的周期。</span></p>
+  <p class='rule' id='ruleText'>地球每自转一周，赤道观测站的正上方射线分别对准交点线的两个方向。<span id='satStartNote'>卫星初始位置从升交点沿运行方向量起。倾角为 0° 时，两平面重合，以原升交点方向为角度基准。</span><span id='radiusNote'>轨道半径从地心量起，以地球赤道半径为单位。播放时等比例缩短两种运动的周期。</span></p>
 </div>
 
 <script>
@@ -156,6 +162,7 @@ var cv=$('cv'), ctx=cv.getContext('2d');
 var sInc=$('sInc'), oInc=$('oInc');
 var sRot=$('sRot'), oRot=$('oRot');
 var sRad=$('sRad'), oRad=$('oRad');
+var sSatStart=$('sSatStart'), oSatStart=$('oSatStart');
 var bPlay=$('bPlay'), bAlign=$('bAlign'), bReset=$('bReset'), bSync=$('bSync');
 var statusBadge=$('statusBadge'), syncNotice=$('syncNotice'), scaleBar=$('scaleBar');
 
@@ -179,7 +186,8 @@ var MIN_STATION_RAY_LENGTH=2.8;
 var orbitRadius=DEFAULT_ORBIT_RADIUS;
 var incDeg=38;
 var stationDeg=322;
-var satDeg=52;
+var satStartDeg=0;
+var satDeg=satStartDeg;
 var camPhi=-68*DEG;
 var camTheta=24*DEG;
 var camZoom=1;
@@ -721,13 +729,15 @@ function draw(){
   var stRad=stationDeg*DEG;
   var stScr=drawDot3D([R_E*Math.cos(stRad),R_E*Math.sin(stRad),0],4.8,T.rayColor,rimCol);
 
-  var satScr=drawDot3D(orbitPoint(satDeg*DEG,incRad),5.4,T.orbStroke,rimCol);
-
   var ascScr=null, descScr=null;
-  if(incDeg>0.5){
-    ascScr=drawDot3D([orbitRadius,0,0],5.2,T.nodeLine,rimCol);
-    descScr=drawDot3D([-orbitRadius,0,0],5.2,T.nodeLine,rimCol);
+  var hasNodes=incDeg>0;
+  var atAscendingNode=hasNodes&&satDeg===0;
+  var atDescendingNode=hasNodes&&satDeg===180;
+  if(hasNodes){
+    ascScr=drawDot3D([orbitRadius,0,0],atAscendingNode?8:5.2,T.nodeLine,atAscendingNode?null:rimCol);
+    descScr=drawDot3D([-orbitRadius,0,0],atDescendingNode?8:5.2,T.nodeLine,atDescendingNode?null:rimCol);
   }
+  var satScr=drawDot3D(orbitPoint(satDeg*DEG,incRad),5.4,T.orbStroke,rimCol);
 
   /* 标注文字（先摆静态标签，再摆随自转移动的观测站标签以便自动避让） */
   if(vdot([0,0,1],cam.v)>=0){
@@ -735,12 +745,13 @@ function draw(){
     drawLabelPill([{t:'N',v:true}],nPt[0],nPt[1]-4,T.muted,T,'center',13);
   }
 
-  drawLabelPill(['卫星 ',{t:'S',v:true}],satScr[0]+(satScr[0]>=cx?11:-11),satScr[1]-4,T.orbStroke,T,satScr[0]>=cx?'left':'right',13.5);
+  var satLabel=['卫星 ',{t:'S',v:true}];
+  if(atAscendingNode) satLabel.push(' · 升交点');
+  if(atDescendingNode) satLabel.push(' · 降交点');
+  drawLabelPill(satLabel,satScr[0]+(satScr[0]>=cx?11:-11),satScr[1]-4,T.orbStroke,T,satScr[0]>=cx?'left':'right',13.5);
 
-  if(ascScr&&descScr){
-    drawLabelPill(['升交点'],ascScr[0],ascScr[1]-20,T.nodeLine,T,'center',13);
-    drawLabelPill(['降交点'],descScr[0],descScr[1]-20,T.nodeLine,T,'center',13);
-  }
+  if(ascScr&&!atAscendingNode) drawLabelPill(['升交点'],ascScr[0],ascScr[1]-20,T.nodeLine,T,'center',13);
+  if(descScr&&!atDescendingNode) drawLabelPill(['降交点'],descScr[0],descScr[1]-20,T.nodeLine,T,'center',13);
 
   if(!stScr[3]){
     drawLabelPill([{t:'A',v:true}],stScr[0]+(stScr[0]>=cx?10:-10),stScr[1]+(stScr[1]>=cy?14:-14),T.rayColor,T,stScr[0]>=cx?'left':'right',13);
@@ -752,6 +763,10 @@ function draw(){
 function upd(){
   oInc.textContent=Math.round(incDeg)+'°';
   oRot.textContent=Math.round(stationDeg)+'°';
+  var startLabel=satStartDeg+'°';
+  if(satStartDeg%360===0) startLabel+=incDeg===0?' · 基准方向':' · 升交点';
+  if(satStartDeg===180&&incDeg>0) startLabel+=' · 降交点';
+  if(oSatStart.textContent!==startLabel) oSatStart.textContent=startLabel;
   oRad.textContent=Number(orbitRadius.toFixed(2))+' 倍地球半径';
   var message='';
   if(orbitRadius===SYNC_RADIUS){
@@ -780,6 +795,8 @@ function upd(){
 
 function arm(){
   running=false;
+  satDeg=satStartDeg%360;
+  tCur=0;
   bPlay.textContent='开始';
   bPlay.className='on';
   lastTs=0;
@@ -809,6 +826,12 @@ sRot.addEventListener('input',function(){
   stationDeg=parseFloat(sRot.value);
   refresh();
 });
+sSatStart.addEventListener('input',function(){
+  satStartDeg=Math.round(Number(sSatStart.value));
+  arm();
+  refresh();
+});
+
 function setOrbitRadius(){
   arm();
   var selected=Number(sRad.value);
@@ -836,8 +859,10 @@ bAlign.addEventListener('click',function(){
   refresh();
 });
 bReset.addEventListener('click',function(){
+  satStartDeg=0;
+  sSatStart.value=String(satStartDeg);
   arm();
-  incDeg=38; stationDeg=322; satDeg=52; tCur=0; alignTarget=0;
+  incDeg=38; stationDeg=322; alignTarget=0;
   camPhi=-68*DEG; camTheta=24*DEG; camZoom=1;
   sInc.value='38'; sRot.value='322';
   orbitRadius=DEFAULT_ORBIT_RADIUS;
@@ -912,6 +937,7 @@ window.__CORE={
     return {
       incDeg:incDeg,
       stationDeg:stationDeg,
+      satStartDeg:satStartDeg,
       satDeg:satDeg,
       stationDir:[Math.cos(aRad),Math.sin(aRad),0],
       orbitRadius:orbitRadius,
