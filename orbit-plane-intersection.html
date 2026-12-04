@@ -96,7 +96,7 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
 <div class='wrap'>
   <div class='head'>
     <h1>赤道面、轨道面与交点线</h1>
-    <span class='drag-tip'>拖动画面旋转视角</span>
+    <span class='drag-tip'>拖动旋转 · 滚轮缩放</span>
   </div>
 
   <div class='workspace'>
@@ -182,6 +182,7 @@ var stationDeg=322;
 var satDeg=52;
 var camPhi=-68*DEG;
 var camTheta=24*DEG;
+var camZoom=1;
 var running=false;
 var tCur=0;
 var lastTs=0;
@@ -237,7 +238,7 @@ function makeProjector(cam){
   var cx=LW*0.50;
   var cy=LH*0.5;
   // 近处放大，远处逐步拉远。r/(2.9+0.77r) 递增，轨道仍然随半径变大。
-  var sc=(Math.min(LW,LH)-28)/(2*(2.9+0.77*orbitRadius));
+  var sc=camZoom*(Math.min(LW,LH)-28)/(2*(2.9+0.77*orbitRadius));
   return {
     cx:cx, cy:cy, sc:sc,
     proj:function(p){
@@ -370,6 +371,7 @@ function boxHits(ax0,ay0,ax1,ay1,pad){
 }
 
 function drawLabelPill(parts,x,y,color,T,align,size){
+  if(x<0||x>LW||y<0||y>LH) return;
   var sz=size||13.5, i, w=0, it;
   ctx.save();
   for(i=0;i<parts.length;i++){
@@ -836,7 +838,7 @@ bAlign.addEventListener('click',function(){
 bReset.addEventListener('click',function(){
   arm();
   incDeg=38; stationDeg=322; satDeg=52; tCur=0; alignTarget=0;
-  camPhi=-68*DEG; camTheta=24*DEG;
+  camPhi=-68*DEG; camTheta=24*DEG; camZoom=1;
   sInc.value='38'; sRot.value='322';
   orbitRadius=DEFAULT_ORBIT_RADIUS;
   sRad.value=String(orbitRadius);
@@ -861,6 +863,16 @@ cv.addEventListener('pointerup',function(e){
   if(cv.releasePointerCapture){try{cv.releasePointerCapture(e.pointerId);}catch(_){}}
 });
 cv.addEventListener('pointercancel',function(){dragging=false;});
+cv.addEventListener('wheel',function(e){
+  if(e.ctrlKey||!e.deltaY) return;
+  var unitScale=e.deltaMode===1?16:e.deltaMode===2?LH:1;
+  var nextZoom=Math.max(0.6,Math.min(3,camZoom*Math.exp(-e.deltaY*unitScale*0.0025)));
+  e.preventDefault();
+  if(nextZoom!==camZoom){
+    camZoom=nextZoom;
+    draw();
+  }
+},{passive:false});
 
 /* ===== 动画循环（两种运动共用同一时间缩放） ===== */
 function orbitalSpeedRatio(){
