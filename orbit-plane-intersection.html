@@ -102,7 +102,7 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
 
   <div class='workspace'>
     <div class='stage'>
-      <div id='statusBadge' class='badge'>赤道面与轨道面交于过地心的直线</div>
+      <div id='statusBadge' class='badge'>红线穿过地心和升、降交点，是两个平面的交线</div>
       <canvas id='cv' aria-label='地球、赤道面、卫星圆轨道和交点线的三维示意图'></canvas>
       <div class='scene-footer'>
         <div class='legend' aria-label='图例'>
@@ -177,10 +177,11 @@ var EARTH_EQUATORIAL_RADIUS=6378.137;
 var SIDEREAL_DAY=86164.09;
 var SYNC_RADIUS=Math.cbrt(EARTH_GM*(SIDEREAL_DAY/TAU)**2)/EARTH_EQUATORIAL_RADIUS;
 var SYNC_SLIDER_VALUE=Number(SYNC_RADIUS.toFixed(2));
-var R_EQ=2.7;
-var R_ORB_PLANE=2.35;
-var MIN_NODE_RAY_LENGTH=3.05;
+var MIN_EQUATOR_PLANE_RADIUS=3.8;
+var MIN_ORBIT_PLANE_RADIUS=2.72;
 var MIN_STATION_RAY_LENGTH=2.8;
+var DEFAULT_CAMERA_AZIMUTH=56*DEG;
+var DEFAULT_CAMERA_ELEVATION=18*DEG;
 
 /* ===== 状态（独立声明，默认静止） ===== */
 var orbitRadius=DEFAULT_ORBIT_RADIUS;
@@ -188,8 +189,8 @@ var incDeg=38;
 var stationDeg=322;
 var satStartDeg=0;
 var satDeg=satStartDeg;
-var camPhi=-68*DEG;
-var camTheta=24*DEG;
+var camPhi=DEFAULT_CAMERA_AZIMUTH;
+var camTheta=DEFAULT_CAMERA_ELEVATION;
 var camZoom=1;
 var running=false;
 var tCur=0;
@@ -208,9 +209,9 @@ function theme(){
     earthGrad0:'#2a4d78', earthGrad1:'#183252', earthGrad2:'#0f2036',
     earthRim:'#60a5fa', earthGrid:'rgba(147,197,253,0.20)',
     equatorLine:'#7fa8d4', equatorBack:'rgba(127,168,212,0.35)',
-    eqFill:'rgba(59,130,246,0.18)', eqStroke:'rgba(127,168,212,0.58)',
-    orbFill:'rgba(207,145,121,0.20)', orbStroke:'#cf9179', orbStrokeBack:'rgba(207,145,121,0.38)',
-    nodeLine:'#f87171', nodeDash:'rgba(248,113,113,0.60)', nodeGlow:'rgba(248,113,113,0.34)',
+    eqFill:'rgba(91,145,222,0.23)', eqStroke:'rgba(127,168,212,0.74)',
+    orbFill:'rgba(207,145,121,0.21)', orbPlaneStroke:'rgba(207,145,121,0.55)', orbStroke:'#cf9179', orbStrokeBack:'rgba(207,145,121,0.38)',
+    nodeLine:'#f87171', nodeDash:'rgba(248,113,113,0.76)', nodeGlow:'rgba(248,113,113,0.34)',
     rayColor:'#34d399', rayDash:'rgba(52,211,153,0.58)', rayGlow:'rgba(52,211,153,0.36)',
     axisColor:'rgba(203,213,225,0.72)', angleColor:'#fbbf24', centerDot:'#f8fafc'
   }:{
@@ -219,9 +220,9 @@ function theme(){
     earthGrad0:'#eff6ff', earthGrad1:'#dbeafe', earthGrad2:'#bfdbfe',
     earthRim:'#3a6ea5', earthGrid:'rgba(58,110,165,0.20)',
     equatorLine:'#3a6ea5', equatorBack:'rgba(58,110,165,0.32)',
-    eqFill:'rgba(59,130,246,0.13)', eqStroke:'rgba(58,110,165,0.55)',
-    orbFill:'rgba(163,86,60,0.16)', orbStroke:'#a3563c', orbStrokeBack:'rgba(163,86,60,0.35)',
-    nodeLine:'#dc2626', nodeDash:'rgba(220,38,38,0.55)', nodeGlow:'rgba(220,38,38,0.24)',
+    eqFill:'rgba(95,151,217,0.19)', eqStroke:'rgba(58,110,165,0.67)',
+    orbFill:'rgba(163,86,60,0.16)', orbPlaneStroke:'rgba(163,86,60,0.43)', orbStroke:'#a3563c', orbStrokeBack:'rgba(163,86,60,0.35)',
+    nodeLine:'#dc2626', nodeDash:'rgba(220,38,38,0.68)', nodeGlow:'rgba(220,38,38,0.24)',
     rayColor:'#2d8a5b', rayDash:'rgba(45,138,91,0.55)', rayGlow:'rgba(45,138,91,0.28)',
     axisColor:'rgba(71,85,105,0.75)', angleColor:'#b45309', centerDot:'#334155'
   };
@@ -242,11 +243,12 @@ function getCamera(){
   };
 }
 
-function makeProjector(cam){
+function makeProjector(cam,nodeLength){
   var cx=LW*0.50;
   var cy=LH*0.5;
-  // 近处放大，远处逐步拉远。r/(2.9+0.77r) 递增，轨道仍然随半径变大。
-  var sc=camZoom*(Math.min(LW,LH)-28)/(2*(2.9+0.77*orbitRadius));
+  // 自动取景留出两平面和交点线的边缘，滚轮可再调整缩放。
+  var viewRadius=Math.max(2.9+0.77*orbitRadius,nodeLength+0.1);
+  var sc=camZoom*(Math.min(LW,LH)-28)/(2*viewRadius);
   return {
     cx:cx, cy:cy, sc:sc,
     proj:function(p){
@@ -428,7 +430,7 @@ function drawLabelPill(parts,x,y,color,T,align,size){
 }
 
 /* ===== 场景绘制 ===== */
-function drawEarth(proj,cx,cy,sc,T){
+function drawEarth(proj,cx,cy,sc,T,nodeLength){
   var rPx=R_E*sc;
   ctx.save();
   var earthFill=T.earthGrad1;
@@ -495,8 +497,9 @@ function drawEarth(proj,cx,cy,sc,T){
   ctx.setLineDash([]);
 
   drawSeg3D(proj,[0,0,-R_E],[0,0,R_E],T.axisColor,1.1,[3,3],false);
-  if(incDeg>0.5){
-    drawSeg3D(proj,[-R_E,0,0],[R_E,0,0],T.nodeDash,1.8,[4,3],false);
+  if(incDeg>0){
+    // 只在球体轮廓内显示被挡住的交点线，球前部分在随后绘制为实线。
+    drawSeg3D(proj,[-nodeLength,0,0],[nodeLength,0,0],T.nodeDash,2.0,[5,4],false);
   }
 
   var stRad=stationDeg*DEG;
@@ -571,7 +574,7 @@ function orbitPoint(angle,incRad){
   return [orbitRadius*Math.cos(angle),distance*Math.cos(incRad),distance*Math.sin(incRad)];
 }
 
-function drawLayeredPlanes(proj,cam,T,incRad,nodeLength,rayLength,frontOnly){
+function drawLayeredPlanes(proj,cam,T,incRad,extent,frontOnly){
   var e1=[1,0,0];
   var eEq2=[0,1,0];
   var eOrb2=[0,Math.cos(incRad),Math.sin(incRad)];
@@ -587,7 +590,7 @@ function drawLayeredPlanes(proj,cam,T,incRad,nodeLength,rayLength,frontOnly){
     if(side==='posY'&&stSin<0) return;
     if(side==='negY'&&stSin>=0) return;
     if(frontOnly&&stDepth<0) return;
-    var p0=vscale(stDir,R_E), p1=vscale(stDir,rayLength);
+    var p0=vscale(stDir,R_E), p1=vscale(stDir,extent.stationRay);
     if(aligned) drawSeg3D(proj,p0,p1,T.rayGlow,8.5,[],false);
     drawSeg3D(proj,p0,p1,T.rayColor,2.7,[],true,9.5);
   }
@@ -596,44 +599,31 @@ function drawLayeredPlanes(proj,cam,T,incRad,nodeLength,rayLength,frontOnly){
     var a0=side==='posY'?0:PI;
     var a1=side==='posY'?PI:TAU;
     var e2=kind==='eq'?eEq2:eOrb2;
-    var rOut=kind==='eq'?R_EQ:Math.max(R_ORB_PLANE,orbitRadius);
-    var fill=kind==='eq'?T.eqFill:T.orbFill;
-    var stroke=kind==='eq'?T.eqStroke:null;
-    var segs, i;
-
-    if(!frontOnly){
-      drawAnnulusWedge(proj,e1,e2,R_E,rOut,a0,a1,fill,stroke);
-    } else {
-      segs=splitByDepth(a0,a1,e1,e2,cam.v);
-      for(i=0;i<segs.length;i++){
-        if(segs[i].front) drawAnnulusWedge(proj,e1,e2,R_E,rOut,segs[i].a0,segs[i].a1,fill,stroke);
+    var equatorial=kind==='eq';
+    var rOut=equatorial?extent.equatorial:extent.orbital;
+    var fill=equatorial?T.eqFill:T.orbFill;
+    var stroke=equatorial?T.eqStroke:T.orbPlaneStroke;
+    var segs=frontOnly?splitByDepth(a0,a1,e1,e2,cam.v):[{a0:a0,a1:a1,front:true}];
+    for(var i=0;i<segs.length;i++){
+      var span=segs[i];
+      if(!span.front) continue;
+      if(equatorial||incDeg>0){
+        drawAnnulusWedge(proj,e1,e2,R_E,rOut,span.a0,span.a1,fill,stroke);
       }
+      if(!equatorial) drawArc3D(proj,e1,e2,orbitRadius,span.a0,span.a1,T.orbStroke,2.3,[]);
     }
 
-    if(kind==='orb'){
-      if(!frontOnly){
-        drawArc3D(proj,e1,e2,orbitRadius,a0,a1,T.orbStroke,2.3,[]);
-      } else {
-        segs=splitByDepth(a0,a1,e1,e2,cam.v);
-        for(i=0;i<segs.length;i++){
-          if(segs[i].front) drawArc3D(proj,e1,e2,orbitRadius,segs[i].a0,segs[i].a1,T.orbStroke,2.3,[]);
-        }
-      }
-    }
-
-    if(kind==='eq') drawStationRay(side);
+    if(equatorial&&!aligned) drawStationRay(side);
   }
 
   function drawNodeRays(){
-    if(incDeg<=0.5) return;
-    var dPos=vdot([1,0,0],cam.v), dNeg=-dPos;
-    if(!frontOnly||dPos>=0){
-      if(aligned&&stDir[0]>0) drawSeg3D(proj,[R_E,0,0],[nodeLength,0,0],T.nodeGlow,8.5,[],false);
-      drawSeg3D(proj,[R_E,0,0],[nodeLength,0,0],T.nodeLine,2.8,[],true,9);
-    }
-    if(!frontOnly||dNeg>=0){
-      if(aligned&&stDir[0]<0) drawSeg3D(proj,[-R_E,0,0],[-nodeLength,0,0],T.nodeGlow,8.5,[],false);
-      drawSeg3D(proj,[-R_E,0,0],[-nodeLength,0,0],T.nodeLine,2.8,[],true,9);
+    if(incDeg===0) return;
+    for(var direction of [-1,1]){
+      if(frontOnly&&direction*cam.v[0]<0) continue;
+      var start=[direction*R_E,0,0], end=[direction*extent.nodeLine,0,0];
+      var overlaps=aligned&&direction*stDir[0]>0;
+      if(overlaps) drawSeg3D(proj,start,end,T.nodeGlow,8.5,[],false);
+      drawSeg3D(proj,start,end,T.nodeLine,overlaps?5.4:3.2,[],true,9);
     }
   }
 
@@ -642,7 +632,7 @@ function drawLayeredPlanes(proj,cam,T,incRad,nodeLength,rayLength,frontOnly){
   var frontSide=vy>=0?'posY':'negY';
 
   function drawSidePair(side){
-    if(incDeg<=0.5){ drawHalf('eq',side); drawHalf('orb',side); return; }
+    if(incDeg===0){ drawHalf('eq',side); drawHalf('orb',side); return; }
     if(side==='posY'){
       if(vz>=0){ drawHalf('eq',side); drawHalf('orb',side); }
       else { drawHalf('orb',side); drawHalf('eq',side); }
@@ -653,8 +643,9 @@ function drawLayeredPlanes(proj,cam,T,incRad,nodeLength,rayLength,frontOnly){
   }
 
   drawSidePair(backSide);
-  drawNodeRays();
   drawSidePair(frontSide);
+  drawNodeRays();
+  if(aligned) drawStationRay(stSin<0?'negY':'posY');
 }
 
 function draw(){
@@ -666,19 +657,24 @@ function draw(){
   ctx.clearRect(0,0,LW,LH);
 
   var cam=getCamera();
-  var P=makeProjector(cam);
+  var equatorialRadius=Math.max(MIN_EQUATOR_PLANE_RADIUS,orbitRadius+0.58);
+  var extent={
+    equatorial:equatorialRadius,
+    orbital:Math.max(MIN_ORBIT_PLANE_RADIUS,orbitRadius+0.18),
+    nodeLine:equatorialRadius+0.21,
+    stationRay:Math.max(MIN_STATION_RAY_LENGTH,orbitRadius+0.25)
+  };
+  var P=makeProjector(cam,extent.nodeLine);
   var proj=P.proj, cx=P.cx, cy=P.cy, sc=P.sc;
   var scaleWidth=Math.round(sc*10)/10+'px';
   if(scaleBar.style.width!==scaleWidth) scaleBar.style.width=scaleWidth;
   var incRad=incDeg*DEG;
-  var nodeLength=Math.max(MIN_NODE_RAY_LENGTH,orbitRadius+0.45);
-  var rayLength=Math.max(MIN_STATION_RAY_LENGTH,orbitRadius+0.25);
 
   /* Pass 1: 完整无接缝半环（球外严格排序） */
-  drawLayeredPlanes(proj,cam,T,incRad,nodeLength,rayLength,false);
+  drawLayeredPlanes(proj,cam,T,incRad,extent,false);
 
   /* Pass 2: 地球球体（遮挡球后部分，内含虚线地轴/交点线/半径） */
-  drawEarth(proj,cx,cy,sc,T);
+  drawEarth(proj,cx,cy,sc,T,extent.nodeLine);
 
   /* 地球背面被遮挡的轨道虚线提示 */
   var e1=[1,0,0], eOrb2=[0,Math.cos(incRad),Math.sin(incRad)];
@@ -697,7 +693,7 @@ function draw(){
   ctx.beginPath();
   ctx.arc(cx,cy,R_E*sc+0.4,0,TAU);
   ctx.clip();
-  drawLayeredPlanes(proj,cam,T,incRad,nodeLength,rayLength,true);
+  drawLayeredPlanes(proj,cam,T,incRad,extent,true);
   ctx.restore();
 
   drawPolarAxis(proj,cam,T);
@@ -789,7 +785,7 @@ function upd(){
     var action=isNodeAligned()?'对准':'接近';
     statusBadge.textContent='观测站正上方射线'+action+direction;
   } else {
-    statusBadge.textContent='赤道面与轨道面交于过地心的直线';
+    statusBadge.textContent='红线穿过地心和升、降交点，是两个平面的交线';
   }
 }
 
@@ -863,7 +859,7 @@ bReset.addEventListener('click',function(){
   sSatStart.value=String(satStartDeg);
   arm();
   incDeg=38; stationDeg=322; alignTarget=0;
-  camPhi=-68*DEG; camTheta=24*DEG; camZoom=1;
+  camPhi=DEFAULT_CAMERA_AZIMUTH; camTheta=DEFAULT_CAMERA_ELEVATION; camZoom=1;
   sInc.value='38'; sRot.value='322';
   orbitRadius=DEFAULT_ORBIT_RADIUS;
   sRad.value=String(orbitRadius);
