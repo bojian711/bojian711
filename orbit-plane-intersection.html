@@ -14,13 +14,13 @@
   color-scheme:light dark;
   --bg:#ffffff; --panel:#f5f6f8; --fg:#23262b; --muted:#6b7078; --line:#dcdee3;
   --p1:#a3563c; --p2:#3a6ea5; --p3:#2d8a5b; --red:#dc2626; --btn:#eceff3;
-  --badge-bg:rgba(255,255,255,0.90);
+  --sync-bg:#e8f4ec; --sync-fg:#20523a;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#17181c; --panel:#212329; --fg:#e6e6e6; --muted:#9aa0a8; --line:#3a3d45;
     --p1:#cf9179; --p2:#7fa8d4; --p3:#34d399; --red:#f87171; --btn:#2c2f37;
-    --badge-bg:rgba(24,27,34,0.88);
+    --sync-bg:#20352c; --sync-fg:#a9dfbd;
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -34,53 +34,61 @@ body{
 }
 .v{font-family:KaTeX_Math,Georgia,serif;font-style:italic}
 .n{font-family:KaTeX_Main,Georgia,serif}
-.wrap{width:100%;max-width:920px;margin:0 auto;padding:10px 12px 14px}
-.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;padding:2px 2px 8px}
-.head h1{font-size:clamp(17px,2.6vw,21px);font-weight:700;letter-spacing:.01em}
-.head .sub{font-size:clamp(12px,1.8vw,13px);color:var(--muted)}
-.stage{position:relative;width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
-canvas{display:block;width:100%;height:420px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:14px 16px 12px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-bottom:10px}
+.head h1{font-size:clamp(19px,2.6vw,25px);font-weight:700}
+.drag-tip{font-size:12px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:14px;align-items:start}
+.stage{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.badge{min-height:32px;padding:7px 12px 0;font-size:12.5px;color:var(--muted)}
+canvas{display:block;width:100%;height:clamp(362px,41vw,464px);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas:active{cursor:grabbing}
-.badge{
-  display:table; margin:6px 8px 0;
-  padding:3px 9px; border-radius:6px; font-size:12.5px; font-weight:600;
-  border:1px solid var(--line); background:var(--badge-bg); color:var(--fg);
-}
-.drag-tip{
-  pointer-events:none; position:absolute; bottom:6px; right:10px;
-  font-size:11.5px; color:var(--muted); opacity:.8;
-}
-.panel{background:var(--panel);border-radius:10px;padding:10px 13px 11px;margin-top:8px}
-.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.ctl{display:flex;align-items:center;gap:8px;font-size:13px;flex:1 1 198px}
-.ctl label{white-space:nowrap;color:var(--muted)}
-.ctl output{font-family:KaTeX_Main,Georgia,serif;min-width:44px;text-align:right;color:var(--fg);white-space:nowrap}
-#oRad{min-width:103px}
-input[type=range]{flex:1;accent-color:var(--p2);min-width:64px;cursor:pointer}
-.btns{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.scene-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;
+  padding:8px 11px 9px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px}
+.key,.scale{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sw-line{width:14px;height:2px;border-radius:2px}
+.sw-plane{width:13px;height:9px;border-radius:2px}
+#scaleBar{display:inline-block;height:6px;border:1px solid var(--muted);border-top:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.row{display:grid;gap:9px}
+.ctl{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;font-size:13px}
+.ctl label{font-weight:600;white-space:nowrap}
+.ctl output{font-family:KaTeX_Main,Georgia,serif;color:var(--fg);white-space:nowrap}
+.ctl input{grid-column:1/-1;width:100%;height:24px;min-width:0;accent-color:var(--p2);cursor:pointer}
+.radius-actions{grid-column:1/-1}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 button{
-  background:var(--btn); color:var(--fg); border:1px solid var(--line);
-  border-radius:7px; padding:5px 12px; font-size:13px; cursor:pointer;
+  background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:7px;
+  padding:5px 9px;font:inherit;font-size:12.5px;cursor:pointer
 }
-button:hover{opacity:.88}
+button:hover{filter:brightness(.95)}
 button:disabled{opacity:.5;cursor:default}
-button.on{background:var(--p2);color:#fff;border-color:var(--p2)}
-.legend{
-  display:flex; flex-wrap:wrap; gap:6px 18px;
-  margin-top:8px; padding-top:8px; border-top:1px solid var(--line);
-  font-size:12.5px; color:var(--muted);
-}
-.key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.sw-line{display:inline-block;width:15px;height:2.5px;border-radius:2px}
-.sw-plane{display:inline-block;width:14px;height:10px;border-radius:2px}
-.rule{margin-top:7px;padding-top:7px;border-top:1px solid var(--line);font-size:13px;line-height:1.65;color:var(--fg)}
+button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
+.sync-target{color:var(--sync-fg);background:var(--sync-bg);border-color:transparent;font-weight:600}
+.sync-notice:not(:empty){margin-top:5px;padding:6px 8px;border-radius:6px;background:var(--sync-bg);color:var(--sync-fg);font-size:12px}
+.rule{margin-top:9px;color:var(--muted);font-size:12.5px;line-height:1.55}
 .c-ray{color:var(--p3);font-weight:700}
-.c-eq{color:var(--p2);font-weight:700}
 .c-orb{color:var(--p1);font-weight:700}
-.c-node{color:var(--red);font-weight:700}
-@media (max-width:600px){
-  .wrap{padding:8px 8px 12px}
-  .badge{font-size:11.5px;max-width:calc(100% - 20px)}
+@media (max-width:819px){
+  .workspace{grid-template-columns:minmax(0,1fr);gap:9px}
+  canvas{height:clamp(262px,45vw,343px)}
+  .panel{padding:8px 10px}
+  .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+  .btns{align-self:end;justify-content:flex-end}
+}
+@media (max-width:550px){
+  .wrap{padding:8px 8px 10px}
+  .head{margin-bottom:6px}
+  .head h1{font-size:19px}
+  .head .drag-tip{font-size:11px}
+  .badge{min-height:26px;padding:5px 8px 0;font-size:11.5px}
+  canvas{height:clamp(235px,64vw,318px)}
+  .scene-footer{padding:5px 8px;gap:4px 10px}
+  .row{grid-template-columns:1fr 1fr;gap:4px 10px}
+  .radius-ctl,.btns{grid-column:1/-1;grid-row:auto}
+  .btns{justify-content:flex-start}
+  .rule{font-size:12px;margin-top:6px}
 }
 </style>
 </head>
@@ -88,50 +96,55 @@ button.on{background:var(--p2);color:#fff;border-color:var(--p2)}
 <div class='wrap'>
   <div class='head'>
     <h1>赤道面、轨道面与交点线</h1>
-    <span class='sub'>观测站正上方（射线） · 赤道面（赤道所在的平面） · 卫星轨道（平面） · 两平面交线</span>
+    <span class='drag-tip'>拖动画面旋转视角</span>
   </div>
 
-  <div class='stage'>
-    <div id='statusBadge' class='badge'>两平面交于过地心的交点线（地球外部为两条反向射线）</div>
-    <canvas id='cv'></canvas>
-    <div class='drag-tip'>拖动画面可旋转三维视角</div>
-  </div>
-
-  <div class='panel'>
-    <div class='row'>
-      <div class='ctl'>
-        <label for='sInc'>轨道倾角 <span class='v c-orb'>i</span></label>
-        <input id='sInc' type='range' min='0' max='68' step='1' value='38'>
-        <output id='oInc'>38°</output>
-      </div>
-      <div class='ctl'>
-        <label for='sRot'>地球自转角 <span class='v c-ray'>α</span></label>
-        <input id='sRot' type='range' min='0' max='360' step='1' value='322'>
-        <output id='oRot'>322°</output>
-      </div>
-      <div class='ctl'>
-        <label for='sRad'>轨道半径</label>
-        <input id='sRad' type='range' min='1' max='10' step='0.01' value='2.02' aria-describedby='radiusNote'>
-        <output id='oRad' for='sRad'>2.02 倍地球半径</output>
-      </div>
-      <div class='btns'>
-        <button id='bPlay' type='button' class='on'>开始</button>
-        <button id='bAlign' type='button'>对齐交点线</button>
-        <button id='bReset' type='button'>复位</button>
+  <div class='workspace'>
+    <div class='stage'>
+      <div id='statusBadge' class='badge'>赤道面与轨道面交于过地心的直线</div>
+      <canvas id='cv' aria-label='地球、赤道面、卫星圆轨道和交点线的三维示意图'></canvas>
+      <div class='scene-footer'>
+        <div class='legend' aria-label='图例'>
+          <span class='key'><span class='sw-plane' style='background:rgba(59,130,246,.22);border:1px solid var(--p2)'></span>赤道面</span>
+          <span class='key'><span class='sw-plane' style='background:rgba(192,122,62,.24);border:1px solid var(--p1)'></span>卫星轨道面</span>
+          <span class='key'><span class='sw-line' style='background:var(--red)'></span>交点线</span>
+          <span class='key'><span class='sw-line' style='background:var(--p3)'></span>观测站 A 的正上方射线</span>
+        </div>
+        <span class='scale'><span id='scaleBar' aria-hidden='true'></span>1 个地球半径</span>
       </div>
     </div>
 
-    <div class='legend'>
-      <span class='key'><span class='sw-line' style='background:var(--p3)'></span>观测站正上方（射线）</span>
-      <span class='key'><span class='sw-plane' style='background:rgba(59,130,246,.22);border:1px solid var(--p2)'></span>赤道面</span>
-      <span class='key'><span class='sw-plane' style='background:rgba(192,122,62,.24);border:1px solid var(--p1)'></span>卫星轨道面</span>
-      <span class='key'><span class='sw-line' style='background:var(--red)'></span>两平面交线（交点线）</span>
-    </div>
-
-    <div class='rule' id='ruleText'>
-      <span class='c-eq'>赤道面</span>与倾斜的<span class='c-orb'>卫星轨道面</span>都经过地心 <span class='v'>O</span>，交线是过地心的<span class='c-node'>交点线</span>（地球外部为指向升交点、降交点的两条反向射线）；地球每自转一周，赤道观测站的<span class='c-ray'>正上方射线</span>分别对准交点线的两个方向。当 <span class='v'>i</span> = <span class='n'>0°</span> 时两平面重合。<span id='radiusNote'>轨道半径从地心量起。播放时的转速为演示设定。</span>
+    <div class='panel' aria-label='演示控件'>
+      <div class='row'>
+        <div class='ctl'>
+          <label for='sInc'>轨道倾角 <span class='v c-orb'>i</span></label>
+          <output id='oInc' for='sInc'>38°</output>
+          <input id='sInc' type='range' min='0' max='68' step='1' value='38'>
+        </div>
+        <div class='ctl'>
+          <label for='sRot'>地球自转角 <span class='v c-ray'>α</span></label>
+          <output id='oRot' for='sRot'>322°</output>
+          <input id='sRot' type='range' min='0' max='360' step='1' value='322'>
+        </div>
+        <div class='ctl radius-ctl'>
+          <label for='sRad'>轨道半径</label>
+          <output id='oRad' for='sRad'>2.02 倍地球半径</output>
+          <input id='sRad' type='range' min='1' max='10' step='0.01' value='2.02' aria-describedby='radiusNote'>
+          <div class='radius-actions'>
+            <button id='bSync' type='button' class='sync-target'>定位同步轨道</button>
+            <p id='syncNotice' class='sync-notice' role='status'></p>
+          </div>
+        </div>
+        <div class='btns'>
+          <button id='bPlay' type='button' class='on'>开始</button>
+          <button id='bAlign' type='button'>对齐交点线</button>
+          <button id='bReset' type='button'>复位</button>
+        </div>
+      </div>
     </div>
   </div>
+
+  <p class='rule' id='ruleText'>地球每自转一周，赤道观测站的正上方射线分别对准交点线的两个方向。倾角为 0° 时，两平面重合。<span id='radiusNote'>轨道半径从地心量起，以地球赤道半径为单位。播放时等比例缩短两种运动的周期。</span></p>
 </div>
 
 <script>
@@ -143,19 +156,24 @@ var cv=$('cv'), ctx=cv.getContext('2d');
 var sInc=$('sInc'), oInc=$('oInc');
 var sRot=$('sRot'), oRot=$('oRot');
 var sRad=$('sRad'), oRad=$('oRad');
-var bPlay=$('bPlay'), bAlign=$('bAlign'), bReset=$('bReset');
-var statusBadge=$('statusBadge');
+var bPlay=$('bPlay'), bAlign=$('bAlign'), bReset=$('bReset'), bSync=$('bSync');
+var statusBadge=$('statusBadge'), syncNotice=$('syncNotice'), scaleBar=$('scaleBar');
 
-/* ===== 常量（固定逻辑画布与几何比例尺） ===== */
-var LW=900, LH=396;
+/* ===== 场景与圆轨道模型 ===== */
+var LW=900, LH=400;
 var PI=Math.PI, TAU=2*PI, DEG=PI/180;
 var R_E=1.0;
 var DEFAULT_ORBIT_RADIUS=2.02;
-var MAX_ORBIT_RADIUS=10;
-var R_EQ=4.55;
-var R_ORB_PLANE=3.85;
-var MIN_NODE_RAY_LENGTH=5.05;
-var MIN_STATION_RAY_LENGTH=4.65;
+// 地球引力参数用 km³/s²，半径用 km，恒星日用 s。
+var EARTH_GM=398600.4418;
+var EARTH_EQUATORIAL_RADIUS=6378.137;
+var SIDEREAL_DAY=86164.09;
+var SYNC_RADIUS=Math.cbrt(EARTH_GM*(SIDEREAL_DAY/TAU)**2)/EARTH_EQUATORIAL_RADIUS;
+var SYNC_SLIDER_VALUE=Number(SYNC_RADIUS.toFixed(2));
+var R_EQ=2.7;
+var R_ORB_PLANE=2.35;
+var MIN_NODE_RAY_LENGTH=3.05;
+var MIN_STATION_RAY_LENGTH=2.8;
 
 /* ===== 状态（独立声明，默认静止） ===== */
 var orbitRadius=DEFAULT_ORBIT_RADIUS;
@@ -218,8 +236,8 @@ function getCamera(){
 function makeProjector(cam){
   var cx=LW*0.50;
   var cy=LH*0.5;
-  // 固定比例尺，最大轨道和箭头在任意视角下都留有边距。
-  var sc=(LH-36)/(2*(MAX_ORBIT_RADIUS+0.45));
+  // 近处放大，远处逐步拉远。r/(2.9+0.77r) 递增，轨道仍然随半径变大。
+  var sc=(Math.min(LW,LH)-28)/(2*(2.9+0.77*orbitRadius));
   return {
     cx:cx, cy:cy, sc:sc,
     proj:function(p){
@@ -640,6 +658,8 @@ function draw(){
   var cam=getCamera();
   var P=makeProjector(cam);
   var proj=P.proj, cx=P.cx, cy=P.cy, sc=P.sc;
+  var scaleWidth=Math.round(sc*10)/10+'px';
+  if(scaleBar.style.width!==scaleWidth) scaleBar.style.width=scaleWidth;
   var incRad=incDeg*DEG;
   var nodeLength=Math.max(MIN_NODE_RAY_LENGTH,orbitRadius+0.45);
   var rayLength=Math.max(MIN_STATION_RAY_LENGTH,orbitRadius+0.25);
@@ -710,32 +730,18 @@ function draw(){
   /* 标注文字（先摆静态标签，再摆随自转移动的观测站标签以便自动避让） */
   if(vdot([0,0,1],cam.v)>=0){
     var nPt=proj([0,0,1.56]);
-    drawLabelPill(['北极 ',{t:'N',v:true}],nPt[0],nPt[1]-4,T.muted,T,'center',13);
+    drawLabelPill([{t:'N',v:true}],nPt[0],nPt[1]-4,T.muted,T,'center',13);
   }
 
   drawLabelPill(['卫星 ',{t:'S',v:true}],satScr[0]+(satScr[0]>=cx?11:-11),satScr[1]-4,T.orbStroke,T,satScr[0]>=cx?'left':'right',13.5);
 
-  var eqPt=proj([-2.95,-3.16,0]);
-  drawLabelPill(['赤道面'],eqPt[0],eqPt[1],T.equatorLine,T,'center',13.5);
-
-  var uOrbLbl=136*DEG;
-  var orbPlaneLabelRadius=Math.max(R_ORB_PLANE,orbitRadius)+0.15;
-  var orbPt=proj(vscale(vadd(vscale(e1,Math.cos(uOrbLbl)),vscale(eOrb2,Math.sin(uOrbLbl))),orbPlaneLabelRadius));
-  drawLabelPill(['卫星轨道面'],orbPt[0],orbPt[1]-6,T.orbStroke,T,'center',13.5);
-
-  if(incDeg>0.5&&ascScr&&descScr){
-    drawLabelPill(['升交点'],ascScr[0],ascScr[1]-20,T.nodeLine,T,'center',13.5);
-    drawLabelPill(['降交点'],descScr[0],descScr[1]-20,T.nodeLine,T,'center',13.5);
-    var ntPt=proj([-nodeLength-0.10,0,0]);
-    drawLabelPill(['交点线'],ntPt[0]-6,ntPt[1]+16,T.nodeLine,T,'right',13.5);
+  if(ascScr&&descScr){
+    drawLabelPill(['升交点'],ascScr[0],ascScr[1]-20,T.nodeLine,T,'center',13);
+    drawLabelPill(['降交点'],descScr[0],descScr[1]-20,T.nodeLine,T,'center',13);
   }
 
-  var pRayTip=vscale([Math.cos(stRad),Math.sin(stRad),0],rayLength+0.16);
-  var rPt=proj(pRayTip);
-  drawLabelPill(['观测站正上方（射线）'],rPt[0]+(rPt[0]>=cx?6:-6),rPt[1]+(rPt[1]>cy?10:-10),T.rayColor,T,rPt[0]>=cx?'left':'right',13.5);
-
   if(!stScr[3]){
-    drawLabelPill(['观测站 ',{t:'A',v:true}],stScr[0]+(stScr[0]>=cx?10:-10),stScr[1]+(stScr[1]>=cy?14:-14),T.rayColor,T,stScr[0]>=cx?'left':'right',13);
+    drawLabelPill([{t:'A',v:true}],stScr[0]+(stScr[0]>=cx?10:-10),stScr[1]+(stScr[1]>=cy?14:-14),T.rayColor,T,stScr[0]>=cx?'left':'right',13);
   }
 
   ctx.restore();
@@ -745,9 +751,16 @@ function upd(){
   oInc.textContent=Math.round(incDeg)+'°';
   oRot.textContent=Math.round(stationDeg)+'°';
   oRad.textContent=Number(orbitRadius.toFixed(2))+' 倍地球半径';
+  var message='';
+  if(orbitRadius===SYNC_RADIUS){
+    message='已达地球同步圆轨道。周期约 23 小时 56 分。'+(incDeg===0
+      ?'卫星相对地面静止。'
+      :'倾斜轨道的星下点会移动。');
+  }
+  if(syncNotice.textContent!==message) syncNotice.textContent=message;
   bAlign.disabled=incDeg===0;
   if(incDeg===0){
-    statusBadge.textContent='倾角 i = 0°：两平面重合，射线始终在轨道面内';
+    statusBadge.textContent='倾角为 0°，两平面重合，射线始终在轨道面内';
     return;
   }
 
@@ -759,7 +772,7 @@ function upd(){
     var action=isNodeAligned()?'对准':'接近';
     statusBadge.textContent='观测站正上方射线'+action+direction;
   } else {
-    statusBadge.textContent='两平面交于过地心的交点线（地球外部为两条反向射线）';
+    statusBadge.textContent='赤道面与轨道面交于过地心的直线';
   }
 }
 
@@ -774,14 +787,13 @@ function refresh(){ upd(); draw(); }
 
 /* ===== 画布自适应 DPR ===== */
 function resize(){
-  var r=cv.getBoundingClientRect();
-  var w=Math.max(320,r.width||860);
+  var rect=cv.getBoundingClientRect();
+  LW=Math.round(rect.width)||900;
+  LH=Math.round(rect.height)||400;
   var ss=Math.max(window.devicePixelRatio||1,2);
-  var h=Math.round(LH*w/LW);
-  cv.style.height=h+'px';
-  cv.width=Math.round(w*ss);
-  cv.height=Math.round(h*ss);
-  ctx.setTransform(cv.width/LW,0,0,cv.height/LH,0,0);
+  var pixelWidth=Math.round(LW*ss), pixelHeight=Math.round(LH*ss);
+  if(cv.width!==pixelWidth) cv.width=pixelWidth;
+  if(cv.height!==pixelHeight) cv.height=pixelHeight;
 }
 
 /* ===== 交互事件 ===== */
@@ -795,10 +807,17 @@ sRot.addEventListener('input',function(){
   stationDeg=parseFloat(sRot.value);
   refresh();
 });
-sRad.addEventListener('input',function(){
+function setOrbitRadius(){
   arm();
-  orbitRadius=Number(sRad.value);
+  var selected=Number(sRad.value);
+  orbitRadius=selected===SYNC_SLIDER_VALUE?SYNC_RADIUS:selected;
   refresh();
+}
+
+sRad.addEventListener('input',setOrbitRadius);
+bSync.addEventListener('click',function(){
+  sRad.value=String(SYNC_SLIDER_VALUE);
+  setOrbitRadius();
 });
 bPlay.addEventListener('click',function(){
   running=!running;
@@ -843,15 +862,21 @@ cv.addEventListener('pointerup',function(e){
 });
 cv.addEventListener('pointercancel',function(){dragging=false;});
 
-/* ===== 动画循环（约 12 秒自转一圈） ===== */
+/* ===== 动画循环（两种运动共用同一时间缩放） ===== */
+function orbitalSpeedRatio(){
+  return (SYNC_RADIUS/orbitRadius)**1.5;
+}
+
 function step(ts){
   if(running){
     if(!lastTs) lastTs=ts;
     var dt=Math.min(0.05,(ts-lastTs)/1000);
     lastTs=ts;
     tCur+=dt;
-    stationDeg=(stationDeg+30*dt)%360;
-    satDeg=(satDeg+90*dt)%360;
+    var ratio=orbitalSpeedRatio();
+    var earthSpeed=Math.min(30,120/ratio);
+    stationDeg=(stationDeg+earthSpeed*dt)%360;
+    satDeg=(satDeg+earthSpeed*ratio*dt)%360;
     sRot.value=String(Math.round(stationDeg));
     refresh();
   }
@@ -878,12 +903,15 @@ window.__CORE={
       satDeg:satDeg,
       stationDir:[Math.cos(aRad),Math.sin(aRad),0],
       orbitRadius:orbitRadius,
+      synchronousRadius:SYNC_RADIUS,
+      orbitalSpeedRatio:orbitalSpeedRatio(),
       satPos:orbitPoint(uRad,iRad),
       nodeLineDir:incDeg>0.5?[1,0,0]:null
     };
   }
 };
 
+bSync.textContent='同步轨道 · '+SYNC_SLIDER_VALUE+' 倍';
 resize();
 refresh();
 requestAnimationFrame(step);
