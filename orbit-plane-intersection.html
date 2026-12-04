@@ -16,6 +16,7 @@
   --p1:#a3563c; --p2:#3a6ea5; --p3:#2d8a5b; --red:#dc2626; --btn:#eceff3;
   --sync-bg:#e8f4ec; --sync-fg:#20523a;
   --signal:#277a70; --sat-time:#9d552c; --signal-time:#62519a;
+  --sight:#5d4c96; --occulted:#ae4f3b; --tangent:#8d520d;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -23,6 +24,7 @@
     --p1:#cf9179; --p2:#7fa8d4; --p3:#34d399; --red:#f87171; --btn:#2c2f37;
     --sync-bg:#20352c; --sync-fg:#a9dfbd;
     --signal:#75c9b7; --sat-time:#e0a279; --signal-time:#c0a9ed;
+    --sight:#c3a9f4; --occulted:#ff9c85; --tangent:#f5c25d;
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -43,7 +45,10 @@ body{
 .workspace{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,1fr) 232px;
   grid-template-areas:'scene signal controls';gap:12px;align-items:start}
 .stage{grid-area:scene;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.badge{min-height:32px;padding:7px 12px 0;font-size:12.5px;color:var(--muted)}
+.scene-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;padding:6px 10px 0}
+.badge{font-size:12.5px;color:var(--muted);min-width:0}
+.horizon-toggle{white-space:nowrap;padding:3px 7px}
+.horizon-toggle[aria-expanded='true']{color:var(--sight);border-color:var(--sight)}
 #cv{display:block;width:100%;height:clamp(362px,41vw,464px);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #cv:active{cursor:grabbing}
 .scene-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;
@@ -70,7 +75,15 @@ button:disabled{opacity:.5;cursor:default}
 button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
 .sync-target{color:var(--sync-fg);background:var(--sync-bg);border-color:transparent;font-weight:600}
 .sync-notice:not(:empty){margin-top:5px;padding:6px 8px;border-radius:6px;background:var(--sync-bg);color:var(--sync-fg);font-size:12px}
-.signal-panel{grid-area:signal;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 10px 10px}
+.observations{grid-area:signal;min-width:0;display:grid;gap:9px}
+.signal-panel,.horizon-panel{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px}
+.horizon-title{font-size:14px;font-weight:700}
+.horizon-readout{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--sight)}
+.horizon-readout.blocked{color:var(--occulted)}
+.horizon-readout.tangent{color:var(--tangent)}
+#horizonCv{display:block;width:100%;height:164px}
+.horizon-caption{font-size:11.5px;color:var(--muted);line-height:1.45}
+#bGrazing{margin-top:5px}
 .signal-title{font-size:15px;font-weight:700}
 .signal-state{font-size:12px;color:var(--signal);min-height:21px;font-variant-numeric:tabular-nums}
 .signal-unit{font-size:11.5px;color:var(--muted)}
@@ -93,20 +106,23 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
 .c-orb{color:var(--p1);font-weight:700}
 @media (max-width:959px){
   .workspace{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:'scene signal' 'controls controls';gap:9px}
+  .workspace.horizon-view{grid-template-areas:'scene signal' 'controls signal'}
+  .horizon-view .start-ctl,.horizon-view .radius-ctl{grid-template-columns:1fr;gap:0}
   #cv{height:clamp(262px,45vw,350px)}
   .panel{padding:8px 10px}
   .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
   .btns{align-self:start;justify-content:flex-end}
 }
 @media (max-width:649px){
-  .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:'scene' 'controls' 'signal'}
+  .workspace,.workspace.horizon-view{grid-template-columns:minmax(0,1fr);grid-template-areas:'scene' 'controls' 'signal'}
 }
 @media (max-width:550px){
   .wrap{padding:8px 8px 10px}
   .head{margin-bottom:6px}
   .head h1{font-size:19px}
   .head .drag-tip{font-size:11px}
-  .badge{min-height:26px;padding:5px 8px 0;font-size:11.5px}
+  .scene-head{padding:4px 8px 0}
+  .badge{font-size:11.5px}
   #cv{height:clamp(235px,64vw,318px)}
   .scene-footer{padding:5px 8px;gap:4px 10px}
   .row{grid-template-columns:1fr 1fr;gap:4px 10px}
@@ -124,9 +140,12 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
     <span class='drag-tip'>拖动旋转 · 滚轮缩放</span>
   </div>
 
-  <div class='workspace'>
+  <div id='workspace' class='workspace'>
     <div class='stage'>
-      <div id='statusBadge' class='badge'>信号站 A 的正上方射线对准升交点方向</div>
+      <div class='scene-head'>
+        <div id='statusBadge' class='badge'>信号站 A 的正上方射线对准升交点方向</div>
+        <button id='bHorizon' class='horizon-toggle' type='button' aria-expanded='false' aria-controls='horizonPanel'>从 A 看遮挡</button>
+      </div>
       <canvas id='cv' aria-label='地球、赤道面、卫星圆轨道和交点线的三维示意图'></canvas>
       <div class='scene-footer'>
         <div class='legend' aria-label='图例'>
@@ -139,22 +158,31 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
       </div>
     </div>
 
-    <section class='signal-panel' aria-labelledby='signalTitle'>
-      <h2 id='signalTitle' class='signal-title'>A 站接收信号</h2>
-      <p id='signalState' class='signal-state'></p>
-      <p class='signal-unit'>相对强度（卫星正上方时为 1）</p>
-      <div class='signal-plot'>
-        <canvas id='signalCv' aria-label='A 站接收的相对信号强度随时间变化'></canvas>
-        <span id='signalCursor' class='signal-cursor' aria-hidden='true'></span>
-        <span id='signalDot' class='signal-dot' aria-hidden='true'></span>
-      </div>
-      <p id='signalAxis' class='signal-axis'>模拟时间 t / T</p>
-      <dl class='signal-periods'>
-        <div><dt class='sat-period-label'><span class='period-key' aria-hidden='true'></span>卫星周期</dt><dd id='satPeriod'></dd></div>
-        <div><dt class='sig-period-label'><span class='period-key' aria-hidden='true'></span>信号周期</dt><dd id='signalPeriod'></dd></div>
-      </dl>
-      <p id='signalInfo' class='signal-info'></p>
-    </section>
+    <div class='observations'>
+      <section id='horizonPanel' class='horizon-panel' aria-labelledby='horizonTitle' hidden>
+        <h2 id='horizonTitle' class='horizon-title'>经过 O、A、S 的截面</h2>
+        <p id='horizonReadout' class='horizon-readout'></p>
+        <canvas id='horizonCv' aria-label='地球截面、A 处地平线与通往卫星 S 的视线'></canvas>
+        <p id='horizonCaption' class='horizon-caption'></p>
+        <button id='bGrazing' type='button'>播放地平线对照</button>
+      </section>
+      <section class='signal-panel' aria-labelledby='signalTitle'>
+        <h2 id='signalTitle' class='signal-title'>A 站接收信号</h2>
+        <p id='signalState' class='signal-state'></p>
+        <p class='signal-unit'>相对强度（卫星正上方时为 1）</p>
+        <div class='signal-plot'>
+          <canvas id='signalCv' aria-label='A 站接收的相对信号强度随时间变化'></canvas>
+          <span id='signalCursor' class='signal-cursor' aria-hidden='true'></span>
+          <span id='signalDot' class='signal-dot' aria-hidden='true'></span>
+        </div>
+        <p id='signalAxis' class='signal-axis'>模拟时间 t / T</p>
+        <dl class='signal-periods'>
+          <div><dt class='sat-period-label'><span class='period-key' aria-hidden='true'></span>卫星周期</dt><dd id='satPeriod'></dd></div>
+          <div><dt class='sig-period-label'><span class='period-key' aria-hidden='true'></span>信号周期</dt><dd id='signalPeriod'></dd></div>
+        </dl>
+        <p id='signalInfo' class='signal-info'></p>
+      </section>
+    </div>
 
     <div class='panel' aria-label='演示控件'>
       <div class='row'>
@@ -210,6 +238,9 @@ var sRad=$('sRad'), oRad=$('oRad');
 var sSatStart=$('sSatStart'), oSatStart=$('oSatStart');
 var bPlay=$('bPlay'), bAlign=$('bAlign'), bReset=$('bReset'), bSync=$('bSync');
 var statusBadge=$('statusBadge'), syncNotice=$('syncNotice'), scaleBar=$('scaleBar');
+var workspace=$('workspace'), bHorizon=$('bHorizon'), bGrazing=$('bGrazing');
+var horizonPanel=$('horizonPanel'), horizonReadout=$('horizonReadout'), horizonCaption=$('horizonCaption');
+var horizonCv=$('horizonCv'), horizonCtx=horizonCv.getContext('2d');
 
 /* ===== 场景与圆轨道模型 ===== */
 var LW=900, LH=400;
@@ -227,6 +258,8 @@ var MIN_STATION_RAY_LENGTH=2.8;
 var DEFAULT_CAMERA_AZIMUTH=-8*DEG;
 var DEFAULT_CAMERA_ELEVATION=14*DEG;
 var DEFAULT_INCLINATION=38;
+var HORIZON_TOLERANCE=1e-10;
+var HORIZON_HOLD_MS=1200;
 
 /* ===== 状态（独立声明，默认静止） ===== */
 var orbitRadius=SYNC_RADIUS;
@@ -245,6 +278,9 @@ var HALO='#ffffff';
 var signalSeconds=0;
 var signalPlot=null;
 var signalWidth=0, signalHeight=0, signalPixelRatio=0;
+var showHorizon=false;
+var horizonWidth=0, horizonHeight=0;
+var horizonPauseAt=null, horizonHoldUntil=0;
 
 function theme(){
   var dk=false;
@@ -254,6 +290,7 @@ function theme(){
   return dk?{
     dark:true, bg:'#17181c', fg:'#e6e6e6', muted:'#9aa0a8',
     signalInk:'#75c9b7', graphGrid:'#363a41', satTime:'#e0a279', signalTime:'#c0a9ed',
+    horizonFill:'rgba(178,191,208,0.15)', horizonEdge:'#a9b5c5', sightVisible:'#c3a9f4', sightBlocked:'#ff9c85', sightOuter:'#9aa0a8',
     pillBg:'rgba(20,23,30,0.88)', pillBorder:'rgba(148,163,184,0.24)',
     earthGrad0:'#2a4d78', earthGrad1:'#183252', earthGrad2:'#0f2036',
     earthRim:'#60a5fa', earthGrid:'rgba(147,197,253,0.20)',
@@ -266,6 +303,7 @@ function theme(){
   }:{
     dark:false, bg:'#ffffff', fg:'#23262b', muted:'#6b7078',
     signalInk:'#277a70', graphGrid:'#e2e5e8', satTime:'#9d552c', signalTime:'#62519a',
+    horizonFill:'rgba(104,119,142,0.13)', horizonEdge:'#62738a', sightVisible:'#5d4c96', sightBlocked:'#ae4f3b', sightOuter:'#727b86',
     pillBg:'rgba(255,255,255,0.90)', pillBorder:'rgba(100,116,139,0.22)',
     earthGrad0:'#eff6ff', earthGrad1:'#dbeafe', earthGrad2:'#bfdbfe',
     earthRim:'#3a6ea5', earthGrid:'rgba(58,110,165,0.20)',
@@ -698,6 +736,237 @@ function drawLayeredPlanes(proj,cam,T,incRad,extent,frontOnly){
   if(aligned) drawStationRay(stSin<0?'negY':'posY');
 }
 
+/* ===== 信号站 A 的视线与地平面 ===== */
+function sightGeometry(){
+  var a=stationDeg*DEG;
+  var station=[Math.cos(a),Math.sin(a),0];
+  var satellite=orbitPoint(satDeg*DEG,incDeg*DEG);
+  var satelliteY=vdot(satellite,station);
+  var eastComponent=station[0]*satellite[1]-station[1]*satellite[0];
+  var satelliteX=Math.hypot(eastComponent,satellite[2]);
+  var up=satelliteY-1;
+  var distance=Math.hypot(up,satelliteX);
+  var status=distance<HORIZON_TOLERANCE?'coincident'
+    :Math.abs(up)<=HORIZON_TOLERANCE?'tangent':up>0?'visible':'blocked';
+  // 从球面上的 A 出发，若视线先进入球体，线与球的第二个交点给出穿地段。
+  var exitFraction=status==='blocked'?Math.min(1,-2*up/(distance*distance)):0;
+  return {
+    station:station,
+    satellite:satellite,
+    satelliteX:satelliteX,
+    satelliteY:satelliteY,
+    exitFraction:exitFraction,
+    elevation:status==='coincident'?null:status==='tangent'?0:Math.atan2(up,satelliteX)/DEG,
+    status:status
+  };
+}
+
+function clipToNearSide(points,direction){
+  var result=[];
+  var previous=points[points.length-1];
+  var prevDepth=vdot(previous,direction);
+  for(var point of points){
+    var depth=vdot(point,direction);
+    if((prevDepth>=0)!==(depth>=0)){
+      var fraction=prevDepth/(prevDepth-depth);
+      result.push(vadd(vscale(previous,1-fraction),vscale(point,fraction)));
+    }
+    if(depth>=0) result.push(point);
+    previous=point;
+    prevDepth=depth;
+  }
+  return result;
+}
+
+function drawHorizonPatch(proj,cam,T,sight,frontOnly){
+  var station=sight.station;
+  var halfSize=0.78;
+  var side=[-halfSize*station[1],halfSize*station[0],0];
+  var top=[0,0,halfSize];
+  var corners=[
+    vadd(station,vadd(side,top)),
+    vadd(station,vadd(vscale(side,-1),top)),
+    vadd(station,vscale(vadd(side,top),-1)),
+    vadd(station,vadd(side,vscale(top,-1)))
+  ];
+  if(frontOnly) corners=clipToNearSide(corners,cam.v);
+  if(corners.length<3) return;
+  ctx.save();
+  ctx.beginPath();
+  for(var i=0;i<corners.length;i++){
+    var projected=proj(corners[i]);
+    if(i===0) ctx.moveTo(projected[0],projected[1]);
+    else ctx.lineTo(projected[0],projected[1]);
+  }
+  ctx.closePath();
+  ctx.fillStyle=T.horizonFill;
+  ctx.fill();
+  ctx.strokeStyle=T.horizonEdge;
+  ctx.lineWidth=1;
+  ctx.setLineDash([4,3]);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawHorizonSight(proj,T,sight){
+  if(sight.status==='coincident') return;
+  if(sight.status==='blocked'){
+    var k=sight.exitFraction;
+    var exit=vadd(vscale(sight.station,1-k),vscale(sight.satellite,k));
+    drawSeg3D(proj,exit,sight.satellite,T.sightOuter,1.5,[4,3],false);
+    drawSeg3D(proj,sight.station,exit,T.sightBlocked,3.25,[],false);
+  } else {
+    var color=sight.status==='tangent'?T.angleColor:T.sightVisible;
+    drawSeg3D(proj,sight.station,sight.satellite,color,2.0,[],false);
+  }
+}
+
+function drawHorizonSection(hctx,width,height,T,sight){
+  hctx.clearRect(0,0,width,height);
+
+  // 保持几何比例。需要看清近处时放大地球，远处的卫星用视线方向箭头表示。
+  var maxX=Math.max(1,sight.satelliteX);
+  var minY=Math.min(-1,sight.satelliteY), maxY=Math.max(1,sight.satelliteY);
+  var fit=Math.min((width-48)/(maxX+1),(height-42)/(maxY-minY));
+  var detail=Math.min(54,(height-48)/2,(width-60)*0.34);
+  var zoomed=fit<detail;
+  var scale=zoomed?detail:fit;
+  var ox=zoomed?Math.min(width*0.42,scale+22):(width-scale*(maxX-1))/2;
+  var oy=zoomed?height/2+8:(height+scale*(maxY+minY))/2;
+  var ax=ox, ay=oy-scale;
+  var dx=scale*sight.satelliteX, dy=scale*(1-sight.satelliteY);
+  var end=1;
+  if(dx>0) end=Math.min(end,(width-14-ax)/dx);
+  if(dy<0) end=Math.min(end,(10-ay)/dy);
+  if(dy>0) end=Math.min(end,(height-13-ay)/dy);
+  var sx=ax+end*dx, sy=ay+end*dy;
+  var cropped=end<1;
+
+  function stroke(x0,y0,x1,y1,color,lineWidth,dash){
+    hctx.strokeStyle=color;
+    hctx.lineWidth=lineWidth;
+    hctx.setLineDash(dash);
+    hctx.beginPath();
+    hctx.moveTo(x0,y0);
+    hctx.lineTo(x1,y1);
+    hctx.stroke();
+    hctx.setLineDash([]);
+  }
+
+  function dot(x,y,r,color){
+    hctx.fillStyle=color;
+    hctx.beginPath();
+    hctx.arc(x,y,r,0,2*Math.PI);
+    hctx.fill();
+  }
+
+  function tag(text,x,y,color,align){
+    hctx.textAlign=align;
+    hctx.fillStyle=color;
+    hctx.fillText(text,x,y);
+  }
+
+  hctx.save();
+  hctx.lineCap='round';
+  hctx.beginPath();
+  hctx.arc(ox,oy,scale,0,2*Math.PI);
+  hctx.fillStyle=T.earthGrad1;
+  hctx.globalAlpha=0.68;
+  hctx.fill();
+  hctx.globalAlpha=1;
+  hctx.strokeStyle=T.earthRim;
+  hctx.lineWidth=1.2;
+  hctx.stroke();
+
+  stroke(8,ay,width-8,ay,T.horizonEdge,1.2,[4,3]);
+  stroke(ox,oy,ax,ay,T.horizonEdge,1,[3,3]);
+
+  var sightColor=sight.status==='tangent'?T.angleColor:T.sightVisible;
+  if(sight.status==='blocked'){
+    var exitX=ax+dx*sight.exitFraction;
+    var exitY=ay+dy*sight.exitFraction;
+    stroke(exitX,exitY,sx,sy,T.sightOuter,1.65,[4,3]);
+    stroke(ax,ay,exitX,exitY,T.sightBlocked,3.35,[]);
+    sightColor=T.sightBlocked;
+  } else {
+    stroke(ax,ay,sx,sy,sightColor,2.05,[]);
+  }
+
+  dot(ox,oy,2.45,T.earthRim);
+  dot(ax,ay,3.0,sight.status==='blocked'?T.sightBlocked:T.earthRim);
+  var coincident=sight.status==='coincident';
+  if(!coincident&&cropped){
+    var directionLength=Math.hypot(dx,dy);
+    var ux=dx/directionLength, uy=dy/directionLength;
+    var backX=sx-7*ux, backY=sy-7*uy;
+    hctx.fillStyle=sight.status==='blocked'?T.sightOuter:sightColor;
+    hctx.beginPath();
+    hctx.moveTo(sx,sy);
+    hctx.lineTo(backX-3*uy,backY+3*ux);
+    hctx.lineTo(backX+3*uy,backY-3*ux);
+    hctx.closePath();
+    hctx.fill();
+  } else if(!coincident){
+    dot(sx,sy,3.1,sightColor);
+  }
+
+  hctx.textBaseline='middle';
+  hctx.font='11px system-ui,sans-serif';
+  var horizonAtLeft=sx>width-68&&Math.abs(sy-ay)<30;
+  tag('地平线',horizonAtLeft?8:width-8,ay+11,T.muted,horizonAtLeft?'left':'right');
+
+  hctx.font=fontOf(true,13);
+  tag('O',ox-6,oy+9,T.earthRim,'right');
+  tag(coincident?'A/S':'A',ax-6,ay-9,T.earthRim,'right');
+  if(!coincident){
+    // S 靠近边界时，标签放在点的左侧。
+    var rightOfSatellite=sx<width-(cropped?45:24);
+    var tagY=sy<19?sy+9:sy-8;
+    var tagX=sx+(rightOfSatellite?7:-7);
+    if(cropped) hctx.font='12px system-ui,sans-serif';
+    tag(cropped?'向 S':'S',tagX,tagY,sightColor,rightOfSatellite?'left':'right');
+  }
+  hctx.restore();
+}
+
+function resizeHorizon(){
+  if(!showHorizon) return;
+  var rect=horizonCv.getBoundingClientRect();
+  horizonWidth=Math.round(rect.width)||260;
+  horizonHeight=Math.round(rect.height)||164;
+  var ratio=Math.max(window.devicePixelRatio||1,2);
+  var width=Math.round(horizonWidth*ratio), height=Math.round(horizonHeight*ratio);
+  if(horizonCv.width!==width) horizonCv.width=width;
+  if(horizonCv.height!==height) horizonCv.height=height;
+}
+
+function updateHorizon(){
+  if(!showHorizon) return;
+  var sight=sightGeometry();
+  var labels={
+    visible:'通视',
+    tangent:'地平线临界',
+    blocked:'地球遮挡',
+    coincident:'A 与 S 重合'
+  };
+  var readout=sight.elevation===null?labels.coincident+' · 仰角无定义'
+    :'仰角 '+(sight.elevation>0?'+':'')+sight.elevation.toFixed(2).replace('-','−')+'° · '+labels[sight.status];
+  if(horizonReadout.textContent!==readout) horizonReadout.textContent=readout;
+  horizonReadout.className='horizon-readout '+sight.status;
+  var notes={
+    visible:'从 A 到 S 的视线在当地地平面上方。',
+    tangent:'视线贴着 A 处的地平面。',
+    blocked:'橙红色加粗段穿过地球，信号在 A 处中断。',
+    coincident:'贴地轨道上两点重合时，无法确定视线方向。'
+  };
+  var caption=notes[sight.status];
+  if(horizonHoldUntil) caption+=' 正在临界位置短暂停留。';
+  if(horizonCaption.textContent!==caption) horizonCaption.textContent=caption;
+  if(!horizonWidth||!horizonHeight) resizeHorizon();
+  horizonCtx.setTransform(horizonCv.width/horizonWidth,0,0,horizonCv.height/horizonHeight,0,0);
+  drawHorizonSection(horizonCtx,horizonWidth,horizonHeight,theme(),sight);
+}
+
 function draw(){
   var T=theme();
   HALO=T.bg;
@@ -719,9 +988,11 @@ function draw(){
   var scaleWidth=Math.round(sc*10)/10+'px';
   if(scaleBar.style.width!==scaleWidth) scaleBar.style.width=scaleWidth;
   var incRad=incDeg*DEG;
+  var sight=showHorizon?sightGeometry():null;
 
   /* Pass 1: 完整无接缝半环（球外严格排序） */
   drawLayeredPlanes(proj,cam,T,incRad,extent,false);
+  if(sight) drawHorizonPatch(proj,cam,T,sight,false);
 
   /* Pass 2: 地球球体（遮挡球后部分，内含虚线地轴/交点线/半径） */
   drawEarth(proj,cx,cy,sc,T,extent.nodeLine);
@@ -744,7 +1015,9 @@ function draw(){
   ctx.arc(cx,cy,R_E*sc+0.4,0,TAU);
   ctx.clip();
   drawLayeredPlanes(proj,cam,T,incRad,extent,true);
+  if(sight) drawHorizonPatch(proj,cam,T,sight,true);
   ctx.restore();
+  if(sight) drawHorizonSight(proj,T,sight);
 
   drawPolarAxis(proj,cam,T);
   drawLabelPill([{t:'O',v:true}],cx-5,cy+13,T.fg,T,'right',14);
@@ -802,6 +1075,12 @@ function draw(){
   if(!stScr[3]){
     drawLabelPill([{t:'A',v:true}],stScr[0]+(stScr[0]>=cx?10:-10),stScr[1]+(stScr[1]>=cy?14:-14),T.rayColor,T,stScr[0]>=cx?'left':'right',13);
   }
+  if(sight){
+    var labelPoint=proj(vadd(sight.station,[0,0,0.78]));
+    if(labelPoint[2]>=0||Math.hypot(labelPoint[0]-cx,labelPoint[1]-cy)>=R_E*sc){
+      drawLabelPill(['A 处地平面'],labelPoint[0]+7,labelPoint[1]-7,T.horizonEdge,T,'left',12);
+    }
+  }
 
   ctx.restore();
 }
@@ -845,12 +1124,15 @@ function arm(){
   tCur=0;
   signalSeconds=0;
   signalPlot=null;
+  horizonPauseAt=null;
+  horizonHoldUntil=0;
   bPlay.textContent='开始';
   bPlay.className='on';
   lastTs=0;
 }
 
-function refresh(){ upd(); draw(); updateSignal(); }
+function renderViews(){draw(); updateSignal(); updateHorizon();}
+function refresh(){upd(); renderViews();}
 
 /* ===== 画布自适应 DPR ===== */
 function resize(){
@@ -862,6 +1144,7 @@ function resize(){
   if(cv.width!==pixelWidth) cv.width=pixelWidth;
   if(cv.height!==pixelHeight) cv.height=pixelHeight;
   resizeSignal();
+  resizeHorizon();
 }
 
 /* ===== 交互事件 ===== */
@@ -893,12 +1176,47 @@ bSync.addEventListener('click',function(){
   sRad.value=String(SYNC_SLIDER_VALUE);
   setOrbitRadius();
 });
-bPlay.addEventListener('click',function(){
-  running=!running;
+function setPlayback(playing){
+  running=playing;
   bPlay.textContent=running?'暂停':'继续';
   bPlay.className=running?'':'on';
   lastTs=0;
+}
+
+bPlay.addEventListener('click',function(){
+  horizonHoldUntil=0;
+  setPlayback(!running);
   refresh();
+});
+bHorizon.addEventListener('click',function(){
+  showHorizon=!showHorizon;
+  bHorizon.ariaExpanded=String(showHorizon);
+  horizonPanel.hidden=!showHorizon;
+  workspace.classList.toggle('horizon-view',showHorizon);
+  if(!showHorizon){
+    horizonPauseAt=null;
+    horizonHoldUntil=0;
+  }
+  resize();
+  renderViews();
+});
+bGrazing.addEventListener('click',function(){
+  incDeg=38;
+  orbitRadius=SYNC_RADIUS;
+  stationDeg=319;
+  satStartDeg=41;
+  alignTarget=0;
+  arm();
+  sInc.value=String(incDeg);
+  sRad.value=String(SYNC_SLIDER_VALUE);
+  sRot.value=String(stationDeg);
+  sSatStart.value=String(satStartDeg);
+  refresh();
+  // 起始和相位为整圈，首次下穿地平线时将 cos 相位钳定在临界值。
+  var center=signalPlot.minusWeight*Math.cos(signalPlot.minusPhase);
+  var phaseAtHorizon=Math.acos((signalPlot.horizon-center)/signalPlot.plusWeight);
+  horizonPauseAt=phaseAtHorizon/signalPlot.plusSpeed;
+  setPlayback(true);
 });
 bAlign.addEventListener('click',function(){
   arm();
@@ -1005,7 +1323,7 @@ function signalAlignment(plot,seconds){
 }
 
 function signalPower(plot,alignment){
-  if(plot.radius===1||alignment<=plot.horizon) return 0;
+  if(plot.radius===1||alignment<=plot.horizon+HORIZON_TOLERANCE/plot.radius) return 0;
   // d²/R² 用这一形式计算，避免 r 接近 1 时出现相减消差。
   var distanceSq=plot.heightSq+2*plot.radius*(1-Math.min(1,alignment));
   return plot.heightSq/distanceSq;
@@ -1149,14 +1467,16 @@ function updateSignal(){
   if(plot.paintKey!==key) paintSignal(plot,page,key);
   var box=signalBox();
   var x=box.left+(signalSeconds/plot.duration-page)*(box.right-box.left);
-  var value=signalPower(plot,signalAlignment(plot,signalSeconds));
+  var alignment=signalAlignment(plot,signalSeconds);
+  var value=signalPower(plot,alignment);
+  var tangent=showHorizon&&plot.radius>1&&Math.abs(alignment-plot.horizon)*plot.radius<=HORIZON_TOLERANCE;
   signalCursor.style.left=x+'px';
   signalCursor.style.top=box.top+'px';
   signalCursor.style.height=(box.bottom-box.top)+'px';
   signalDot.style.left=x+'px';
   signalDot.style.top=(box.bottom-value*(box.bottom-box.top))+'px';
-  var status='t = '+(signalSeconds/3600).toFixed(2)+' 小时 · '
-    +(value>0?'接收 '+value.toPrecision(3):plot.radius===1?'无可见时段':'地球遮挡');
+  var reception=value>0?'接收 '+value.toPrecision(3):plot.radius===1?'无可见时段':tangent?'地平线临界':'地球遮挡';
+  var status='t = '+(signalSeconds/3600).toFixed(2)+' 小时 · '+reception;
   if(signalState.textContent!==status) signalState.textContent=status;
 }
 
@@ -1175,34 +1495,52 @@ function orbitalSpeedRatio(){
   return (SYNC_RADIUS/orbitRadius)**1.5;
 }
 
-function step(ts){
-  if(running){
-    if(!lastTs) lastTs=ts;
-    var dt=Math.min(0.05,(ts-lastTs)/1000);
-    lastTs=ts;
-    tCur+=dt;
-    var ratio=orbitalSpeedRatio();
-    var earthSpeed=Math.min(30,120/ratio);
-    signalSeconds+=SIDEREAL_DAY*earthSpeed*dt/360;
-    stationDeg=(stationDeg+earthSpeed*dt)%360;
-    satDeg=(satDeg+earthSpeed*ratio*dt)%360;
-    sRot.value=String(Math.round(stationDeg));
-    refresh();
+function advanceAnimation(ts){
+  if(!lastTs) lastTs=ts;
+  var dt=Math.min(0.05,(ts-lastTs)/1000);
+  lastTs=ts;
+  if(horizonHoldUntil>ts) return;
+  horizonHoldUntil=0;
+  var ratio=orbitalSpeedRatio();
+  var earthSpeed=Math.min(30,120/ratio);
+  var timeScale=SIDEREAL_DAY*earthSpeed/360;
+  var nextTime=signalSeconds+timeScale*dt;
+  if(horizonPauseAt!==null&&nextTime>=horizonPauseAt){
+    nextTime=horizonPauseAt;
+    dt=(nextTime-signalSeconds)/timeScale;
+    horizonPauseAt=null;
+    horizonHoldUntil=ts+HORIZON_HOLD_MS;
   }
+  tCur+=dt;
+  signalSeconds=nextTime;
+  stationDeg=(stationDeg+earthSpeed*dt)%360;
+  satDeg=(satDeg+earthSpeed*ratio*dt)%360;
+  sRot.value=String(Math.round(stationDeg));
+  refresh();
+}
+
+function step(ts){
+  if(running) advanceAnimation(ts);
   requestAnimationFrame(step);
 }
 
-window.addEventListener('resize',function(){resize(); draw(); updateSignal();});
+function resizeViews(){resize(); renderViews();}
+window.addEventListener('resize',resizeViews);
 if(typeof ResizeObserver==='function'){
-  var viewObserver=new ResizeObserver(function(){resize(); draw(); updateSignal();});
+  var viewObserver=new ResizeObserver(resizeViews);
   viewObserver.observe(cv);
   viewObserver.observe(signalCv);
+  viewObserver.observe(horizonCv);
+}
+function repaintTheme(){
+  if(signalPlot) signalPlot.paintKey='';
+  renderViews();
 }
 if(typeof window!=='undefined'&&window.matchMedia){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
-  if(mq.addEventListener) mq.addEventListener('change',function(){draw(); if(signalPlot) signalPlot.paintKey=''; updateSignal();});
+  if(mq.addEventListener) mq.addEventListener('change',repaintTheme);
 }
-if(D.fonts&&D.fonts.ready){ D.fonts.ready.then(function(){draw(); if(signalPlot) signalPlot.paintKey=''; updateSignal();}); }
+if(D.fonts&&D.fonts.ready){ D.fonts.ready.then(repaintTheme); }
 
 /* 供内核/自检读取 */
 window.__CORE={
@@ -1217,6 +1555,7 @@ window.__CORE={
       orbitRadius:orbitRadius,
       synchronousRadius:SYNC_RADIUS,
       orbitalSpeedRatio:orbitalSpeedRatio(),
+      horizon:{visible:showHorizon,holding:horizonHoldUntil>0,...sightGeometry()},
       signal:{
         elapsedSeconds:signalSeconds,
         strength:signalPower(signalPlot,signalAlignment(signalPlot,signalSeconds)),
