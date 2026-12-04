@@ -60,7 +60,6 @@ body{
 .ctl output{font-family:KaTeX_Main,Georgia,serif;color:var(--fg);white-space:nowrap}
 .ctl input{grid-column:1/-1;width:100%;height:24px;min-width:0;accent-color:var(--p2);cursor:pointer}
 .radius-actions{min-width:0}
-.preset-buttons{display:flex;flex-wrap:wrap;gap:5px}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 button{
   background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:7px;
@@ -180,10 +179,7 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
           <input id='sRad' type='range' min='1' max='10' step='0.01' value='6.61' aria-describedby='radiusNote'>
         </div>
         <div class='radius-actions'>
-          <div class='preset-buttons'>
-            <button id='bSync' type='button' class='sync-target'>同步半径 6.61</button>
-            <button id='bExam' type='button'>四川卷第 6 题</button>
-          </div>
+          <button id='bSync' type='button' class='sync-target'>同步半径 6.61</button>
           <p id='syncNotice' class='sync-notice' role='status'></p>
         </div>
         <div class='btns'>
@@ -212,7 +208,7 @@ var sInc=$('sInc'), oInc=$('oInc');
 var sRot=$('sRot'), oRot=$('oRot');
 var sRad=$('sRad'), oRad=$('oRad');
 var sSatStart=$('sSatStart'), oSatStart=$('oSatStart');
-var bPlay=$('bPlay'), bAlign=$('bAlign'), bReset=$('bReset'), bSync=$('bSync'), bExam=$('bExam');
+var bPlay=$('bPlay'), bAlign=$('bAlign'), bReset=$('bReset'), bSync=$('bSync');
 var statusBadge=$('statusBadge'), syncNotice=$('syncNotice'), scaleBar=$('scaleBar');
 
 /* ===== 场景与圆轨道模型 ===== */
@@ -225,9 +221,6 @@ var EARTH_EQUATORIAL_RADIUS=6378.137;
 var SIDEREAL_DAY=86164.09;
 var SYNC_RADIUS=Math.cbrt(EARTH_GM*(SIDEREAL_DAY/TAU)**2)/EARTH_EQUATORIAL_RADIUS;
 var SYNC_SLIDER_VALUE=Number(SYNC_RADIUS.toFixed(2));
-// 四川卷第 6 题的相邻峰间隔是 T/2，顺行卫星转速为地球的 3 倍。
-var EXAM_RADIUS=SYNC_RADIUS/3**(2/3);
-var EXAM_SLIDER_VALUE=Number(EXAM_RADIUS.toFixed(2));
 var MIN_EQUATOR_PLANE_RADIUS=3.8;
 var MIN_ORBIT_PLANE_RADIUS=2.72;
 var MIN_STATION_RAY_LENGTH=2.8;
@@ -891,21 +884,13 @@ sSatStart.addEventListener('input',function(){
 function setOrbitRadius(){
   arm();
   var selected=Number(sRad.value);
-  if(selected===SYNC_SLIDER_VALUE) orbitRadius=SYNC_RADIUS;
-  else if(selected===EXAM_SLIDER_VALUE) orbitRadius=EXAM_RADIUS;
-  else orbitRadius=selected;
+  orbitRadius=selected===SYNC_SLIDER_VALUE?SYNC_RADIUS:selected;
   refresh();
 }
 
 sRad.addEventListener('input',setOrbitRadius);
 bSync.addEventListener('click',function(){
   sRad.value=String(SYNC_SLIDER_VALUE);
-  setOrbitRadius();
-});
-bExam.addEventListener('click',function(){
-  incDeg=0; stationDeg=0; satStartDeg=0; alignTarget=180;
-  sInc.value='0'; sRot.value='0'; sSatStart.value='0';
-  sRad.value=String(EXAM_SLIDER_VALUE);
   setOrbitRadius();
 });
 bPlay.addEventListener('click',function(){
@@ -1007,7 +992,6 @@ function createSignalPlot(){
     repeatKind:repeatKind,
     syncMinAlignment:syncCenter-shared,
     syncMaxAlignment:syncCenter+shared,
-    isExam:incDeg===0&&orbitRadius===EXAM_RADIUS,
     duration:duration,
     page:-1,
     samples:[],
@@ -1034,7 +1018,6 @@ function periodText(seconds){
   var symbolic=Number(multiple.toPrecision(3))+' T';
   if(Math.abs(multiple-1)<1e-10) symbolic='T';
   else if(Math.abs(multiple-0.5)<1e-10) symbolic='T/2';
-  else if(Math.abs(multiple-1/3)<1e-10) symbolic='T/3';
   return duration+'（'+symbolic+'）';
 }
 
@@ -1050,7 +1033,7 @@ function updateSignalLabels(plot){
   var explanation={
     mixed:'倾斜轨道中，两种转动共同决定接收时段。',
     equatorial:'赤道轨道按卫星相对信号站转一圈计。',
-    'inclined-sync':'倾斜同步轨道每半个恒星日重复。',
+    'inclined-sync':'半圈后，卫星和赤道站各自转到对径点，距离与遮挡一起重复。',
     blocked:'这个位置的信号站始终看不到卫星。',
     constant:'卫星相对信号站的位置固定。',
     surface:'贴地极限没有高于地平线的可见时段。'
@@ -1058,9 +1041,7 @@ function updateSignalLabels(plot){
   if(plot.repeatKind==='inclined-sync'&&plot.syncMinAlignment>plot.horizon){
     var low=signalPower(plot,plot.syncMinAlignment).toFixed(3);
     var high=signalPower(plot,plot.syncMaxAlignment).toFixed(3);
-    explanation='全程通视，强度为 '+low+'–'+high+'，每 T/2 重复。';
-  } else if(plot.isExam){
-    explanation='卫星每 T/2 比 A 多转一圈。落到地平线以下时，中断接收。';
+    explanation='全程通视，强度为 '+low+'–'+high+'。半圈后，卫星和赤道站各自转到对径点，距离与遮挡一起重复。';
   }
   signalInfo.textContent='T 为地球自转周期，约 23 小时 56 分。通视时按距离平方的倒数计算强度，地球遮挡时记为零。'+explanation;
 }
