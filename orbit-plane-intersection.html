@@ -15,12 +15,14 @@
   --bg:#ffffff; --panel:#f5f6f8; --fg:#23262b; --muted:#6b7078; --line:#dcdee3;
   --p1:#a3563c; --p2:#3a6ea5; --p3:#2d8a5b; --red:#dc2626; --btn:#eceff3;
   --sync-bg:#e8f4ec; --sync-fg:#20523a;
+  --signal:#277a70; --sat-time:#9d552c; --signal-time:#62519a;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#17181c; --panel:#212329; --fg:#e6e6e6; --muted:#9aa0a8; --line:#3a3d45;
     --p1:#cf9179; --p2:#7fa8d4; --p3:#34d399; --red:#f87171; --btn:#2c2f37;
     --sync-bg:#20352c; --sync-fg:#a9dfbd;
+    --signal:#75c9b7; --sat-time:#e0a279; --signal-time:#c0a9ed;
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -38,11 +40,12 @@ body{
 .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-bottom:10px}
 .head h1{font-size:clamp(19px,2.6vw,25px);font-weight:700}
 .drag-tip{font-size:12px;color:var(--muted)}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:14px;align-items:start}
-.stage{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.workspace{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,1fr) 232px;
+  grid-template-areas:'scene signal controls';gap:12px;align-items:start}
+.stage{grid-area:scene;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .badge{min-height:32px;padding:7px 12px 0;font-size:12.5px;color:var(--muted)}
-canvas{display:block;width:100%;height:clamp(362px,41vw,464px);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-canvas:active{cursor:grabbing}
+#cv{display:block;width:100%;height:clamp(362px,41vw,464px);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv:active{cursor:grabbing}
 .scene-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;
   padding:8px 11px 9px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px}
@@ -50,7 +53,7 @@ canvas:active{cursor:grabbing}
 .sw-line{width:14px;height:2px;border-radius:2px}
 .sw-plane{width:13px;height:9px;border-radius:2px}
 #scaleBar{display:inline-block;height:6px;border:1px solid var(--muted);border-top:0}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.panel{grid-area:controls;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
 .row{display:grid;gap:9px}
 .ctl{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;font-size:13px}
 .ctl label{font-weight:600;white-space:nowrap}
@@ -67,15 +70,36 @@ button:disabled{opacity:.5;cursor:default}
 button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
 .sync-target{color:var(--sync-fg);background:var(--sync-bg);border-color:transparent;font-weight:600}
 .sync-notice:not(:empty){margin-top:5px;padding:6px 8px;border-radius:6px;background:var(--sync-bg);color:var(--sync-fg);font-size:12px}
+.signal-panel{grid-area:signal;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 10px 10px}
+.signal-title{font-size:15px;font-weight:700}
+.signal-state{font-size:12px;color:var(--signal);min-height:21px;font-variant-numeric:tabular-nums}
+.signal-unit{font-size:11.5px;color:var(--muted)}
+.signal-plot{position:relative;margin-top:2px}
+#signalCv{display:block;width:100%;height:168px}
+.signal-cursor,.signal-dot{position:absolute;pointer-events:none}
+.signal-cursor{width:1px;background:var(--signal);opacity:.65}
+.signal-dot{width:7px;height:7px;border-radius:50%;background:var(--signal);border:1px solid var(--bg);transform:translate(-50%,-50%)}
+.signal-axis{text-align:right;color:var(--muted);font-size:11.5px;margin-top:2px}
+.signal-periods{display:grid;gap:5px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:12px}
+.signal-periods>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-items:baseline}
+.signal-periods dt{font-weight:600;white-space:nowrap}
+.signal-periods dd{font-variant-numeric:tabular-nums}
+.sat-period-label{color:var(--sat-time)}
+.sig-period-label{color:var(--signal-time)}
+.period-key{display:inline-block;width:10px;border-top:1px dashed currentColor;vertical-align:.25em;margin-right:3px}
+.signal-info{margin-top:7px;font-size:11.5px;color:var(--muted);line-height:1.45}
 .rule{margin-top:9px;color:var(--muted);font-size:12.5px;line-height:1.55}
 .c-ray{color:var(--p3);font-weight:700}
 .c-orb{color:var(--p1);font-weight:700}
-@media (max-width:819px){
-  .workspace{grid-template-columns:minmax(0,1fr);gap:9px}
-  canvas{height:clamp(262px,45vw,343px)}
+@media (max-width:959px){
+  .workspace{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:'scene signal' 'controls controls';gap:9px}
+  #cv{height:clamp(262px,45vw,350px)}
   .panel{padding:8px 10px}
   .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
   .btns{align-self:start;justify-content:flex-end}
+}
+@media (max-width:649px){
+  .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:'scene' 'controls' 'signal'}
 }
 @media (max-width:550px){
   .wrap{padding:8px 8px 10px}
@@ -83,7 +107,7 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
   .head h1{font-size:19px}
   .head .drag-tip{font-size:11px}
   .badge{min-height:26px;padding:5px 8px 0;font-size:11.5px}
-  canvas{height:clamp(235px,64vw,318px)}
+  #cv{height:clamp(235px,64vw,318px)}
   .scene-footer{padding:5px 8px;gap:4px 10px}
   .row{grid-template-columns:1fr 1fr;gap:4px 10px}
   .start-ctl,.radius-ctl{grid-template-columns:1fr;gap:0}
@@ -109,11 +133,28 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
           <span class='key'><span class='sw-plane' style='background:rgba(59,130,246,.22);border:1px solid var(--p2)'></span>赤道面</span>
           <span class='key'><span class='sw-plane' style='background:rgba(192,122,62,.24);border:1px solid var(--p1)'></span>卫星轨道面</span>
           <span class='key'><span class='sw-line' style='background:var(--red)'></span>交点线</span>
-          <span class='key'><span class='sw-line' style='background:var(--p3)'></span>观测站 A 的正上方射线</span>
+          <span class='key'><span class='sw-line' style='background:var(--p3)'></span>信号站 A 的正上方射线</span>
         </div>
         <span class='scale'><span id='scaleBar' aria-hidden='true'></span>1 个地球半径</span>
       </div>
     </div>
+
+    <section class='signal-panel' aria-labelledby='signalTitle'>
+      <h2 id='signalTitle' class='signal-title'>A 站接收信号</h2>
+      <p id='signalState' class='signal-state'></p>
+      <p class='signal-unit'>相对强度（卫星正上方时为 1）</p>
+      <div class='signal-plot'>
+        <canvas id='signalCv' aria-label='A 站接收的相对信号强度随时间变化'></canvas>
+        <span id='signalCursor' class='signal-cursor' aria-hidden='true'></span>
+        <span id='signalDot' class='signal-dot' aria-hidden='true'></span>
+      </div>
+      <p id='signalAxis' class='signal-axis'>模拟时间 t / T</p>
+      <dl class='signal-periods'>
+        <div><dt class='sat-period-label'><span class='period-key' aria-hidden='true'></span>卫星周期</dt><dd id='satPeriod'></dd></div>
+        <div><dt class='sig-period-label'><span class='period-key' aria-hidden='true'></span>信号周期</dt><dd id='signalPeriod'></dd></div>
+      </dl>
+      <p id='signalInfo' class='signal-info'></p>
+    </section>
 
     <div class='panel' aria-label='演示控件'>
       <div class='row'>
@@ -159,6 +200,10 @@ button.on{background:var(--p2);color:var(--bg);border-color:var(--p2)}
 var D=document;
 function $(id){return D.getElementById(id);}
 var cv=$('cv'), ctx=cv.getContext('2d');
+var signalCv=$('signalCv'), signalCtx=signalCv.getContext('2d');
+var signalCursor=$('signalCursor'), signalDot=$('signalDot');
+var signalAxis=$('signalAxis'), signalState=$('signalState'), signalInfo=$('signalInfo');
+var satPeriod=$('satPeriod'), signalPeriod=$('signalPeriod');
 var sInc=$('sInc'), oInc=$('oInc');
 var sRot=$('sRot'), oRot=$('oRot');
 var sRad=$('sRad'), oRad=$('oRad');
@@ -175,6 +220,7 @@ var DEFAULT_ORBIT_RADIUS=2.02;
 var EARTH_GM=398600.4418;
 var EARTH_EQUATORIAL_RADIUS=6378.137;
 var SIDEREAL_DAY=86164.09;
+var EARTH_YEAR=365.256*86400;
 var SYNC_RADIUS=Math.cbrt(EARTH_GM*(SIDEREAL_DAY/TAU)**2)/EARTH_EQUATORIAL_RADIUS;
 var SYNC_SLIDER_VALUE=Number(SYNC_RADIUS.toFixed(2));
 var MIN_EQUATOR_PLANE_RADIUS=3.8;
@@ -197,6 +243,9 @@ var tCur=0;
 var lastTs=0;
 var alignTarget=0;
 var HALO='#ffffff';
+var signalSeconds=0;
+var signalPlot=null;
+var signalWidth=0, signalHeight=0, signalPixelRatio=0;
 
 function theme(){
   var dk=false;
@@ -205,6 +254,7 @@ function theme(){
   }
   return dk?{
     dark:true, bg:'#17181c', fg:'#e6e6e6', muted:'#9aa0a8',
+    signalInk:'#75c9b7', graphGrid:'#363a41', satTime:'#e0a279', signalTime:'#c0a9ed',
     pillBg:'rgba(20,23,30,0.88)', pillBorder:'rgba(148,163,184,0.24)',
     earthGrad0:'#2a4d78', earthGrad1:'#183252', earthGrad2:'#0f2036',
     earthRim:'#60a5fa', earthGrid:'rgba(147,197,253,0.20)',
@@ -216,6 +266,7 @@ function theme(){
     axisColor:'rgba(203,213,225,0.72)', angleColor:'#fbbf24', centerDot:'#f8fafc'
   }:{
     dark:false, bg:'#ffffff', fg:'#23262b', muted:'#6b7078',
+    signalInk:'#277a70', graphGrid:'#e2e5e8', satTime:'#9d552c', signalTime:'#62519a',
     pillBg:'rgba(255,255,255,0.90)', pillBorder:'rgba(100,116,139,0.22)',
     earthGrad0:'#eff6ff', earthGrad1:'#dbeafe', earthGrad2:'#bfdbfe',
     earthRim:'#3a6ea5', earthGrid:'rgba(58,110,165,0.20)',
@@ -793,12 +844,14 @@ function arm(){
   running=false;
   satDeg=satStartDeg%360;
   tCur=0;
+  signalSeconds=0;
+  signalPlot=null;
   bPlay.textContent='开始';
   bPlay.className='on';
   lastTs=0;
 }
 
-function refresh(){ upd(); draw(); }
+function refresh(){ upd(); draw(); updateSignal(); }
 
 /* ===== 画布自适应 DPR ===== */
 function resize(){
@@ -809,6 +862,7 @@ function resize(){
   var pixelWidth=Math.round(LW*ss), pixelHeight=Math.round(LH*ss);
   if(cv.width!==pixelWidth) cv.width=pixelWidth;
   if(cv.height!==pixelHeight) cv.height=pixelHeight;
+  resizeSignal();
 }
 
 /* ===== 交互事件 ===== */
@@ -895,6 +949,221 @@ cv.addEventListener('wheel',function(e){
   }
 },{passive:false});
 
+/* ===== A 站的信号模型与曲线 ===== */
+function createSignalPlot(){
+  var ratio=orbitalSpeedRatio();
+  var orbitPeriod=SIDEREAL_DAY/ratio;
+  var half=incDeg*DEG/2;
+  var shared=Math.sin(half)**2;
+  var difference=(satDeg-stationDeg)*DEG;
+  var horizon=1/orbitRadius;
+  var period=null;
+  var repeatKind='mixed';
+  if(orbitRadius===1){
+    repeatKind='surface';
+  } else if(ratio===1){
+    var maxAlignment=(1-shared)*Math.cos(difference)+shared;
+    if(maxAlignment<=horizon){
+      repeatKind='blocked';
+    } else if(incDeg===0){
+      repeatKind='constant';
+    } else {
+      period=SIDEREAL_DAY/2;
+      repeatKind='inclined-sync';
+    }
+  } else if(incDeg===0){
+    period=SIDEREAL_DAY/Math.abs(ratio-1);
+    repeatKind='equatorial';
+  }
+  var duration=period
+    ?Math.max(2.2*orbitPeriod,1.5*period)
+    :Math.max(1.25*SIDEREAL_DAY,4*orbitPeriod);
+  return {
+    radius:orbitRadius,
+    heightSq:(orbitRadius-1)**2,
+    horizon:horizon,
+    minusWeight:1-shared,
+    plusWeight:shared,
+    minusPhase:difference,
+    plusPhase:(satDeg+stationDeg)*DEG,
+    minusSpeed:TAU*(ratio-1)/SIDEREAL_DAY,
+    plusSpeed:TAU*(ratio+1)/SIDEREAL_DAY,
+    satellitePeriod:orbitPeriod,
+    signalPeriod:period,
+    repeatKind:repeatKind,
+    duration:duration,
+    page:-1,
+    samples:[],
+    paintKey:''
+  };
+}
+
+function signalAlignment(plot,seconds){
+  return plot.minusWeight*Math.cos(plot.minusPhase+plot.minusSpeed*seconds)
+    +plot.plusWeight*Math.cos(plot.plusPhase+plot.plusSpeed*seconds);
+}
+
+function signalPower(plot,alignment){
+  if(plot.radius===1||alignment<=plot.horizon) return 0;
+  // d²/R² 用这一形式计算，避免 r 接近 1 时出现相减消差。
+  var distanceSq=plot.heightSq+2*plot.radius*(1-Math.min(1,alignment));
+  return plot.heightSq/distanceSq;
+}
+
+function periodText(seconds){
+  var hours=seconds/3600;
+  var duration=hours>=48?(seconds/86400).toPrecision(3)+' 天':hours.toPrecision(3)+' 小时';
+  return duration+'（'+Number((seconds/EARTH_YEAR).toPrecision(3))+' T）';
+}
+
+function updateSignalLabels(plot){
+  satPeriod.textContent=periodText(plot.satellitePeriod);
+  var periodLabel=plot.signalPeriod?periodText(plot.signalPeriod):{
+    mixed:'一般无固定周期',
+    surface:'无可见时段',
+    blocked:'持续遮挡',
+    constant:'强度恒定'
+  }[plot.repeatKind];
+  signalPeriod.textContent=periodLabel;
+  var explanation={
+    mixed:'倾斜轨道中，两种转动共同决定接收时段。',
+    equatorial:'赤道轨道按卫星相对信号站转一圈计。',
+    'inclined-sync':'倾斜同步轨道每半个恒星日重复。',
+    blocked:'这个位置的信号站始终看不到卫星。',
+    constant:'卫星相对信号站的位置固定。',
+    surface:'贴地极限没有高于地平线的可见时段。'
+  }[plot.repeatKind];
+  signalInfo.textContent='T 为地球公转周期，约 365.256 天。地球自转一周约 23 小时 56 分。通视时按距离平方的倒数计算强度，地球遮挡时记为零。'+explanation;
+}
+
+function sampleSignalPlot(plot,page){
+  var count=2200;
+  var start=page*plot.duration;
+  var samples=[];
+  var previous=signalAlignment(plot,start);
+  samples.push([0,signalPower(plot,previous)]);
+  for(var i=1;i<=count;i++){
+    var time=start+i*plot.duration/count;
+    var current=signalAlignment(plot,time);
+    if((previous>plot.horizon)!==(current>plot.horizon)&&plot.radius>1){
+      var lo=time-plot.duration/count, hi=time;
+      var wasVisible=previous>plot.horizon;
+      for(var j=0;j<18;j++){
+        var mid=(lo+hi)/2;
+        if((signalAlignment(plot,mid)>plot.horizon)===wasVisible) lo=mid;
+        else hi=mid;
+      }
+      var edge=((lo+hi)/2-start)/plot.duration;
+      // 地平线处的可见侧极限，再沿同一时刻切换至零。
+      var edgePower=(plot.radius-1)/(plot.radius+1);
+      samples.push([edge,wasVisible?edgePower:0],[edge,wasVisible?0:edgePower]);
+    }
+    samples.push([i/count,signalPower(plot,current)]);
+    previous=current;
+  }
+  plot.page=page;
+  plot.samples=samples;
+  plot.paintKey='';
+}
+
+function signalBox(){
+  return {left:31, right:signalWidth-11, top:8, bottom:signalHeight-25};
+}
+
+function paintSignal(plot,page,key){
+  var T=theme();
+  var box=signalBox();
+  var left=box.left, right=box.right, top=box.top, bottom=box.bottom;
+  var chart=signalCtx;
+  chart.setTransform(signalCv.width/signalWidth,0,0,signalCv.height/signalHeight,0,0);
+  chart.clearRect(0,0,signalWidth,signalHeight);
+  chart.font='11px system-ui,sans-serif';
+  chart.lineWidth=1;
+  chart.textBaseline='middle';
+  chart.textAlign='right';
+  [0,0.5,1].forEach(function(value){
+    var y=bottom-value*(bottom-top);
+    chart.strokeStyle=T.graphGrid;
+    chart.beginPath(); chart.moveTo(left,y); chart.lineTo(right,y); chart.stroke();
+    chart.fillStyle=T.muted;
+    chart.fillText(String(value),left-6,y);
+  });
+
+  var exponent=Math.floor(Math.log10(plot.duration/EARTH_YEAR));
+  var timeUnit=EARTH_YEAR*10**exponent;
+  signalAxis.innerHTML=exponent===0
+    ?'模拟时间 t（T）':'模拟时间 t（10<sup>'+exponent+'</sup> T）';
+  var tickCount=signalWidth<250?2:4;
+  chart.textBaseline='top';
+  for(var i=0;i<=tickCount;i++){
+    var fraction=i/tickCount;
+    var x=left+fraction*(right-left);
+    var tick=(page+fraction)*plot.duration/timeUnit;
+    chart.strokeStyle=T.graphGrid;
+    chart.beginPath(); chart.moveTo(x,top); chart.lineTo(x,bottom+4); chart.stroke();
+    chart.textAlign=i===0?'left':i===tickCount?'right':'center';
+    chart.fillStyle=T.muted;
+    chart.fillText(Number(tick.toPrecision(3)).toString(),x,bottom+7);
+  }
+
+  function markPeriod(seconds,color){
+    if(!seconds||seconds>=plot.duration) return;
+    var x=left+seconds/plot.duration*(right-left);
+    chart.strokeStyle=color;
+    chart.setLineDash([4,3]);
+    chart.beginPath(); chart.moveTo(x,top); chart.lineTo(x,bottom); chart.stroke();
+    chart.setLineDash([]);
+  }
+  markPeriod(plot.satellitePeriod,T.satTime);
+  markPeriod(plot.signalPeriod,T.signalTime);
+
+  chart.beginPath();
+  chart.strokeStyle=T.signalInk;
+  chart.lineWidth=2;
+  plot.samples.forEach(function(point,index){
+    var x=left+point[0]*(right-left);
+    var y=bottom-point[1]*(bottom-top);
+    if(index===0) chart.moveTo(x,y);
+    else chart.lineTo(x,y);
+  });
+  chart.stroke();
+  plot.paintKey=key;
+}
+
+function updateSignal(){
+  if(!signalPlot){
+    signalPlot=createSignalPlot();
+    updateSignalLabels(signalPlot);
+  }
+  var plot=signalPlot;
+  var page=Math.floor(signalSeconds/plot.duration);
+  if(page!==plot.page) sampleSignalPlot(plot,page);
+  if(!signalWidth||!signalHeight) resizeSignal();
+  var key=signalWidth+':'+signalHeight+':'+signalPixelRatio;
+  if(plot.paintKey!==key) paintSignal(plot,page,key);
+  var box=signalBox();
+  var x=box.left+(signalSeconds/plot.duration-page)*(box.right-box.left);
+  var value=signalPower(plot,signalAlignment(plot,signalSeconds));
+  signalCursor.style.left=x+'px';
+  signalCursor.style.top=box.top+'px';
+  signalCursor.style.height=(box.bottom-box.top)+'px';
+  signalDot.style.left=x+'px';
+  signalDot.style.top=(box.bottom-value*(box.bottom-box.top))+'px';
+  var status='t = '+(signalSeconds/3600).toFixed(2)+' 小时 · '
+    +(value>0?'接收 '+value.toPrecision(3):plot.radius===1?'无可见时段':'地球遮挡');
+  if(signalState.textContent!==status) signalState.textContent=status;
+}
+
+function resizeSignal(){
+  var rect=signalCv.getBoundingClientRect();
+  signalWidth=Math.round(rect.width)||270;
+  signalHeight=Math.round(rect.height)||168;
+  signalPixelRatio=Math.max(window.devicePixelRatio||1,2);
+  var pixelWidth=Math.round(signalWidth*signalPixelRatio), pixelHeight=Math.round(signalHeight*signalPixelRatio);
+  if(signalCv.width!==pixelWidth) signalCv.width=pixelWidth;
+  if(signalCv.height!==pixelHeight) signalCv.height=pixelHeight;
+}
+
 /* ===== 动画循环（两种运动共用同一时间缩放） ===== */
 function orbitalSpeedRatio(){
   return (SYNC_RADIUS/orbitRadius)**1.5;
@@ -908,6 +1177,7 @@ function step(ts){
     tCur+=dt;
     var ratio=orbitalSpeedRatio();
     var earthSpeed=Math.min(30,120/ratio);
+    signalSeconds+=SIDEREAL_DAY*earthSpeed*dt/360;
     stationDeg=(stationDeg+earthSpeed*dt)%360;
     satDeg=(satDeg+earthSpeed*ratio*dt)%360;
     sRot.value=String(Math.round(stationDeg));
@@ -916,15 +1186,17 @@ function step(ts){
   requestAnimationFrame(step);
 }
 
-window.addEventListener('resize',function(){resize(); draw();});
+window.addEventListener('resize',function(){resize(); draw(); updateSignal();});
 if(typeof ResizeObserver==='function'){
-  new ResizeObserver(function(){resize(); draw();}).observe(cv);
+  var viewObserver=new ResizeObserver(function(){resize(); draw(); updateSignal();});
+  viewObserver.observe(cv);
+  viewObserver.observe(signalCv);
 }
 if(typeof window!=='undefined'&&window.matchMedia){
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
-  if(mq.addEventListener) mq.addEventListener('change',draw);
+  if(mq.addEventListener) mq.addEventListener('change',function(){draw(); if(signalPlot) signalPlot.paintKey=''; updateSignal();});
 }
-if(D.fonts&&D.fonts.ready){ D.fonts.ready.then(draw); }
+if(D.fonts&&D.fonts.ready){ D.fonts.ready.then(function(){draw(); if(signalPlot) signalPlot.paintKey=''; updateSignal();}); }
 
 /* 供内核/自检读取 */
 window.__CORE={
@@ -939,6 +1211,15 @@ window.__CORE={
       orbitRadius:orbitRadius,
       synchronousRadius:SYNC_RADIUS,
       orbitalSpeedRatio:orbitalSpeedRatio(),
+      signal:{
+        elapsedSeconds:signalSeconds,
+        strength:signalPower(signalPlot,signalAlignment(signalPlot,signalSeconds)),
+        satellitePeriod:signalPlot.satellitePeriod,
+        signalPeriod:signalPlot.signalPeriod,
+        repeatKind:signalPlot.repeatKind,
+        yearSeconds:EARTH_YEAR,
+        samplesAt:function(seconds){return signalPower(signalPlot,signalAlignment(signalPlot,seconds));}
+      },
       satPos:orbitPoint(uRad,iRad),
       nodeLineDir:incDeg>0.5?[1,0,0]:null
     };
