@@ -452,6 +452,9 @@ summary::-webkit-details-marker{display:none}
     if(left===c && edge===c){
      line(ctx,edge,y+24,edge,y+53,color.line,part(p,0,.31),.8,[2,3]);
      line(ctx,edge,y+73,edge,baseline+2,color.line,part(p,.31,.55),.8,[2,3]);
+    }else if(edge===d){
+     line(ctx,edge,y+24,edge,y+27,color.line,part(p,0,.1),.8,[2,3]);
+     line(ctx,edge,y+44,edge,baseline+2,color.line,part(p,.10,.55),.8,[2,3]);
     }else line(ctx,edge,y+24,edge,baseline+2,color.line,part(p,0,.55),.8,[2,3]);
    }
    line(ctx,left,baseline,right,baseline,ink,part(p,.10,.67),1);
