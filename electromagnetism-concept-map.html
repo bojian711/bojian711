@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电磁学全景诺瓦克概念图（交互版）</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #f7f5f0;
+      --paper: #fffdf8;
+      --surface: #f1ede2;
+      --surface-2: #faf8f2;
+      --border: #e3ded1;
+      --border-strong: #d3ccb9;
+      --text: #2b2a26;
+      --text-2: #5a5750;
+      --text-3: #8a8578;
+      --primary: #3d5a4c;
+      --accent: #8a5a3b;
+      --cross: #b64336;
+      --uni: #486380;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hdr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hdr-left { display: flex; flex-direction: column; gap: 4px; }
+    .hdr-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 11.5px;
+      background: var(--surface);
+      color: var(--primary);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(16px, 2vw, 19px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-2);
+    }
+    .lg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .lg-dot { display: inline-block; width: 11px; height: 11px; border: 1.2px solid; }
+    .lg-rect { border-radius: 3px; }
+    .lg-pill { border-radius: 999px; }
+    .lg-dash { border-style: dashed; }
+
+    .ctrl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .ctrl-lbl { font-size: 12px; color: var(--text-3); font-weight: 500; margin-right: 2px; }
+    .pill-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .pill-btn.active-cross { background: var(--cross); color: #ffffff; border-color: var(--cross); }
+    .pill-btn.active-uni { background: var(--uni); color: #ffffff; border-color: var(--uni); }
+    .pill-btn.active-cloze { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .hidden { display: none !important; }
+
+    .errata-panel {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .errata-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .errata-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .errata-box {
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .errata-box p { margin: 5px 0 0; color: var(--text-2); }
+
+    .map-card {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      box-shadow: 0 1px 2px rgba(43,42,38,0.04), 0 6px 20px rgba(43,42,38,0.05);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #map-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    @media (max-width: 680px) {
+      #map-svg { min-width: 720px; }
+    }
+
+    .inspector {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+    .inspector-hint { font-size: 11.5px; color: var(--text-3); flex-shrink: 0; }
+    .tag-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin-right: 6px;
+      font-size: 11px;
+    }
+    .uni-note {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px solid var(--border);
+      color: var(--uni);
+    }
+
+    .node-g, .edge-g { cursor: pointer; transition: opacity 0.2s ease; }
+    .dimmed { opacity: 0.15; }
+    .math-i { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+    svg text { user-select: none; }
+    .cross-anim { animation: crossPulse 1.6s ease-in-out infinite; }
+    @keyframes crossPulse {
+      0%, 100% { stroke-opacity: 1; }
+      50% { stroke-opacity: 0.45; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hdr">
+      <div class="hdr-left">
+        <div class="hdr-meta">
+          <span class="badge">诺瓦克交互概念图</span>
+          <span><strong>焦点问题：</strong>电荷、电流与电磁场如何通过“场—力—功—电动势—麦克斯韦对称”构成自洽网络？</span>
+        </div>
+        <h1>电磁学全景概念图（高中核心 + 普物一层延伸）</h1>
+      </div>
+      <div class="legend">
+        <span class="lg-item"><span class="lg-dot lg-rect" style="background:#e4f1e8;border-color:#3d5a4c;"></span>主体 / 系统</span>
+        <span class="lg-item"><span class="lg-dot lg-pill" style="background:#f1f2da;border-color:#7a8446;"></span>物理量</span>
+        <span class="lg-item"><span class="lg-dot lg-pill" style="background:#f9e6ce;border-color:#b86b24;"></span>场</span>
+        <span class="lg-item"><span class="lg-dot lg-pill" style="background:#f7e0dd;border-color:#a84e45;"></span>力与做功</span>
+        <span class="lg-item"><span class="lg-dot lg-pill lg-dash" style="background:#e5edf5;border-color:#486380;"></span>普物延伸层</span>
+      </div>
+    </header>
+
+    <div class="ctrl-bar">
+      <div class="ctrl-group">
+        <span class="ctrl-lbl">主线聚焦：</span>
+        <button type="button" data-path="all" class="pill-btn path-btn active">全图总览</button>
+        <button type="button" data-path="elec" class="pill-btn path-btn">静电场与保守功</button>
+        <button type="button" data-path="curr" class="pill-btn path-btn">电流与电路源</button>
+        <button type="button" data-path="mag" class="pill-btn path-btn">磁场与磁力</button>
+        <button type="button" data-path="ind" class="pill-btn path-btn">电磁感应双通路</button>
+        <button type="button" data-path="maxwell" class="pill-btn path-btn">麦克斯韦对称</button>
+      </div>
+      <div class="ctrl-group">
+        <button id="btn-uni" type="button" class="pill-btn active-uni">普物延伸：开</button>
+        <button id="btn-cross" type="button" class="pill-btn">交叉连接 (7)</button>
+        <button id="btn-cloze" type="button" class="pill-btn">课堂挖空 <span id="cloze-stat" class="hidden"></span></button>
+        <button id="btn-errata" type="button" class="pill-btn" style="color:var(--accent);">5 处勘误说明</button>
+        <button id="btn-reset" type="button" class="pill-btn hidden" style="color:var(--text-3);">重置</button>
+      </div>
+    </div>
+
+    <section id="errata-panel" class="errata-panel hidden">
+      <div class="errata-top">
+        <strong style="color:var(--primary);font-size:13px;">相对传统草图的 5 处物理勘误与普物一层延伸</strong>
+        <button id="btn-close-errata" type="button" class="pill-btn" style="padding:2px 8px;font-size:11px;">收起 ✕</button>
+      </div>
+      <div class="errata-grid">
+        <div class="errata-box">
+          <strong style="color:#a84e45;">5 处物理勘误与断链补通</strong>
+          <p>1. <strong>断开「非静电力 → 安培力」</strong>：安培力是洛伦兹力对导体的宏观合力（对应机械功），并非产生电动势的非静电力。</p>
+          <p>2. <strong>接通「感生电场 → 感生电场力」</strong>：打通 B 变化 → 感生电场 → 感生电场力 → 感生电动势完整因果链。</p>
+          <p>3. <strong>精准化「洛伦兹力 → 动生电动势」</strong>：洛伦兹力总功恒为零，准确表述为「沿导体分力导致」。</p>
+          <p>4. <strong>补全「运动电荷 → 激发 → 磁场」与「电势 φ → 电势能 Ep」</strong>：运动电荷本身即磁场微观源，且打通 Ep = qφ 闭环。</p>
+          <p>5. <strong>区分符号 E 与 ε</strong>：电场强度用 <i class="math-i">E</i>，电动势统一用 <i class="math-i">ε</i>；并补齐「化学作用力 → 化学电动势」闭环。</p>
+        </div>
+        <div class="errata-box">
+          <strong style="color:var(--uni);">大学普通物理一层延伸（可一键切换）</strong>
+          <p>1. <strong>麦克斯韦对称</strong>：与「磁场变化激发感生电场」对称，补充「变化电场（位移电流）」激发磁场，共同指向「电磁波」。</p>
+          <p>2. <strong>保守场 vs 有旋场微注</strong>：点击「静电场 / 感生电场 / 磁场 / 电势 / 磁通量 / 电动势」可在底部查看对应积分定理（环路定理与高斯定理），保持主图清爽。</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="map-card">
+      <svg id="map-svg" viewBox="0 0 1244 736" role="img" aria-label="电磁学全景诺瓦克概念图"></svg>
+    </main>
+
+    <footer class="inspector">
+      <div id="inspector-body" style="color:var(--text-2);"></div>
+      <span class="inspector-hint">点击节点 / 连线查看完整命题与普物微注 · 点空白处恢复全图</span>
+    </footer>
+  </div>
+
+  <script>
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+    var svg = document.getElementById('map-svg');
+    var inspectorBody = document.getElementById('inspector-body');
+    var btnUni = document.getElementById('btn-uni');
+    var btnCross = document.getElementById('btn-cross');
+    var btnCloze = document.getElementById('btn-cloze');
+    var clozeStat = document.getElementById('cloze-stat');
+    var btnReset = document.getElementById('btn-reset');
+    var errataPanel = document.getElementById('errata-panel');
+
+    var CAT_STYLE = {
+      entity: { fill: '#e4f1e8', stroke: '#3d5a4c', rx: 6,  dash: 'none', label: '主体/系统' },
+      qty:    { fill: '#f1f2da', stroke: '#7a8446', rx: 15, dash: 'none', label: '物理量' },
+      field:  { fill: '#f9e6ce', stroke: '#b86b24', rx: 15, dash: 'none', label: '场' },
+      force:  { fill: '#f7e0dd', stroke: '#a84e45', rx: 15, dash: 'none', label: '力与做功' },
+      uni:    { fill: '#e5edf5', stroke: '#486380', rx: 15, dash: '5 3',  label: '普物延伸' }
+    };
+
+    var NODES = [
+      { id: 'polarity',  cat: 'qty',    x: 84,   y: 232, w: 72,  h: 30, text: '电性', html: '电性', paths: ['elec'] },
+      { id: 'charge',    cat: 'qty',    x: 84,   y: 332, w: 88,  h: 30, text: '电荷量 q', parts: [['r','电荷量 '],['i','q']], html: '电荷量 <i class=\'math-i\'>q</i>', paths: ['elec','curr'] },
+      { id: 'ep',        cat: 'qty',    x: 244,  y: 56,  w: 100, h: 32, text: '电势能 Ep', parts: [['r','电势能 '],['i','E'],['sub','p']], html: '电势能 <i class=\'math-i\'>E</i><sub>p</sub>', paths: ['elec'], cloze: true },
+      { id: 'sys',       cat: 'entity', x: 244,  y: 282, w: 138, h: 46, text: '带电物体或带电物体组成的系统', lines: ['带电物体或','带电物体组成的系统'], html: '带电物体或带电物体组成的系统', paths: ['elec','curr','mag'] },
+      { id: 'q_static',  cat: 'entity', x: 434,  y: 224, w: 102, h: 38, text: '静止电荷', html: '静止电荷', paths: ['elec'] },
+      { id: 'q_move',    cat: 'entity', x: 434,  y: 344, w: 102, h: 38, text: '运动电荷', html: '运动电荷', paths: ['elec','curr','mag','ind'] },
+      { id: 'current',   cat: 'entity', x: 434,  y: 434, w: 102, h: 38, text: '电流', html: '电流', paths: ['curr','mag','ind'] },
+      { id: 'source',    cat: 'entity', x: 434,  y: 534, w: 102, h: 38, text: '电源', html: '电源', paths: ['curr','ind'] },
+      { id: 'emf',       cat: 'qty',    x: 434,  y: 638, w: 92,  h: 30, text: '电动势 ε', parts: [['r','电动势 '],['i','ε']], html: '电动势 <i class=\'math-i\'>ε</i>', paths: ['curr','ind'],
+        uniNote: '普物定义：ε = ∮ K_非 · dl（单位正电荷绕闭合回路一周时非静电力做的功）。' },
+      { id: 'wf',        cat: 'force',  x: 540,  y: 56,  w: 146, h: 30, text: '静电场力做功 WF', parts: [['r','静电场力做功 '],['i','W'],['subi','F']], html: '静电场力做功 <i class=\'math-i\'>W</i><sub><i class=\'math-i\'>F</i></sub>', paths: ['elec'], cloze: true },
+      { id: 'f_lor',     cat: 'force',  x: 612,  y: 344, w: 136, h: 30, text: '洛伦兹力 F=qvB', parts: [['r','洛伦兹力 '],['i','F'],['r','='],['i','qvB']], html: '洛伦兹力 <i class=\'math-i\'>F</i> = <i class=\'math-i\'>qvB</i>', paths: ['mag','ind'], cloze: true,
+        uniNote: '矢量式 F = q(v × B)，始终垂直于合速度 v，总功恒为零；在动生电动势中扮演能量搬运工。' },
+      { id: 'f_amp',     cat: 'force',  x: 612,  y: 434, w: 128, h: 30, text: '安培力 F=BIL', parts: [['r','安培力 '],['i','F'],['r','='],['i','BIL']], html: '安培力 <i class=\'math-i\'>F</i> = <i class=\'math-i\'>BIL</i>', paths: ['mag'],
+        uniNote: '已勘误：安培力 dF = I dl × B 是洛伦兹力对导体的宏观合力，不属于产生电动势的非静电力。' },
+      { id: 'flux',      cat: 'qty',    x: 616,  y: 534, w: 104, h: 30, text: '磁通量 Φ', parts: [['r','磁通量 '],['i','Φ']], html: '磁通量 <i class=\'math-i\'>Φ</i>', paths: ['ind'], cloze: true,
+        uniNote: '普物定义：Φ = ∫ B · dS；对闭合曲面 ∮ B · dS = 0（磁场无源 / 无磁单极子）。' },
+      { id: 'emf_ind',   cat: 'qty',    x: 616,  y: 608, w: 114, h: 30, text: '感应电动势 ε', parts: [['r','感应电动势 '],['i','ε']], html: '感应电动势 <i class=\'math-i\'>ε</i>', paths: ['ind'],
+        uniNote: '法拉第电磁感应定律：ε = −dΦ/dt（负号体现楞次定律）。' },
+      { id: 'emf_chem',  cat: 'qty',    x: 616,  y: 676, w: 114, h: 30, text: '化学电动势 ε', parts: [['r','化学电动势 '],['i','ε']], html: '化学电动势 <i class=\'math-i\'>ε</i>', paths: ['curr','ind'] },
+      { id: 'E_str',     cat: 'qty',    x: 678,  y: 110, w: 104, h: 30, text: '电场强度 E', parts: [['r','电场强度 '],['i','E']], html: '电场强度 <i class=\'math-i\'>E</i>', paths: ['elec'] },
+      { id: 'phi_e',     cat: 'qty',    x: 804,  y: 110, w: 88,  h: 30, text: '电势 φ', parts: [['r','电势 '],['i','φ']], html: '电势 <i class=\'math-i\'>φ</i>', paths: ['elec'],
+        uniNote: '静电场无旋（∮ E·dl = 0）才存在单值标势 φ，且 E = −∇φ（沿电场线电势降落最快）。' },
+      { id: 'e_field',   cat: 'field',  x: 741,  y: 170, w: 88,  h: 30, text: '静电场', html: '静电场', paths: ['elec','maxwell'],
+        uniNote: '有源无旋场：高斯定理 ∮ E·dS = Q/ε₀，环路定理 ∮ E·dl = 0（保守场）。' },
+      { id: 'fe',        cat: 'force',  x: 814,  y: 226, w: 106, h: 30, text: '静电场力 F', parts: [['r','静电场力 '],['i','F']], html: '静电场力 <i class=\'math-i\'>F</i>', paths: ['elec'] },
+      { id: 'f_non',     cat: 'force',  x: 810,  y: 390, w: 104, h: 30, text: '非静电力', html: '非静电力', paths: ['curr','ind'], cloze: true,
+        uniNote: '一切非静电场来源的驱动电荷作用力（洛伦兹力沿导体分力、感生电场力、化学作用力等）。' },
+      { id: 'b_field',   cat: 'field',  x: 744,  y: 484, w: 78,  h: 30, text: '磁场', html: '磁场', paths: ['mag','ind','maxwell'],
+        uniNote: '无源有旋场：高斯定理 ∮ B·dS = 0，麦克斯韦–安培环路定理 ∮ B·dl = μ₀(I + I_位移)。' },
+      { id: 'B_str',     cat: 'qty',    x: 824,  y: 534, w: 122, h: 30, text: '磁感应强度 B', parts: [['r','磁感应强度 '],['i','B']], html: '磁感应强度 <i class=\'math-i\'>B</i>', paths: ['mag','ind','maxwell'] },
+      { id: 'emf_gan',   cat: 'qty',    x: 846,  y: 598, w: 120, h: 30, text: '感生电动势 ε感', parts: [['r','感生电动势 '],['i','ε'],['sub','感']], html: '感生电动势 <i class=\'math-i\'>ε</i><sub>感</sub>', paths: ['ind'] },
+      { id: 'emf_dong',  cat: 'qty',    x: 846,  y: 654, w: 148, h: 30, text: '动生电动势 ε=Blv', parts: [['r','动生电动势 '],['i','ε'],['r','='],['i','Blv']], html: '动生电动势 <i class=\'math-i\'>ε</i> = <i class=\'math-i\'>Blv</i>', paths: ['ind'], cloze: true },
+      { id: 'f_chem',    cat: 'force',  x: 966,  y: 344, w: 112, h: 30, text: '化学作用力等', html: '化学作用力等', paths: ['curr','ind'] },
+      { id: 'f_ind',     cat: 'force',  x: 966,  y: 434, w: 108, h: 30, text: '感生电场力', html: '感生电场力', paths: ['ind'], cloze: true },
+      { id: 'ind_efield',cat: 'field',  x: 1018, y: 534, w: 96,  h: 30, text: '感生电场', html: '感生电场', paths: ['ind','maxwell'], cloze: true,
+        uniNote: '有旋无源场：∮ E_感·dl = −dΦ/dt ≠ 0（非保守场，不能定义电势，恰对应感生电动势）。' },
+      { id: 'disp_e',    cat: 'uni',    x: 1054, y: 170, w: 152, h: 32, text: '变化电场 / 位移电流', html: '变化电场 / 位移电流', paths: ['maxwell'], uni: true,
+        uniNote: '麦克斯韦核心预言：变化电场等效为位移电流 I_d = ε₀ dΦ_E/dt，与传导电流一样激发磁场。' },
+      { id: 'em_wave',   cat: 'uni',    x: 1054, y: 248, w: 110, h: 30, text: '电磁波', html: '电磁波', paths: ['maxwell'], uni: true,
+        uniNote: '变化电场与变化磁场在空间交替激发、以光速 c = 1/√(μ₀ε₀) 传播的横波。' }
+    ];
+
+    var EDGES = [
+      { id: 'e1',  from: 'sys',      to: 'ep',         label: '具有',           pts: [[244,259],[244,74]], lx: 244, ly: 164, paths: ['elec'] },
+      { id: 'e2',  from: 'sys',      to: 'polarity',   label: '具有',           pts: [[175,282],[152,282],[152,232],[122,232]], lx: 152, ly: 254, paths: ['elec'] },
+      { id: 'e3',  from: 'sys',      to: 'charge',     label: '具有',           pts: [[175,282],[152,282],[152,332],[130,332]], lx: 152, ly: 310, paths: ['elec','curr'] },
+      { id: 'e4',  from: 'sys',      to: 'q_static',   label: '包括',           pts: [[313,282],[344,282],[344,224],[381,224]], lx: 344, ly: 248, paths: ['elec'] },
+      { id: 'e5',  from: 'sys',      to: 'q_move',     label: '包括',           pts: [[313,282],[344,282],[344,344],[381,344]], lx: 344, ly: 320, paths: ['elec','curr','mag','ind'] },
+      { id: 'e6',  from: 'q_static', to: 'e_field',    label: '激发',           pts: [[434,205],[434,170],[695,170]], lx: 560, ly: 170, paths: ['elec','maxwell'] },
+      { id: 'e7',  from: 'e_field',  to: 'E_str',      label: '具有',           pts: [[741,155],[741,140],[678,140],[678,127]], lx: 678, ly: 140, paths: ['elec'] },
+      { id: 'e8',  from: 'e_field',  to: 'phi_e',      label: '具有',           pts: [[741,155],[741,140],[804,140],[804,127]], lx: 804, ly: 140, paths: ['elec'] },
+      { id: 'e8b', from: 'phi_e',    to: 'ep',         label: '决定 Ep=qφ',     pts: [[804,95],[804,22],[244,22],[244,38]], lx: 540, ly: 22, paths: ['elec'], cross: true,
+        note: '新增交叉连接：补全电势与电势能的直接桥梁 Ep = qφ（仅对无旋静电场成立）。' },
+      { id: 'e9',  from: 'q_static', to: 'fe',         label: '承受',           pts: [[485,224],[759,224]], lx: 620, ly: 224, paths: ['elec'] },
+      { id: 'e10', from: 'q_move',   to: 'fe',         label: '承受',           pts: [[434,325],[434,274],[814,274],[814,243]], lx: 620, ly: 274, paths: ['elec'] },
+      { id: 'e11', from: 'fe',       to: 'wf',         label: '保守力做功',     pts: [[867,226],[892,226],[892,56],[615,56]], lx: 892, ly: 140, paths: ['elec'] },
+      { id: 'e12', from: 'wf',       to: 'ep',         label: '改变',           pts: [[467,56],[296,56]], lx: 382, ly: 56, paths: ['elec'], cross: true,
+        note: '交叉闭环：静电场力做功 WF = −ΔEp（普物：∫qE·dl 与路径无关），闭环回系统能量。' },
+      { id: 'e13', from: 'q_move',   to: 'f_lor',      label: '承受',           pts: [[485,344],[542,344]], lx: 513, ly: 344, paths: ['mag','ind'] },
+      { id: 'e14', from: 'q_move',   to: 'current',    label: '定向移动 I=neSv', pts: [[434,363],[434,413]], lx: 434, ly: 388, paths: ['curr','mag'] },
+      { id: 'e14b',from: 'q_move',   to: 'b_field',    label: '激发',           pts: [[485,360],[504,360],[504,464],[744,464],[744,467]], lx: 556, ly: 464, paths: ['mag'],
+        note: '新增勘误补全：运动电荷本身即可激发磁场（微观源），电流是其宏观集合。' },
+      { id: 'e15', from: 'charge',   to: 'current',    label: 'I = q/t',        pts: [[84,347],[84,434],[381,434]], lx: 228, ly: 434, paths: ['curr'], cross: true,
+        note: '交叉连接：宏观定义式 I = q/t 与微观决定式 I = neSv 在「电流」节点汇合。' },
+      { id: 'e16', from: 'current',  to: 'f_amp',      label: '承受',           pts: [[485,434],[546,434]], lx: 515, ly: 434, paths: ['mag'] },
+      { id: 'e17', from: 'f_lor',    to: 'f_amp',      label: '宏观表现',       pts: [[612,359],[612,417]], lx: 612, ly: 388, paths: ['mag'],
+        note: '安培力是载流子所受洛伦兹力经晶格碰撞传递给导体的宏观合力，并非非静电力。' },
+      { id: 'e18', from: 'current',  to: 'b_field',    label: '激发',           pts: [[434,453],[434,484],[703,484]], lx: 590, ly: 484, paths: ['mag','ind','maxwell'] },
+      { id: 'e19', from: 'source',   to: 'current',    label: '驱动',           pts: [[383,534],[356,534],[356,496],[434,496],[434,455]], lx: 356, ly: 512, paths: ['curr','ind'] },
+      { id: 'e20', from: 'source',   to: 'emf',        label: '具有',           pts: [[434,553],[434,621]], lx: 434, ly: 586, paths: ['curr','ind'] },
+      { id: 'e21', from: 'b_field',  to: 'B_str',      label: '具有',           pts: [[783,484],[824,484],[824,517]], lx: 824, ly: 498, paths: ['mag','ind','maxwell'] },
+      { id: 'e22', from: 'B_str',    to: 'flux',       label: '决定',           pts: [[763,534],[670,534]], lx: 716, ly: 534, paths: ['ind'] },
+      { id: 'e23', from: 'B_str',    to: 'ind_efield', label: '变化激发',       pts: [[885,534],[968,534]], lx: 927, ly: 534, paths: ['ind','maxwell'] },
+      { id: 'e23b',from: 'ind_efield',to:'f_ind',      label: '施力产生',       pts: [[1018,519],[1018,482],[966,482],[966,451]], lx: 966, ly: 482, paths: ['ind'], cross: true,
+        note: '关键勘误接通：原图「感生电场」与「感生电场力」断开，现打通 B 变化→感生电场→感生电场力→感生电动势。' },
+      { id: 'e24', from: 'flux',     to: 'emf_ind',    label: '变化导致',       pts: [[616,549],[616,591]], lx: 616, ly: 570, paths: ['ind'], cross: true,
+        note: '交叉连接：法拉第电磁感应定律（ε = −dΦ/dt），宏观层面统一感生与动生电动势。' },
+      { id: 'e25', from: 'emf',      to: 'emf_ind',    label: '包括',           pts: [[480,638],[518,638],[518,608],[557,608]], lx: 518, ly: 608, paths: ['ind'] },
+      { id: 'e26', from: 'emf',      to: 'emf_chem',   label: '包括',           pts: [[480,638],[518,638],[518,676],[557,676]], lx: 518, ly: 676, paths: ['curr','ind'] },
+      { id: 'e27', from: 'emf_ind',  to: 'emf_gan',    label: '包括',           pts: [[673,608],[730,608],[730,598],[784,598]], lx: 730, ly: 598, paths: ['ind'] },
+      { id: 'e28', from: 'emf_ind',  to: 'emf_dong',   label: '包括',           pts: [[673,608],[730,608],[730,654],[770,654]], lx: 730, ly: 654, paths: ['ind'] },
+      { id: 'e29', from: 'f_non',    to: 'f_lor',      label: '包括(沿杆分力)', pts: [[810,375],[810,344],[682,344]], lx: 746, ly: 344, paths: ['ind'] },
+      { id: 'e30', from: 'f_non',    to: 'f_chem',     label: '包括',           pts: [[810,375],[810,344],[908,344]], lx: 866, ly: 344, paths: ['curr','ind'] },
+      { id: 'e31', from: 'f_non',    to: 'f_ind',      label: '包括',           pts: [[810,405],[810,434],[910,434]], lx: 860, ly: 434, paths: ['ind'] },
+      { id: 'e32', from: 'f_lor',    to: 'emf_dong',   label: '沿导体分力导致', pts: [[612,329],[612,300],[1142,300],[1142,654],[922,654]], lx: 846, ly: 300, paths: ['ind'], cross: true,
+        note: '勘误精准化：洛伦兹力总功为零，其沿导体棒分力充当非静电力导致动生电动势 ε = Blv。' },
+      { id: 'e33', from: 'f_ind',    to: 'emf_gan',    label: '导致',           pts: [[1020,434],[1092,434],[1092,598],[908,598]], lx: 1092, ly: 516, paths: ['ind'], cross: true,
+        note: '交叉闭环：感生电场力沿闭合回路积分即为感生电动势（非保守力做功）。' },
+      { id: 'e34', from: 'f_chem',   to: 'emf_chem',   label: '导致',           pts: [[1022,344],[1218,344],[1218,712],[616,712],[616,693]], lx: 980, ly: 712, paths: ['curr','ind'],
+        note: '新增补全：化学作用力等充当非静电力，建立化学电池电动势。' },
+      { id: 'u1',  from: 'e_field',  to: 'disp_e',     label: '变化形成',       pts: [[785,170],[976,170]], lx: 934, ly: 170, paths: ['maxwell'], uni: true,
+        note: '普物延伸：变化的电场等效为位移电流 I_d = ε₀ dΦ_E/dt。' },
+      { id: 'u2',  from: 'disp_e',   to: 'em_wave',    label: '激发磁场并互生', pts: [[1054,186],[1054,231]], lx: 1054, ly: 208, paths: ['maxwell'], uni: true,
+        note: '普物延伸（麦克斯韦对称）：变化电场激发磁场，与变化磁场激发感生电场交替传播形成电磁波。' },
+      { id: 'u3',  from: 'ind_efield',to:'em_wave',    label: '互生传播',       pts: [[1066,534],[1182,534],[1182,248],[1111,248]], lx: 1182, ly: 390, paths: ['maxwell'], uni: true,
+        note: '普物延伸：麦克斯韦方程组将电与磁统一为以光速传播的电磁波。' }
+    ];
+
+    var NODE_MAP = {};
+    NODES.forEach(function(n) { NODE_MAP[n.id] = n; });
+    var EDGE_MAP = {};
+    EDGES.forEach(function(e) { EDGE_MAP[e.id] = e; });
+
+    var state = {
+      path: 'all',
+      showUni: true,
+      highlightCross: false,
+      cloze: false,
+      revealed: new Set(),
+      selectedId: null,
+      selectedKind: null
+    };
+
+    function el(tag, attrs, txt) {
+      var n = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function(k) { n.setAttribute(k, attrs[k]); });
+      }
+      if (txt !== undefined && txt !== null) n.textContent = txt;
+      return n;
+    }
+
+    function isHidden(node) { return state.cloze && node.cloze && !state.revealed.has(node.id); }
+    function visibleNodes() { return NODES.filter(function(n) { return state.showUni || !n.uni; }); }
+    function visibleEdges() { return EDGES.filter(function(e) { return state.showUni || !e.uni; }); }
+
+    function updateClozeStat() {
+      var total = visibleNodes().filter(function(n) { return n.cloze; }).length;
+      if (state.cloze) {
+        clozeStat.classList.remove('hidden');
+        clozeStat.textContent = state.revealed.size + '/' + total;
+      } else {
+        clozeStat.classList.add('hidden');
+      }
+    }
+
+    function updateInspector() {
+      btnReset.classList.toggle('hidden', !state.selectedId && !state.highlightCross && state.path === 'all');
+
+      if (state.selectedKind === 'edge' && EDGE_MAP[state.selectedId]) {
+        var e = EDGE_MAP[state.selectedId];
+        var a = NODE_MAP[e.from];
+        var b = NODE_MAP[e.to];
+        var aHtml = isHidden(a) ? '？' : a.html;
+        var bHtml = isHidden(b) ? '？' : b.html;
+        var badge = e.uni
+          ? '<span class=\'tag-pill\' style=\'background:#486380;color:#fff;\'>普物延伸</span>'
+          : (e.cross
+            ? '<span class=\'tag-pill\' style=\'background:#b64336;color:#fff;\'>交叉连接</span>'
+            : '<span class=\'tag-pill\' style=\'background:var(--surface);color:var(--primary);\'>命题</span>');
+        var note = e.note ? ' <span style=\'color:var(--text-3)\'>· ' + e.note + '</span>' : '';
+        inspectorBody.innerHTML = badge + '<strong style=\'color:var(--text)\'>【' + aHtml + '】</strong> — <span style=\'color:#b64336;font-weight:600\'>' + e.label + '</span> → <strong style=\'color:var(--text)\'>【' + bHtml + '】</strong>' + note;
+        return;
+      }
+
+      if (state.selectedKind === 'node' && NODE_MAP[state.selectedId]) {
+        var n = NODE_MAP[state.selectedId];
+        var rel = visibleEdges().filter(function(ed) { return ed.from === n.id || ed.to === n.id; });
+        var list = rel.map(function(ed) {
+          var aa = isHidden(NODE_MAP[ed.from]) ? '？' : NODE_MAP[ed.from].html;
+          var bb = isHidden(NODE_MAP[ed.to]) ? '？' : NODE_MAP[ed.to].html;
+          return '【' + aa + '】→(' + ed.label + ')→【' + bb + '】';
+        }).join(' ； ');
+        var uniTxt = (state.showUni && n.uniNote)
+          ? '<div class=\'uni-note\'><strong>普物微注：</strong>' + n.uniNote + '</div>'
+          : '';
+        inspectorBody.innerHTML = '<div><span class=\'tag-pill\' style=\'background:var(--surface);color:var(--primary);\'>' + CAT_STYLE[n.cat].label + '</span><strong style=\'color:var(--text)\'>' + (isHidden(n) ? '？' : n.html) + '</strong> <span style=\'color:var(--text-3)\'>（' + rel.length + ' 条命题）：</span><span>' + list + '</span></div>' + uniTxt;
+        return;
+      }
+
+      if (state.cloze) {
+        inspectorBody.innerHTML = '<strong style=\'color:var(--accent)\'>课堂挖空模式：</strong>已隐藏 8 个高频核心节点，点击带 <strong style=\'color:var(--accent)\'>？</strong> 的节点自测还原。';
+      } else if (state.highlightCross) {
+        inspectorBody.innerHTML = '<strong style=\'color:#b64336\'>交叉连接高亮（7 条）：</strong>包含静电场保守功与 Ep=qφ 闭环、电流宏微观汇合、法拉第定律、感生电场→感生电场力→感生电动势及洛伦兹力沿杆分力→动生电动势。';
+      } else if (state.path !== 'all') {
+        var names = {
+          elec: '静电场与保守功闭环：静电场为有源无旋保守场，可定义电势 φ 与电势能 Ep = qφ，静电场力做功 WF = −ΔEp。',
+          curr: '电流与电路源：电荷量定义 I = q/t，运动电荷定向移动决定 I = neSv，非静电力（如化学作用力）建立电源电动势驱动电流。',
+          mag: '磁场与磁力：运动电荷与电流共同激发无源磁场，运动电荷受洛伦兹力，载流导体受安培力（洛伦兹力的宏观表现）。',
+          ind: '电磁感应双通路：磁通量变化产生感应电动势 ε = −dΦ/dt；微观上分感生电场力与洛伦兹力沿杆分力两条路。',
+          maxwell: '麦克斯韦对称（普物延伸）：变化磁场激发感生电场，变化电场（位移电流）激发磁场，两者交替传播形成电磁波。'
+        };
+        inspectorBody.innerHTML = '<strong style=\'color:var(--primary)\'>主线聚焦：</strong>' + names[state.path];
+      } else {
+        inspectorBody.innerHTML = '共 <strong style=\'color:var(--text)\'>' + visibleNodes().length + ' 节点、' + visibleEdges().length + ' 条命题</strong>。点击任意节点/连线查看完整命题与普物微注，或用上方按钮切换主线聚焦与课堂挖空。';
+      }
+    }
+
+    function renderNodeLabel(g, n) {
+      if (isHidden(n)) {
+        g.appendChild(el('text', {
+          x: n.x, y: n.y + 4.5, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: '#8a5a3b'
+        }, '？点击还原'));
+        return;
+      }
+      if (n.lines) {
+        n.lines.forEach(function(ln, idx) {
+          g.appendChild(el('text', {
+            x: n.x, y: n.y - 4 + idx * 15, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '600', fill: '#2b2a26'
+          }, ln));
+        });
+        return;
+      }
+      var t = el('text', {
+        x: n.x, y: n.y + 4, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '600',
+        fill: n.uni ? '#2f465e' : '#2b2a26'
+      });
+      if (n.parts) {
+        n.parts.forEach(function(pt) {
+          var kind = pt[0];
+          var val = pt[1];
+          var ts = el('tspan', null, val);
+          if (kind === 'i') { ts.setAttribute('font-family', 'Georgia, \'Times New Roman\', serif'); ts.setAttribute('font-style', 'italic'); }
+          if (kind === 'sub') { ts.setAttribute('font-size', '9'); ts.setAttribute('dy', '3'); }
+          if (kind === 'subi') { ts.setAttribute('font-size', '9'); ts.setAttribute('dy', '3'); ts.setAttribute('font-family', 'Georgia, \'Times New Roman\', serif'); ts.setAttribute('font-style', 'italic'); }
+          t.appendChild(ts);
+        });
+      } else {
+        t.textContent = n.text;
+      }
+      g.appendChild(t);
+    }
+
+    function render() {
+      var pBtns = document.querySelectorAll('.path-btn');
+      pBtns.forEach(function(b) {
+        b.classList.toggle('active', !state.highlightCross && state.path === b.dataset.path);
+      });
+      btnUni.textContent = state.showUni ? '普物延伸：开' : '普物延伸：关（纯高中）';
+      btnUni.classList.toggle('active-uni', state.showUni);
+      btnCross.classList.toggle('active-cross', state.highlightCross);
+      btnCloze.classList.toggle('active-cloze', state.cloze);
+      updateClozeStat();
+
+      var vNodes = visibleNodes();
+      var vEdges = visibleEdges();
+      var activeNodes = new Set();
+      var activeEdges = new Set();
+
+      if (state.selectedId) {
+        if (state.selectedKind === 'node') {
+          activeNodes.add(state.selectedId);
+          vEdges.forEach(function(e) {
+            if (e.from === state.selectedId || e.to === state.selectedId) {
+              activeEdges.add(e.id); activeNodes.add(e.from); activeNodes.add(e.to);
+            }
+          });
+        } else if (state.selectedKind === 'edge' && EDGE_MAP[state.selectedId]) {
+          var se = EDGE_MAP[state.selectedId];
+          activeEdges.add(se.id); activeNodes.add(se.from); activeNodes.add(se.to);
+        }
+      } else if (state.highlightCross) {
+        vEdges.filter(function(e) { return e.cross; }).forEach(function(e) {
+          activeEdges.add(e.id); activeNodes.add(e.from); activeNodes.add(e.to);
+        });
+      } else if (state.path !== 'all') {
+        vEdges.filter(function(e) { return e.paths.indexOf(state.path) >= 0; }).forEach(function(e) {
+          activeEdges.add(e.id); activeNodes.add(e.from); activeNodes.add(e.to);
+        });
+        vNodes.filter(function(n) { return n.paths.indexOf(state.path) >= 0; }).forEach(function(n) { activeNodes.add(n.id); });
+      }
+      var hasFocus = activeNodes.size > 0 || activeEdges.size > 0;
+
+      svg.innerHTML = '';
+      var defs = el('defs');
+      function mkArr(id, color) {
+        var m = el('marker', { id: id, viewBox: '0 0 10 10', refX: '8.5', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto' });
+        m.appendChild(el('path', { d: 'M 1 1.5 L 9 5 L 1 8.5 z', fill: color }));
+        return m;
+      }
+      defs.appendChild(mkArr('arr-norm', '#5a5750'));
+      defs.appendChild(mkArr('arr-cross', '#b64336'));
+      defs.appendChild(mkArr('arr-uni', '#486380'));
+      svg.appendChild(defs);
+
+      var edgesLayer = el('g');
+      vEdges.forEach(function(e) {
+        var dimmed = hasFocus && !activeEdges.has(e.id);
+        var isCrossEmph = e.cross && (state.highlightCross || (state.selectedKind === 'edge' && state.selectedId === e.id));
+        var g = el('g', { class: 'edge-g' + (dimmed ? ' dimmed' : '') });
+        var d = 'M ' + e.pts.map(function(p) { return p[0] + ' ' + p[1]; }).join(' L ');
+        g.appendChild(el('path', { d: d, fill: 'none', stroke: 'transparent', 'stroke-width': '12' }));
+
+        var stroke = e.uni ? '#486380' : (isCrossEmph ? '#b64336' : (e.cross ? '#8a5a3b' : '#6c675d'));
+        var marker = e.uni ? 'url(#arr-uni)' : (isCrossEmph ? 'url(#arr-cross)' : 'url(#arr-norm)');
+        var pAttrs = { d: d, fill: 'none', stroke: stroke, 'stroke-width': isCrossEmph ? '2.2' : '1.25', 'marker-end': marker };
+        if (e.uni) pAttrs['stroke-dasharray'] = '5 3';
+        else if (e.cross && state.highlightCross) { pAttrs['stroke-dasharray'] = '6 3.5'; pAttrs['class'] = 'cross-anim'; }
+        g.appendChild(el('path', pAttrs));
+
+        var pw = Math.max(30, e.label.length * 10.2 + 10);
+        var ph = 17;
+        g.appendChild(el('rect', {
+          x: e.lx - pw / 2, y: e.ly - ph / 2, width: pw, height: ph, rx: 4,
+          fill: '#fffdf8',
+          stroke: isCrossEmph ? '#b64336' : (e.uni ? '#486380' : 'none'),
+          'stroke-width': (isCrossEmph || e.uni) ? '0.8' : '0'
+        }));
+        g.appendChild(el('text', {
+          x: e.lx, y: e.ly + 3.8, 'text-anchor': 'middle',
+          'font-size': '10.2', 'font-weight': isCrossEmph ? '700' : '600',
+          fill: e.uni ? '#486380' : (isCrossEmph ? '#b64336' : '#b83c30')
+        }, e.label));
+
+        g.addEventListener('click', function(ev) {
+          ev.stopPropagation();
+          state.selectedId = e.id;
+          state.selectedKind = 'edge';
+          render();
+        });
+        edgesLayer.appendChild(g);
+      });
+      svg.appendChild(edgesLayer);
+
+      var nodesLayer = el('g');
+      vNodes.forEach(function(n) {
+        var st = CAT_STYLE[n.cat];
+        var dimmed = hasFocus && !activeNodes.has(n.id);
+        var sel = state.selectedKind === 'node' && state.selectedId === n.id;
+        var hidden = isHidden(n);
+        var g = el('g', { class: 'node-g' + (dimmed ? ' dimmed' : '') });
+        var x0 = n.x - n.w / 2;
+        var y0 = n.y - n.h / 2;
+        g.appendChild(el('rect', {
+          x: x0, y: y0, width: n.w, height: n.h, rx: st.rx,
+          fill: hidden ? '#faf8f2' : st.fill,
+          stroke: hidden ? '#8a5a3b' : st.stroke,
+          'stroke-width': sel ? '2.4' : '1.4',
+          'stroke-dasharray': hidden ? '4 3' : st.dash
+        }));
+        renderNodeLabel(g, n);
+        g.addEventListener('click', function(ev) {
+          ev.stopPropagation();
+          if (hidden) state.revealed.add(n.id);
+          state.selectedId = n.id;
+          state.selectedKind = 'node';
+          render();
+        });
+        nodesLayer.appendChild(g);
+      });
+      svg.appendChild(nodesLayer);
+
+      updateInspector();
+    }
+
+    svg.addEventListener('click', function() {
+      if (state.selectedId) { state.selectedId = null; state.selectedKind = null; render(); }
+    });
+    document.querySelectorAll('.path-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        state.path = btn.dataset.path;
+        if (state.path === 'maxwell') state.showUni = true;
+        state.highlightCross = false;
+        state.selectedId = null;
+        state.selectedKind = null;
+        render();
+      });
+    });
+    btnUni.addEventListener('click', function() {
+      state.showUni = !state.showUni;
+      if (!state.showUni && state.path === 'maxwell') state.path = 'all';
+      state.selectedId = null;
+      state.selectedKind = null;
+      render();
+    });
+    btnCross.addEventListener('click', function() {
+      state.highlightCross = !state.highlightCross;
+      if (state.highlightCross) { state.path = 'all'; state.selectedId = null; state.selectedKind = null; }
+      render();
+    });
+    btnCloze.addEventListener('click', function() {
+      state.cloze = !state.cloze;
+      state.revealed.clear();
+      state.selectedId = null;
+      state.selectedKind = null;
+      render();
+    });
+    document.getElementById('btn-errata').addEventListener('click', function() { errataPanel.classList.toggle('hidden'); });
+    document.getElementById('btn-close-errata').addEventListener('click', function() { errataPanel.classList.add('hidden'); });
+    btnReset.addEventListener('click', function() {
+      state.path = 'all';
+      state.highlightCross = false;
+      state.selectedId = null;
+      state.selectedKind = null;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
