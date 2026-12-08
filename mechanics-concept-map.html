@@ -121,33 +121,6 @@
     .pill-btn.active-cloze { background: var(--accent); color: #ffffff; border-color: var(--accent); }
     .hidden { display: none !important; }
 
-    .errata-panel {
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--paper);
-      padding: 12px 14px;
-      font-size: 12px;
-      line-height: 1.65;
-    }
-    .errata-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-    .errata-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 10px;
-    }
-    .errata-box {
-      border-radius: 8px;
-      padding: 10px 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-    .errata-box p { margin: 5px 0 0; color: var(--text-2); }
-
     .map-card {
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -170,8 +143,8 @@
       border: 1px solid var(--border);
       background: var(--paper);
       padding: 10px 14px;
-      font-size: 12px;
-      line-height: 1.65;
+      font-size: 12.5px;
+      line-height: 1.7;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -193,15 +166,22 @@
       border-top: 1px solid var(--border);
       color: var(--uni);
     }
-    .err-note {
-      margin-top: 4px;
-      color: var(--accent);
-    }
+
+    /* KaTeX HTML inline styling */
+    .km { display: inline; font-family: 'KaTeX_Main', Georgia, serif; font-weight: 400; font-size: 1.04em; letter-spacing: 0.01em; }
+    .kv { font-family: 'KaTeX_Math', Georgia, serif; font-style: italic; font-weight: 400; }
+    .kn { font-family: 'KaTeX_Main', Georgia, serif; font-style: normal; font-weight: 400; }
+    .kzh { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-style: normal; font-weight: 500; font-size: 0.88em; }
+    .km sub, .km sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    .km sup { top: -0.42em; }
+    .km sub { bottom: -0.22em; }
+    .kfrac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; font-size: 0.8em; margin: 0 2px; }
+    .kfrac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px 1px; }
+    .kfrac > span:last-child { padding: 1px 2px 0; }
+    .kbar { display: inline-block; border-top: 1px solid currentColor; line-height: 0.95; padding-top: 1px; }
 
     .node-g, .edge-g { cursor: pointer; transition: opacity 0.2s ease; }
     .dimmed { opacity: 0.14; }
-    .math-i { font-family: 'KaTeX_Math', Georgia, "Times New Roman", serif; font-style: italic; }
-    .math-n { font-family: 'KaTeX_Main', Georgia, "Times New Roman", serif; font-style: normal; }
     svg text { user-select: none; }
     .cross-anim { animation: crossPulse 1.6s ease-in-out infinite; }
     @keyframes crossPulse {
@@ -218,7 +198,7 @@
           <span class="badge">诺瓦克交互概念图</span>
           <span><strong>焦点问题：</strong>物体或系统如何通过“运动描述—牛顿动力学—空间/时间积累—守恒与对称”构成经典力学自洽网络？</span>
         </div>
-        <h1>高中物理 · 经典力学全景概念图（勘误补全 + 普物一层延伸）</h1>
+        <h1>高中物理 · 经典力学全景概念图（高中核心 + 普物一层延伸）</h1>
       </div>
       <div class="legend">
         <span class="lg-item"><span class="lg-dot lg-rect" style="background:#e4f1e8;border-color:#3d5a4c;"></span>主体 / 系统</span>
@@ -243,50 +223,26 @@
       </div>
       <div class="ctrl-group">
         <button id="btn-uni" type="button" class="pill-btn active-uni">普物延伸：开</button>
-        <button id="btn-cross" type="button" class="pill-btn">交叉连接 (8)</button>
+        <button id="btn-cross" type="button" class="pill-btn">交叉连接</button>
         <button id="btn-cloze" type="button" class="pill-btn">课堂挖空 <span id="cloze-stat" class="hidden"></span></button>
-        <button id="btn-errata" type="button" class="pill-btn" style="color:var(--accent);">6 处勘误说明</button>
         <button id="btn-reset" type="button" class="pill-btn hidden" style="color:var(--text-3);">重置</button>
       </div>
     </div>
 
-    <section id="errata-panel" class="errata-panel hidden">
-      <div class="errata-top">
-        <strong style="color:var(--primary);font-size:13px;">相对原草图的 6 处物理勘误补全与普物一层延伸</strong>
-        <button id="btn-close-errata" type="button" class="pill-btn" style="padding:2px 8px;font-size:11px;">收起 ✕</button>
-      </div>
-      <div class="errata-grid">
-        <div class="errata-box">
-          <strong style="color:#a84e45;">6 处物理勘误与断链补通</strong>
-          <p>1. <strong>修正系统动能定理中的「总功」</strong>：原图将系统动能变化归因于「合外力的功 <i class="math-i">W</i>=<i class="math-i">F</i>⋅<i class="math-i">s</i>」。对多物体系统，内力做功之和未必为零，改变总动能的是<strong>总功 <i class="math-i">W</i><sub>总</sub>=<i class="math-i">W</i><sub>外</sub>+<i class="math-i">W</i><sub>内</sub></strong>（单质点才简化为合外力功），且恒力功须含夹角 <i class="math-i">Fs</i>cos<i class="math-i">θ</i>；反观动量定理，内力冲量恒抵消，确只取决于合外力冲量。</p>
-          <p>2. <strong>补通「质量 <i class="math-i">m</i> → 加速度 <i class="math-i">a</i>」惯性主干</strong>：原图质量仅指向引力场，遗漏了牛顿第二定律的另一半——质量作为惯性量度反比制约加速度（<i class="math-i">a</i>=<i class="math-i">F</i><sub>合</sub>/<i class="math-i">m</i>）。</p>
-          <p>3. <strong>闭合「引力场 → 重力」悬空死胡同</strong>：原图引力场无下游出口，现接通「引力场 → 施力于质量 → 万有引力/重力」，与电磁学中「场→力」闭环镜像对应。</p>
-          <p>4. <strong>消除三组符号撞车</strong>：区分分力 <i class="math-i">F</i> 与合外力 <i class="math-i">F</i><sub>合</sub>；区分重力势能 <i class="math-i">E</i><sub>pG</sub> 与弹性势能 <i class="math-i">E</i><sub>ps</sub>；弹簧弹力由易与摩擦力混淆的 <i class="math-i">f</i>=<i class="math-i">kx</i> 规范为 <i class="math-i">F</i><sub>弹</sub>=<i class="math-i">kx</i>。</p>
-          <p>5. <strong>明确保守力做功负号与势能系统归属</strong>：标注 <i class="math-i">W</i><sub>G</sub>=−Δ<i class="math-i">E</i><sub>pG</sub>、<i class="math-i">W</i><sub>弹</sub>=−Δ<i class="math-i">E</i><sub>ps</sub>（做正功势能减小），并注明势能归属于含地球或弹簧的系统。</p>
-          <p>6. <strong>点明「其他力」的物理界定</strong>：其他力指除重力与系统内弹簧弹力之外的力（如外拉力、滑动摩擦力等），<i class="math-i">W</i><sub>其</sub>=0 为机械能守恒判据，滑动摩擦力做功常伴随机械能向内能耗散。</p>
-        </div>
-        <div class="errata-box">
-          <strong style="color:var(--uni);">大学普通物理一层延伸（克制留白，可一键切换纯高中）</strong>
-          <p>1. <strong>平动—转动对称（2 节点）</strong>：在动量支路外侧仅延伸一层——力对参考点取叉积得<strong>力矩 <i class="math-i">M</i>=<i class="math-i">r</i>×<i class="math-i">F</i></strong>，动量取叉积得<strong>角动量 <i class="math-i">L</i>=<i class="math-i">r</i>×<i class="math-i">p</i></strong>，力矩的时间积累改变角动量（角动量定理，统一高中开普勒第二定律）。</p>
-          <p>2. <strong>保守场与引力势（1 节点）</strong>：在引力场下方延伸<strong>引力势 <i class="math-i">φ</i><sub>g</sub>（保守场）</strong>，接通 <i class="math-i">E</i><sub>pG</sub>=<i class="math-i">mφ</i><sub>g</sub>=−<i class="math-i">GMm</i>/<i class="math-i">r</i>，与电磁学「电势 <i class="math-i">φ</i> → <i class="math-i">E</i><sub>p</sub>=<i class="math-i">qφ</i>」严格类比。</p>
-          <p>3. <strong>微积分与质心微注</strong>：点击「位置/速度/加速度、合外力、总功、冲量、机械能、动量」可在底部查看对应的导数/积分式、质心运动定理与时空对称守恒微注，不增加主图视觉负担。</p>
-        </div>
-      </div>
-    </section>
-
     <main class="map-card">
-      <svg id="map-svg" viewBox="0 0 1366 732" role="img" aria-label="经典力学全景诺瓦克概念图"></svg>
+      <svg id="map-svg" viewBox="0 0 1366 732" role="img" aria-label="经典力学全景诺瓦克概念图（交互版）"></svg>
     </main>
 
     <footer class="inspector">
       <div id="inspector-body" style="color:var(--text-2);"></div>
-      <span class="inspector-hint">点击节点 / 连线查看完整命题、勘误注记与普物微注 · 点空白处恢复全图</span>
+      <span class="inspector-hint">点击节点 / 连线查看完整命题与普物微注 · 点空白处恢复全图</span>
     </footer>
   </div>
 
   <script>
-    (function() {
+  (function() {
     'use strict';
+    var DATA = {"viewBoxUni":"0 0 1366 732","viewBoxHs":"0 0 1254 676","catStyle":{"entity":{"fill":"#e4f1e8","stroke":"#3d5a4c","rx":6,"dash":"none","label":"主体/系统"},"qty":{"fill":"#f1f2da","stroke":"#7a8446","rx":15,"dash":"none","label":"状态量/固有属性"},"motion":{"fill":"#e6e8f6","stroke":"#535d8f","rx":15,"dash":"none","label":"运动形态"},"field":{"fill":"#f9e6ce","stroke":"#b86b24","rx":15,"dash":"none","label":"场"},"force":{"fill":"#f7e0dd","stroke":"#a84e45","rx":15,"dash":"none","label":"力与过程量"},"uni":{"fill":"#e5edf5","stroke":"#486380","rx":15,"dash":"5 3","label":"普物延伸"}},"nodes":[{"id":"sys","cat":"entity","x":342,"y":454,"w":152,"h":48,"label":"普通物体或普通物体组成的系统","lines":["普通物体或","普通物体组成的系统"],"paths":["kin","dyn","energy","mom","grav"],"uniNote":"多质点系可引入质心 $r_{\\mathrm{c}} = \\frac{\\Sigma m_i r_i}{M}$，整体平动服从质心运动定理 $F_{\\text{外}} = Ma_{\\mathrm{c}}$。"},{"id":"geom","cat":"qty","x":174,"y":454,"w":74,"h":30,"label":"几何量","paths":["grav"],"uniNote":"当物体形状与尺寸不可忽略时，需引入刚体模型与转动惯量 $I = \\int r^2\\,\\mathrm{d}m$。"},{"id":"mass","cat":"qty","x":342,"y":624,"w":86,"h":32,"label":"质量 $m$","paths":["dyn","grav","energy","mom"],"uniNote":"惯性质量与引力质量严格相等（等效原理），是牛顿动力学与万有引力的共同枢纽。"},{"id":"grav_field","cat":"field","x":202,"y":624,"w":78,"h":30,"label":"引力场","paths":["grav","uni"],"cloze":true,"uniNote":"保守有源场：引力场强 $g = -\\frac{GM}{r^2}$，满足高斯定理 $\\oint g\\cdot\\mathrm{d}S = -4\\pi GM$ 与环路定理 $\\oint g\\cdot\\mathrm{d}l = 0$。"},{"id":"grav_pot","cat":"uni","x":202,"y":696,"w":142,"h":30,"label":"引力势 $\\varphi_{\\mathrm{g}}$ (保守场)","paths":["grav","uni"],"uni":true,"uniNote":"引力场无旋（$\\oint g\\cdot\\mathrm{d}l = 0$）故存在单值标量引力势 $\\varphi_{\\mathrm{g}} = -\\frac{GM}{r}$，引力势能 $E_{\\mathrm{pG}} = m\\varphi_{\\mathrm{g}}$，与静电场 $E_{\\mathrm{p}} = q\\varphi$ 严格对应。"},{"id":"pos","cat":"qty","x":342,"y":332,"w":88,"h":32,"label":"位置 $r$","paths":["kin","dyn"],"uniNote":"位矢 $r(t)$ 是时间的矢量函数，位移 $\\Delta r = r(t_2) - r(t_1) = \\int v\\,\\mathrm{d}t$。"},{"id":"vel","cat":"qty","x":342,"y":244,"w":88,"h":32,"label":"速度 $v$","paths":["kin","dyn","energy","mom"],"uniNote":"瞬时速度 $v = \\frac{\\mathrm{d}r}{\\mathrm{d}t}$（沿轨迹切线方向），同时决定平动动能 $\\frac{1}{2}mv^2$ 与动量 $mv$。"},{"id":"acc","cat":"qty","x":342,"y":156,"w":98,"h":32,"label":"加速度 $a$","paths":["kin","dyn"],"cloze":true,"uniNote":"$a = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\frac{\\mathrm{d}^2r}{\\mathrm{d}t^2}$；自然坐标系下分解为切向加速度 $a_{\\mathrm{t}} = \\frac{\\mathrm{d}v}{\\mathrm{d}t}$ 与法向加速度 $a_{\\mathrm{n}} = \\frac{v^2}{\\rho}$。"},{"id":"traj","cat":"motion","x":202,"y":332,"w":66,"h":30,"label":"轨迹","paths":["kin"]},{"id":"line_mot","cat":"motion","x":94,"y":282,"w":88,"h":30,"label":"直线运动","paths":["kin"]},{"id":"curve_mot","cat":"motion","x":94,"y":382,"w":88,"h":30,"label":"曲线运动","paths":["kin"]},{"id":"force","cat":"force","x":724,"y":114,"w":84,"h":30,"label":"力 $F$","paths":["dyn","energy","mom"]},{"id":"net_force","cat":"force","x":1085,"y":114,"w":112,"h":30,"label":"合外力 $F_{\\text{合}}$","paths":["dyn","energy","mom","uni"],"cloze":true,"uniNote":"牛顿第二定律普遍形式：$F_{\\text{外}} = \\frac{\\mathrm{d}p}{\\mathrm{d}t} = Ma_{\\mathrm{c}}$，适用于变质量与多质点系。"},{"id":"gravity","cat":"force","x":568,"y":216,"w":110,"h":30,"label":"重力 $G=mg$","paths":["energy","grav"],"uniNote":"地表重力是万有引力与地球自转惯性离心力的合力近似；万有引力为有心保守力。"},{"id":"spring_f","cat":"force","x":724,"y":216,"w":134,"h":30,"label":"弹簧弹力 $F_{\\text{弹}}=kx$","paths":["energy"],"uniNote":"胡克定律矢量式 $F = -kx$，属于与形变路径无关的保守力。"},{"id":"other_f","cat":"force","x":860,"y":216,"w":80,"h":30,"label":"其他力","paths":["energy"],"uniNote":"除重力与系统内弹簧弹力之外的所有外力与非保守内力（如外拉力、滑动摩擦力、电磁力等）。"},{"id":"work_g","cat":"force","x":568,"y":316,"w":110,"h":30,"label":"重力做功 $W_G$","paths":["energy"]},{"id":"work_s","cat":"force","x":724,"y":316,"w":110,"h":30,"label":"弹簧做功 $W_{\\text{弹}}$","paths":["energy"]},{"id":"work_other","cat":"force","x":860,"y":316,"w":118,"h":30,"label":"其他力做功 $W_{\\text{其}}$","paths":["energy"],"cloze":true,"uniNote":"一对滑动摩擦力总功 $W_f = -f s_{\\text{相对}} < 0$，机械能不可逆地转化为内能 $Q$。"},{"id":"work_net","cat":"force","x":1006,"y":316,"w":146,"h":30,"label":"总功 $W=W_{\\text{外}}+W_{\\text{内}}$","paths":["energy"],"cloze":true,"uniNote":"变力功一般式 $W = \\int F\\cdot\\mathrm{d}r$；恒力功 $W = Fs\\cos\\theta$。多质点系中内力总功一般不为零，故系统动能定理为 $W_{\\text{外}} + W_{\\text{内}} = \\Delta E_{\\mathrm{k}}$。"},{"id":"impulse","cat":"force","x":1164,"y":316,"w":148,"h":30,"label":"合外力冲量 $I=F_{\\text{合}}t$","paths":["mom"],"cloze":true,"uniNote":"变力冲量一般式 $I = \\int F_{\\text{外}}\\,\\mathrm{d}t$；系统内力等大反向且作用时间相同，内力总冲量恒为零。"},{"id":"ep_g","cat":"qty","x":568,"y":416,"w":142,"h":34,"label":"重力势能 $E_{\\mathrm{pG}}=mgh$","paths":["energy","grav","uni"],"uniNote":"属于物体与地球组成的系统；大尺度天体取无穷远为零势能面时 $E_{\\mathrm{pG}} = -\\frac{GMm}{r}$，满足 $F = -\\nabla E_{\\mathrm{p}}$。"},{"id":"ep_s","cat":"qty","x":724,"y":416,"w":148,"h":38,"label":"弹性势能 $E_{\\mathrm{ps}}=\\frac{1}{2}kx^2$","paths":["energy"],"uniNote":"属于弹簧与相连物体组成的系统；由胡克定律积分得 $E_{\\mathrm{ps}} = -\\int_0^x (-kx)\\,\\mathrm{d}x = \\frac{1}{2}kx^2$。"},{"id":"ek","cat":"qty","x":1006,"y":416,"w":128,"h":38,"label":"动能 $E_{\\mathrm{k}}=\\frac{1}{2}mv^2$","paths":["energy"],"cloze":true,"uniNote":"柯尼希定理：质点系总动能等于质心平动动能 $\\frac{1}{2}Mv_{\\mathrm{c}}^2$ 与相对质心的内动能之和（定轴转动为 $\\frac{1}{2}I\\omega^2$）。"},{"id":"em","cat":"qty","x":860,"y":504,"w":106,"h":32,"label":"机械能 $E_{\\mathrm{m}}$","paths":["energy"],"uniNote":"当 $W_{\\text{其}} = 0$ 且无耗散内力做功时机械能守恒；能量守恒对应物理规律的时间平移对称性。"},{"id":"mom","cat":"qty","x":1164,"y":416,"w":110,"h":34,"label":"动量 $p=mv$","paths":["mom","uni"],"cloze":true,"uniNote":"当系统合外力为零（$I_{\\text{外}} = 0$）时总动量守恒；动量守恒对应空间平移对称性。"},{"id":"torque","cat":"uni","x":1296,"y":216,"w":118,"h":30,"label":"力矩 $M=r\\times F$","paths":["uni"],"uni":true,"uniNote":"转动世界的「力」：定轴转动定律 $M = I\\beta$ 与牛顿第二定律 $F = ma$ 严格对称。"},{"id":"ang_mom","cat":"uni","x":1296,"y":416,"w":124,"h":32,"label":"角动量 $L=r\\times p$","paths":["uni"],"uni":true,"uniNote":"角动量定理 $M_{\\text{外}} = \\frac{\\mathrm{d}L}{\\mathrm{d}t}$；合外力矩为零时角动量守恒（开普勒第二定律即有心力场下角动量守恒，对应空间旋转对称性）。"}],"edges":[{"id":"e_sys_geom","from":"sys","to":"geom","label":"具有","pts":[[266,454],[213,454]],"lx":240,"ly":454,"paths":["grav"]},{"id":"e_sys_pos","from":"sys","to":"pos","label":"具有","pts":[[342,430],[342,350]],"lx":342,"ly":392,"paths":["kin","dyn"]},{"id":"e_sys_mass","from":"sys","to":"mass","label":"具有","pts":[[342,478],[342,606]],"lx":342,"ly":516,"paths":["grav","dyn"]},{"id":"e_sys_em","from":"sys","to":"em","label":"具有(含地球/弹簧系统)","pts":[[342,478],[342,550],[860,550],[860,522]],"lx":636,"ly":550,"paths":["energy"],"note":"动能归属于物体本身，重力势能与弹性势能归属于包含地球或弹簧的系统。"},{"id":"e_sys_mom","from":"sys","to":"mom","label":"具有","pts":[[342,478],[342,584],[1164,584],[1164,435]],"lx":786,"ly":584,"paths":["mom"]},{"id":"e_sys_force","from":"sys","to":"force","label":"承受","pts":[[418,454],[450,454],[450,80],[724,80],[724,97]],"lx":450,"ly":224,"paths":["dyn","energy","mom"],"cross":true,"note":"选定研究对象后分析其承受的全部外力（多物体系统还需辨别内力）。"},{"id":"e_mass_gf","from":"mass","to":"grav_field","label":"激发","pts":[[299,624],[243,624]],"lx":271,"ly":624,"paths":["grav","uni"]},{"id":"e_mass_acc","from":"mass","to":"acc","label":"惯性制约 $a=F_{\\text{合}}/m$","pts":[[320,608],[320,542],[24,542],[24,114],[320,114],[320,138]],"lx":158,"ly":114,"paths":["dyn","grav"],"cross":true,"note":"质量作为惯性量度反比制约加速度，与合外力共同构成牛顿第二定律 $a = \\frac{F_{\\text{合}}}{m}$。"},{"id":"e_gf_grav","from":"grav_field","to":"gravity","label":"施力于质量","pts":[[234,639],[234,650],[470,650],[470,216],[511,216]],"lx":416,"ly":650,"paths":["grav","energy"],"cross":true,"note":"质量激发引力场，引力场对场中质量施力产生万有引力与重力。"},{"id":"e_pos_traj","from":"pos","to":"traj","label":"扫出","pts":[[298,332],[237,332]],"lx":268,"ly":332,"paths":["kin"]},{"id":"e_traj_ln","from":"traj","to":"line_mot","label":"包括","pts":[[202,317],[202,282],[140,282]],"lx":174,"ly":282,"paths":["kin"]},{"id":"e_traj_cv","from":"traj","to":"curve_mot","label":"包括","pts":[[202,347],[202,382],[140,382]],"lx":174,"ly":382,"paths":["kin"]},{"id":"e_pos_vel","from":"pos","to":"vel","label":"变化率","pts":[[342,316],[342,262]],"lx":342,"ly":290,"paths":["kin"],"note":"速度定义式 $v = \\frac{\\Delta r}{\\Delta t}$（瞬时为导数 $\\frac{\\mathrm{d}r}{\\mathrm{d}t}$）。"},{"id":"e_vel_pos","from":"vel","to":"pos","label":"改变","pts":[[386,244],[420,244],[420,332],[388,332]],"lx":420,"ly":288,"paths":["kin","dyn"],"note":"速度对时间的积累改变位置（$\\Delta r = \\int v\\,\\mathrm{d}t$）。"},{"id":"e_vel_acc","from":"vel","to":"acc","label":"变化率","pts":[[342,228],[342,174]],"lx":342,"ly":202,"paths":["kin"],"note":"加速度定义式 $a = \\frac{\\Delta v}{\\Delta t}$（瞬时为导数 $\\frac{\\mathrm{d}v}{\\mathrm{d}t}$）。"},{"id":"e_acc_vel","from":"acc","to":"vel","label":"改变","pts":[[294,156],[260,156],[260,244],[297,244]],"lx":260,"ly":200,"paths":["kin","dyn"],"note":"加速度持续改变速度的大小或方向（$\\Delta v = \\int a\\,\\mathrm{d}t$）。"},{"id":"e_f_net","from":"force","to":"net_force","label":"外力矢量和","pts":[[766,114],[1027,114]],"lx":896,"ly":114,"paths":["dyn","energy","mom"],"note":"按平行四边形定则求系统所受全部外力的矢量和（系统内力成对抵消）。"},{"id":"e_net_acc","from":"net_force","to":"acc","label":"决定（牛顿第二定律）","pts":[[1085,99],[1085,40],[342,40],[342,138]],"lx":716,"ly":40,"paths":["dyn"],"cross":true,"note":"合外力瞬时决定加速度（$F_{\\text{合}} = ma$，普遍形式 $F_{\\text{外}} = \\frac{\\mathrm{d}p}{\\mathrm{d}t} = Ma_{\\mathrm{c}}$），贯通力与运动。"},{"id":"e_f_g","from":"force","to":"gravity","label":"保守力","pts":[[724,129],[724,166],[568,166],[568,199]],"lx":632,"ly":166,"paths":["energy"]},{"id":"e_f_s","from":"force","to":"spring_f","label":"保守力","pts":[[724,129],[724,199]],"lx":724,"ly":166,"paths":["energy"]},{"id":"e_f_o","from":"force","to":"other_f","label":"其余力","pts":[[724,129],[724,166],[860,166],[860,199]],"lx":808,"ly":166,"paths":["energy"]},{"id":"e_g_wg","from":"gravity","to":"work_g","label":"空间积累","pts":[[568,231],[568,299]],"lx":568,"ly":266,"paths":["energy"]},{"id":"e_s_ws","from":"spring_f","to":"work_s","label":"空间积累","pts":[[724,231],[724,299]],"lx":724,"ly":266,"paths":["energy"]},{"id":"e_o_wo","from":"other_f","to":"work_other","label":"空间积累","pts":[[860,231],[860,299]],"lx":860,"ly":266,"paths":["energy"]},{"id":"e_net_wnet","from":"net_force","to":"work_net","label":"空间积累(系统含内力)","pts":[[1085,129],[1085,166],[1006,166],[1006,299]],"lx":1006,"ly":232,"paths":["energy"],"note":"单质点为合外力空间积累 $W = \\int F\\cdot\\mathrm{d}r$；多物体系统须叠加内力做功 $W_{\\text{内}}$ 才等于系统总动能变化。"},{"id":"e_net_imp","from":"net_force","to":"impulse","label":"时间积累","pts":[[1085,129],[1085,166],[1164,166],[1164,299]],"lx":1164,"ly":232,"paths":["mom"],"note":"冲量是合外力在时间上的积累 $I = \\int F_{\\text{合}}\\,\\mathrm{d}t$（系统内力冲量恒为零）。"},{"id":"e_wg_epg","from":"work_g","to":"ep_g","label":"改变 ($-\\Delta E_{\\mathrm{pG}}$)","pts":[[568,331],[568,397]],"lx":568,"ly":364,"paths":["energy"],"note":"重力做正功重力势能减小，$W_G = -\\Delta E_{\\mathrm{pG}}$。"},{"id":"e_ws_eps","from":"work_s","to":"ep_s","label":"改变 ($-\\Delta E_{\\mathrm{ps}}$)","pts":[[724,331],[724,395]],"lx":724,"ly":364,"paths":["energy"],"note":"弹簧弹力做正功弹性势能减小，$W_{\\text{弹}} = -\\Delta E_{\\mathrm{ps}}$。"},{"id":"e_wo_em","from":"work_other","to":"em","label":"改变 (功能关系)","pts":[[860,331],[860,486]],"lx":860,"ly":416,"paths":["energy"],"cross":true,"note":"功能关系：$W_{\\text{其}} = \\Delta E_{\\mathrm{m}}$；当 $W_{\\text{其}} = 0$ 且无耗散内力做功时机械能守恒。"},{"id":"e_wnet_ek","from":"work_net","to":"ek","label":"改变 (动能定理)","pts":[[1006,331],[1006,395]],"lx":1006,"ly":364,"paths":["energy"],"cross":true,"note":"动能定理：$W_{\\text{总}} = W_{\\text{外}} + W_{\\text{内}} = \\Delta E_{\\mathrm{k}}$（普适于直线、曲线与变力过程）。"},{"id":"e_imp_mom","from":"impulse","to":"mom","label":"改变 (动量定理)","pts":[[1164,331],[1164,397]],"lx":1164,"ly":364,"paths":["mom"],"cross":true,"note":"动量定理：$I_{\\text{合}} = \\Delta p$；合外力为零时系统总动量守恒。"},{"id":"e_em_epg","from":"em","to":"ep_g","label":"包括","pts":[[807,504],[568,504],[568,435]],"lx":598,"ly":472,"paths":["energy"]},{"id":"e_em_eps","from":"em","to":"ep_s","label":"包括","pts":[[807,504],[724,504],[724,437]],"lx":754,"ly":472,"paths":["energy"]},{"id":"e_em_ek","from":"em","to":"ek","label":"包括","pts":[[913,504],[1006,504],[1006,437]],"lx":1036,"ly":472,"paths":["energy"]},{"id":"u_gf_gp","from":"grav_field","to":"grav_pot","label":"无旋可定义","pts":[[202,639],[202,679]],"lx":202,"ly":662,"paths":["grav","uni"],"uni":true,"note":"引力场为保守场（$\\oint g\\cdot\\mathrm{d}l = 0$），故存在单值标量引力势 $\\varphi_{\\mathrm{g}} = -\\frac{GM}{r}$。"},{"id":"u_gp_epg","from":"grav_pot","to":"ep_g","label":"决定 $E_{\\mathrm{pG}}=m\\varphi_{\\mathrm{g}}$","pts":[[273,696],[486,696],[486,416],[495,416]],"lx":382,"ly":696,"paths":["grav","uni"],"uni":true,"cross":true,"note":"引力势能 $E_{\\mathrm{pG}} = m\\varphi_{\\mathrm{g}} = -\\frac{GMm}{r}$，在近地小范围退化为 $mgh$，与电势能 $E_{\\mathrm{p}} = q\\varphi$ 严格对称。"},{"id":"u_f_torq","from":"net_force","to":"torque","label":"对定点叉积","pts":[[1141,114],[1296,114],[1296,199]],"lx":1236,"ly":114,"paths":["uni"],"uni":true,"note":"力对参考点的叉积 $M = r \\times F$ 定义力矩，开启刚体与有心力转动分析。"},{"id":"u_torq_L","from":"torque","to":"ang_mom","label":"时间积累改变","pts":[[1296,231],[1296,398]],"lx":1296,"ly":316,"paths":["uni"],"uni":true,"note":"角动量定理：$\\int M_{\\text{外}}\\,\\mathrm{d}t = \\Delta L$（$M_{\\text{外}} = \\frac{\\mathrm{d}L}{\\mathrm{d}t}$），与动量定理 $\\int F_{\\text{外}}\\,\\mathrm{d}t = \\Delta p$ 严格对称。"},{"id":"u_p_L","from":"mom","to":"ang_mom","label":"位矢叉积 $r\\times p$","pts":[[1184,433],[1184,474],[1296,474],[1296,434]],"lx":1246,"ly":474,"paths":["uni"],"uni":true,"note":"动量对参考点的矩 $L = r \\times p$ 即为角动量；有心力力矩为零故角动量守恒（开普勒第二定律）。"}],"pathDescs":{"kin":"运动学与轨迹：位置 $r$ 扫出直线或曲线轨迹；位置 $r$、速度 $v$、加速度 $a$ 由「变化率」与「改变」互逆相连。","dyn":"牛顿动力学桥梁：系统承受合外力 $F_{\\text{合}}$，与质量 $m$（惯性）共同决定加速度 $a = \\frac{F_{\\text{合}}}{m}$，再逐层改变速度与位置。","energy":"功与机械能（空间积累）：保守力（重力、弹簧弹力）做功以负号量度势能变化，其他力做功改变机械能，总功 $W = W_{\\text{外}} + W_{\\text{内}}$ 改变系统总动能。","mom":"冲量与动量（时间积累）：合外力对时间的积累为冲量 $I = F_{\\text{合}}t$（系统内力冲量恒抵消），直接改变系统总动量 $p = mv$；合外力为零时动量守恒。","grav":"质量与引力场：质量兼具惯性量度与引力源双重身份；质量激发保守引力场，对场中质量施力产生万有引力与重力。","uni":"转动与保守场（普物延伸）：平动（$F, p, I$）经位矢叉积对称延伸至转动（$M = r \\times F$、$L = r \\times p$、角动量定理）；引力场经无旋性延伸出引力势 $\\varphi_{\\mathrm{g}}$ 与 $E_{\\mathrm{pG}} = m\\varphi_{\\mathrm{g}}$。"},"crossSummary":"涵盖系统承受力、牛顿第二定律（含质量惯性制约）、引力场→重力闭环、功能关系、动能定理、动量定理及引力势 $E_{\\mathrm{pG}} = m\\varphi_{\\mathrm{g}}$ 闭环。","crossSummaryHs":"涵盖系统承受力、牛顿第二定律（含质量惯性制约）、引力场→重力闭环、功能关系、动能定理与动量定理。"};
     var svg = document.getElementById('map-svg');
     var SVG_NS = svg.namespaceURI;
     var inspectorBody = document.getElementById('inspector-body');
@@ -295,237 +251,10 @@
     var btnCloze = document.getElementById('btn-cloze');
     var clozeStat = document.getElementById('cloze-stat');
     var btnReset = document.getElementById('btn-reset');
-    var errataPanel = document.getElementById('errata-panel');
 
-    var CAT_STYLE = {
-      entity: { fill: '#e4f1e8', stroke: '#3d5a4c', rx: 6,  dash: 'none', label: '主体/系统' },
-      qty:    { fill: '#f1f2da', stroke: '#7a8446', rx: 15, dash: 'none', label: '状态量/固有属性' },
-      motion: { fill: '#e6e8f6', stroke: '#535d8f', rx: 15, dash: 'none', label: '运动形态' },
-      field:  { fill: '#f9e6ce', stroke: '#b86b24', rx: 15, dash: 'none', label: '场' },
-      force:  { fill: '#f7e0dd', stroke: '#a84e45', rx: 15, dash: 'none', label: '力与过程量' },
-      uni:    { fill: '#e5edf5', stroke: '#486380', rx: 15, dash: '5 3',  label: '普物延伸' }
-    };
-
-    var NODES = [
-      /* 左侧：主体、运动学、轨迹、固有属性与引力场 */
-      { id: 'sys', cat: 'entity', x: 342, y: 454, w: 148, h: 48,
-        text: '普通物体或普通物体组成的系统', lines: ['普通物体或', '普通物体组成的系统'],
-        html: '普通物体或普通物体组成的系统', paths: ['kin','dyn','energy','mom','grav'],
-        uniNote: '多质点系可引入质心 r_c = (Σm_i r_i)/M，系统整体平动服从质心运动定理 F_外 = M a_c。' },
-
-      { id: 'geom', cat: 'qty', x: 174, y: 454, w: 74, h: 30,
-        text: '几何量', html: '几何量', paths: ['grav'],
-        uniNote: '当物体形状尺寸不可忽略时，需引入刚体模型与转动惯量 I = ∫ r² dm。' },
-
-      { id: 'mass', cat: 'qty', x: 342, y: 624, w: 86, h: 32,
-        text: '质量 m', parts: [['r','质量 '],['i','m']],
-        html: '质量 <i class="math-i">m</i>', paths: ['dyn','grav','energy','mom'],
-        errNote: '已补全惯性通道：质量既作为惯性量度反比制约加速度 a，又作为引力源激发引力场。',
-        uniNote: '惯性质量与引力质量严格相等（等效原理），是一切经典力学定律与万有引力的共同桥梁。' },
-
-      { id: 'grav_field', cat: 'field', x: 202, y: 624, w: 78, h: 30,
-        text: '引力场', html: '引力场', paths: ['grav','uni'], cloze: true,
-        errNote: '已闭合原图断链：引力场不再悬空，而是对场中质量施力产生万有引力 / 重力。',
-        uniNote: '保守有源场：引力场强度 g = −GM r̂/r²，高斯定理 ∮ g·dS = −4πGM，环路定理 ∮ g·dl = 0。' },
-
-      { id: 'grav_pot', cat: 'uni', x: 202, y: 696, w: 136, h: 30,
-        text: '引力势 φg (保守场)', parts: [['r','引力势 '],['i','φ'],['sub','g'],['r',' (保守场)']],
-        html: '引力势 <i class="math-i">φ</i><sub>g</sub>（保守场）', paths: ['grav','uni'], uni: true,
-        uniNote: '因引力场无旋（∮ g·dl = 0）可定义标量引力势 φ_g = −GM/r，质量 m 的引力势能 Ep = mφ_g，与静电场 Ep = qφ 严格对应。' },
-
-      { id: 'pos', cat: 'qty', x: 342, y: 332, w: 88, h: 32,
-        text: '位置 r', parts: [['r','位置 '],['i','r']],
-        html: '位置 <i class="math-i">r</i>', paths: ['kin','dyn'],
-        uniNote: '位矢 r(t) 是时间的矢量函数，位移 Δr = r(t₂) − r(t₁) = ∫ v dt。' },
-
-      { id: 'vel', cat: 'qty', x: 342, y: 244, w: 88, h: 32,
-        text: '速度 v', parts: [['r','速度 '],['i','v']],
-        html: '速度 <i class="math-i">v</i>', paths: ['kin','dyn','energy','mom'],
-        uniNote: '瞬时速度 v = dr/dt（沿轨道切线方向），同时决定平动动能 ½mv² 与动量 mv。' },
-
-      { id: 'acc', cat: 'qty', x: 342, y: 156, w: 98, h: 32,
-        text: '加速度 a', parts: [['r','加速度 '],['i','a']],
-        html: '加速度 <i class="math-i">a</i>', paths: ['kin','dyn'], cloze: true,
-        uniNote: 'a = dv/dt = d²r/dt²；自然坐标系下分解为切向加速度 a_t = dv/dt（改速率）与法向加速度 a_n = v²/ρ（改方向）。' },
-
-      { id: 'traj', cat: 'motion', x: 202, y: 332, w: 66, h: 30,
-        text: '轨迹', html: '轨迹', paths: ['kin'] },
-
-      { id: 'line_mot', cat: 'motion', x: 94, y: 282, w: 88, h: 30,
-        text: '直线运动', html: '直线运动', paths: ['kin'] },
-
-      { id: 'curve_mot', cat: 'motion', x: 94, y: 382, w: 88, h: 30,
-        text: '曲线运动', html: '曲线运动', paths: ['kin'] },
-
-      /* 右侧：力、合外力、功与能量、冲量与动量 */
-      { id: 'force', cat: 'force', x: 724, y: 114, w: 84, h: 30,
-        text: '力 F', parts: [['r','力 '],['i','F']],
-        html: '力 <i class="math-i">F</i>', paths: ['dyn','energy','mom'],
-        errNote: '已与「合外力 F合」区分符号，避免同一字母混指分力与合力。' },
-
-      { id: 'net_force', cat: 'force', x: 1085, y: 114, w: 108, h: 30,
-        text: '合外力 F合', parts: [['r','合外力 '],['i','F'],['sub','合']],
-        html: '合外力 <i class="math-i">F</i><sub>合</sub>', paths: ['dyn','energy','mom','uni'], cloze: true,
-        uniNote: '普物普遍形式：F_外 = dp/dt = M a_c（动量变化率等于合外力，即使变质量或系统内力复杂也恒成立）。' },
-
-      { id: 'gravity', cat: 'force', x: 568, y: 216, w: 106, h: 30,
-        text: '重力 G=mg', parts: [['r','重力 '],['i','G'],['r','='],['i','mg']],
-        html: '重力 <i class="math-i">G</i> = <i class="math-i">mg</i>', paths: ['energy','grav'],
-        uniNote: '地表重力是地球万有引力与自转惯性离心力的合力近似；万有引力本身为有心保守力。' },
-
-      { id: 'spring_f', cat: 'force', x: 724, y: 216, w: 130, h: 30,
-        text: '弹簧弹力 F弹=kx', parts: [['r','弹簧弹力 '],['i','F'],['sub','弹'],['r','='],['i','kx']],
-        html: '弹簧弹力 <i class="math-i">F</i><sub>弹</sub> = <i class="math-i">kx</i>', paths: ['energy'],
-        errNote: '符号勘误：原图写作 f=kx 易与摩擦力 f 混淆，现规范为 F弹=kx（胡克定律，矢量式 F = −kx）。' },
-
-      { id: 'other_f', cat: 'force', x: 860, y: 216, w: 80, h: 30,
-        text: '其他力', html: '其他力', paths: ['energy'],
-        errNote: '界定：除重力与系统内弹簧弹力之外的所有力（外拉力、支持力、滑动摩擦力、电磁力等）。' },
-
-      { id: 'work_g', cat: 'force', x: 568, y: 316, w: 108, h: 30,
-        text: '重力做功 WG', parts: [['r','重力做功 '],['i','W'],['subi','G']],
-        html: '重力做功 <i class="math-i">W</i><sub><i class="math-i">G</i></sub>', paths: ['energy'] },
-
-      { id: 'work_s', cat: 'force', x: 724, y: 316, w: 108, h: 30,
-        text: '弹簧做功 W弹', parts: [['r','弹簧做功 '],['i','W'],['sub','弹']],
-        html: '弹簧做功 <i class="math-i">W</i><sub>弹</sub>', paths: ['energy'] },
-
-      { id: 'work_other', cat: 'force', x: 860, y: 316, w: 116, h: 30,
-        text: '其他力做功 W其', parts: [['r','其他力做功 '],['i','W'],['sub','其']],
-        html: '其他力做功 <i class="math-i">W</i><sub>其</sub>', paths: ['energy'], cloze: true,
-        uniNote: '若含耗散力（如滑动摩擦力），一对滑动摩擦力总功 W_f = −f s_相对 < 0，机械能转化为内能 Q。' },
-
-      { id: 'work_net', cat: 'force', x: 1006, y: 316, w: 142, h: 30,
-        text: '总功 W=W外+W内', parts: [['r','总功 '],['i','W'],['r','='],['i','W'],['sub','外'],['r','+'],['i','W'],['sub','内']],
-        html: '总功 <i class="math-i">W</i> = <i class="math-i">W</i><sub>外</sub> + <i class="math-i">W</i><sub>内</sub>', paths: ['energy'], cloze: true,
-        errNote: '关键勘误：原图写「合外力的功 W=F·s」仅对单质点恒力成立；对多物体系统必须计入内力做功 W内，且恒力功为 Fs cosθ。',
-        uniNote: '变力功一般式 W = ∫ F·dr；多质点系动能定理：W_外 + W_内 = ΔE_k（内力成对出现但位移不同，故 W_内 一般不为零）。' },
-
-      { id: 'impulse', cat: 'force', x: 1164, y: 316, w: 144, h: 30,
-        text: '合外力冲量 I=F合t', parts: [['r','合外力冲量 '],['i','I'],['r','='],['i','F'],['sub','合'],['i','t']],
-        html: '合外力冲量 <i class="math-i">I</i> = <i class="math-i">F</i><sub>合</sub><i class="math-i">t</i>', paths: ['mom'], cloze: true,
-        uniNote: '变力冲量一般式 I = ∫ F_外 dt；系统内力等大反向且作用时间相同，故内力总冲量恒为零，只需算合外力冲量。' },
-
-      { id: 'ep_g', cat: 'qty', x: 568, y: 416, w: 138, h: 34,
-        text: '重力势能 EpG=mgh', parts: [['r','重力势能 '],['i','E'],['sub','pG'],['r','='],['i','mgh']],
-        html: '重力势能 <i class="math-i">E</i><sub>pG</sub> = <i class="math-i">mgh</i>', paths: ['energy','grav','uni'],
-        errNote: '归属注记：重力势能属于物体与地球组成的系统，已与弹性势能区分下标。',
-        uniNote: '大尺度天体情形下取无穷远为零势能面：Ep = −GMm/r；保守力与势能满足 F = −∇Ep。' },
-
-      { id: 'ep_s', cat: 'qty', x: 724, y: 416, w: 146, h: 38,
-        custom: 'ep_s', text: '弹性势能 Eps=½kx²',
-        html: '弹性势能 <i class="math-i">E</i><sub>ps</sub> = ½<i class="math-i">kx</i>²', paths: ['energy'],
-        errNote: '归属注记：弹性势能属于弹簧与相连物体组成的系统，形变量 x 相对原长量度。',
-        uniNote: '由胡克定律积分得 Ep(x) = −∫₀ˣ (−kx)dx = ½kx²，体现 F = −dEp/dx。' },
-
-      { id: 'ek', cat: 'qty', x: 1006, y: 416, w: 126, h: 38,
-        custom: 'ek', text: '动能 Ek=½mv²',
-        html: '动能 <i class="math-i">E</i><sub>k</sub> = ½<i class="math-i">mv</i>²', paths: ['energy'], cloze: true,
-        uniNote: '柯尼希定理：质点系总动能 = 质心平动动能 ½Mv_c² + 相对质心的内动能（刚体定轴转动为 ½Iω²）。' },
-
-      { id: 'em', cat: 'qty', x: 860, y: 504, w: 104, h: 32,
-        text: '机械能 Em', parts: [['r','机械能 '],['i','E'],['sub','m']],
-        html: '机械能 <i class="math-i">E</i><sub>m</sub>', paths: ['energy'],
-        uniNote: '当 W_其 = 0 且无耗散内力做功时，机械能守恒；从对称性视角看，能量守恒源于物理规律的时间平移不变性。' },
-
-      { id: 'mom', cat: 'qty', x: 1164, y: 416, w: 108, h: 34,
-        text: '动量 p=mv', parts: [['r','动量 '],['i','p'],['r','='],['i','mv']],
-        html: '动量 <i class="math-i">p</i> = <i class="math-i">mv</i>', paths: ['mom','uni'], cloze: true,
-        uniNote: '系统合外力为零（I_外 = 0）时总动量守恒；从对称性视角看，动量守恒源于空间平移不变性。' },
-
-      /* 最右侧：普物延伸一层（平动—转动对称） */
-      { id: 'torque', cat: 'uni', x: 1296, y: 216, w: 114, h: 30,
-        text: '力矩 M=r×F', parts: [['r','力矩 '],['i','M'],['r','='],['i','r'],['r','×'],['i','F']],
-        html: '力矩 <i class="math-i">M</i> = <i class="math-i">r</i> × <i class="math-i">F</i>', paths: ['uni'], uni: true,
-        uniNote: '转动世界的「力」：描述力使物体绕参考点/转轴转动的效应，定轴转动定律 M = Iβ 与牛二 F = ma 严格对称。' },
-
-      { id: 'ang_mom', cat: 'uni', x: 1296, y: 416, w: 122, h: 32,
-        text: '角动量 L=r×p', parts: [['r','角动量 '],['i','L'],['r','='],['i','r'],['r','×'],['i','p']],
-        html: '角动量 <i class="math-i">L</i> = <i class="math-i">r</i> × <i class="math-i">p</i>', paths: ['uni'], uni: true,
-        uniNote: '角动量定理 M_外 = dL/dt；合外力矩为零时角动量守恒（高中天体运动开普勒第二定律即有心力场下角动量守恒的直接推论，源于空间旋转对称性）。' }
-    ];
-
-    var EDGES = [
-      /* 1. 主体发出的归属与承受 */
-      { id: 'e_sys_geom', from: 'sys', to: 'geom', label: '具有', pts: [[268,454],[213,454]], lx: 242, ly: 454, paths: ['grav'] },
-      { id: 'e_sys_pos',  from: 'sys', to: 'pos',  label: '具有', pts: [[342,430],[342,350]], lx: 342, ly: 392, paths: ['kin','dyn'] },
-      { id: 'e_sys_mass', from: 'sys', to: 'mass', label: '具有', pts: [[342,478],[342,606]], lx: 342, ly: 516, paths: ['grav','dyn'] },
-      { id: 'e_sys_em',   from: 'sys', to: 'em',   label: '具有(含地球/弹簧系统)', pts: [[342,478],[342,550],[860,550],[860,522]], lx: 636, ly: 550, paths: ['energy'],
-        note: '精准界定：动能归属于物体本身，重力势能与弹性势能归属于包含地球或弹簧的系统。' },
-      { id: 'e_sys_mom',  from: 'sys', to: 'mom',  label: '具有', pts: [[342,478],[342,584],[1164,584],[1164,435]], lx: 786, ly: 584, paths: ['mom'] },
-      { id: 'e_sys_force',from: 'sys', to: 'force',label: '承受', pts: [[416,454],[450,454],[450,80],[724,80],[724,97]], lx: 450, ly: 224, paths: ['dyn','energy','mom'], cross: true,
-        note: '动力学入口：选定研究对象后分析其承受的全部外力（多物体系统还需辨别内力）。' },
-
-      /* 2. 质量与引力场（含 2 处新增勘误交叉连接） */
-      { id: 'e_mass_gf',  from: 'mass', to: 'grav_field', label: '激发', pts: [[299,624],[243,624]], lx: 271, ly: 624, paths: ['grav','uni'] },
-      { id: 'e_mass_acc', from: 'mass', to: 'acc', label: '惯性制约 a=F合/m', pts: [[320,608],[320,542],[24,542],[24,114],[320,114],[320,138]], lx: 158, ly: 114, paths: ['dyn','grav'], cross: true,
-        note: '新增勘误补全：补通质量作为惯性量度对加速度的反比制约，使牛顿第二定律 a = F合/m 在图中因果完整。' },
-      { id: 'e_gf_grav',  from: 'grav_field', to: 'gravity', label: '施力于质量', pts: [[234,639],[234,650],[470,650],[470,216],[513,216]], lx: 416, ly: 650, paths: ['grav','energy'], cross: true,
-        note: '新增勘误闭环：打通原图「引力场」悬空断链，形成「质量→激发→引力场→施力→万有引力/重力」闭环。' },
-
-      /* 3. 运动学闭环与轨迹 */
-      { id: 'e_pos_traj', from: 'pos',  to: 'traj',      label: '扫出',   pts: [[298,332],[237,332]], lx: 268, ly: 332, paths: ['kin'] },
-      { id: 'e_traj_ln',  from: 'traj', to: 'line_mot',  label: '包括',   pts: [[202,317],[202,282],[140,282]], lx: 174, ly: 282, paths: ['kin'] },
-      { id: 'e_traj_cv',  from: 'traj', to: 'curve_mot', label: '包括',   pts: [[202,347],[202,382],[140,382]], lx: 174, ly: 382, paths: ['kin'] },
-      { id: 'e_pos_vel',  from: 'pos',  to: 'vel',       label: '变化率', pts: [[342,316],[342,262]], lx: 342, ly: 290, paths: ['kin'],
-        note: '速度定义式 v = Δr/Δt（普物：一阶导数 dr/dt）。' },
-      { id: 'e_vel_pos',  from: 'vel',  to: 'pos',       label: '改变',   pts: [[386,244],[420,244],[420,332],[388,332]], lx: 420, ly: 288, paths: ['kin','dyn'],
-        note: '速度在时间上的积累改变位置（普物：Δr = ∫v dt）。' },
-      { id: 'e_vel_acc',  from: 'vel',  to: 'acc',       label: '变化率', pts: [[342,228],[342,174]], lx: 342, ly: 202, paths: ['kin'],
-        note: '加速度定义式 a = Δv/Δt（普物：一阶导数 dv/dt）。' },
-      { id: 'e_acc_vel',  from: 'acc',  to: 'vel',       label: '改变',   pts: [[294,156],[260,156],[260,244],[297,244]], lx: 260, ly: 200, paths: ['kin','dyn'],
-        note: '加速度持续改变速度的大小或方向（普物：Δv = ∫a dt）。' },
-
-      /* 4. 力、合外力与牛顿第二定律 */
-      { id: 'e_f_net',   from: 'force',     to: 'net_force', label: '外力矢量和', pts: [[766,114],[1029,114]], lx: 896, ly: 114, paths: ['dyn','energy','mom'],
-        note: '按平行四边形定则求系统所受全部外力的矢量和（内力成对抵消）。' },
-      { id: 'e_net_acc', from: 'net_force', to: 'acc',       label: '决定（牛顿第二定律）', pts: [[1085,99],[1085,40],[342,40],[342,138]], lx: 716, ly: 40, paths: ['dyn'], cross: true,
-        note: '全图核心交叉连接：合外力瞬时决定加速度（F合 = ma，普物：F外 = dp/dt = Ma_c），贯通力与运动。' },
-
-      /* 5. 力的三分叉与空间积累 */
-      { id: 'e_f_g', from: 'force', to: 'gravity',  label: '保守力', pts: [[724,129],[724,166],[568,166],[568,199]], lx: 632, ly: 166, paths: ['energy'] },
-      { id: 'e_f_s', from: 'force', to: 'spring_f', label: '保守力', pts: [[724,129],[724,199]], lx: 724, ly: 166, paths: ['energy'] },
-      { id: 'e_f_o', from: 'force', to: 'other_f',  label: '其余力', pts: [[724,129],[724,166],[860,166],[860,199]], lx: 808, ly: 166, paths: ['energy'] },
-
-      { id: 'e_g_wg', from: 'gravity',  to: 'work_g',     label: '空间积累', pts: [[568,231],[568,299]], lx: 568, ly: 266, paths: ['energy'] },
-      { id: 'e_s_ws', from: 'spring_f', to: 'work_s',     label: '空间积累', pts: [[724,231],[724,299]], lx: 724, ly: 266, paths: ['energy'] },
-      { id: 'e_o_wo', from: 'other_f',  to: 'work_other', label: '空间积累', pts: [[860,231],[860,299]], lx: 860, ly: 266, paths: ['energy'] },
-
-      { id: 'e_net_wnet', from: 'net_force', to: 'work_net', label: '空间积累(系统含内力)', pts: [[1085,129],[1085,166],[1006,166],[1006,299]], lx: 1006, ly: 232, paths: ['energy'],
-        note: '勘误精准化：单质点为合外力空间积累 W = ∫F·dr；多物体系统须叠加内力做功 W内，才等于系统总动能变化。' },
-      { id: 'e_net_imp',  from: 'net_force', to: 'impulse',  label: '时间积累', pts: [[1085,129],[1085,166],[1164,166],[1164,299]], lx: 1164, ly: 232, paths: ['mom'],
-        note: '与功严格对称：冲量是合外力在时间上的积累 I = ∫F合 dt（系统内力冲量恒为零）。' },
-
-      /* 6. 做功与冲量改变能量/动量（四大核心规律交叉连接） */
-      { id: 'e_wg_epg', from: 'work_g',     to: 'ep_g', label: '改变 (−ΔEpG)', pts: [[568,331],[568,397]], lx: 568, ly: 364, paths: ['energy'],
-        note: '勘误补负号：重力做正功重力势能减小，WG = −ΔEpG。' },
-      { id: 'e_ws_eps', from: 'work_s',     to: 'ep_s', label: '改变 (−ΔEps)', pts: [[724,331],[724,395]], lx: 724, ly: 364, paths: ['energy'],
-        note: '勘误补负号：弹簧弹力做正功弹性势能减小，W弹 = −ΔEps。' },
-      { id: 'e_wo_em',  from: 'work_other', to: 'em',   label: '改变 (功能关系)', pts: [[860,331],[860,486]], lx: 860, ly: 416, paths: ['energy'], cross: true,
-        note: '功能关系交叉连接：W其 = ΔEm；当 W其 = 0（且无耗散内力做功）时机械能守恒。' },
-      { id: 'e_wnet_ek',from: 'work_net',   to: 'ek',   label: '改变 (动能定理)', pts: [[1006,331],[1006,395]], lx: 1006, ly: 364, paths: ['energy'], cross: true,
-        note: '动能定理交叉连接：W总 = W外 + W内 = ΔEk（普适于直线/曲线、恒力/变力）。' },
-      { id: 'e_imp_mom',from: 'impulse',    to: 'mom',  label: '改变 (动量定理)', pts: [[1164,331],[1164,397]], lx: 1164, ly: 364, paths: ['mom'], cross: true,
-        note: '动量定理交叉连接：I合 = Δp；当合外力为零时系统总动量守恒。' },
-
-      /* 7. 机械能构成 */
-      { id: 'e_em_epg', from: 'em', to: 'ep_g', label: '包括', pts: [[808,504],[568,504],[568,435]], lx: 598, ly: 472, paths: ['energy'] },
-      { id: 'e_em_eps', from: 'em', to: 'ep_s', label: '包括', pts: [[808,504],[724,504],[724,437]], lx: 754, ly: 472, paths: ['energy'] },
-      { id: 'e_em_ek',  from: 'em', to: 'ek',   label: '包括', pts: [[912,504],[1006,504],[1006,437]], lx: 1036, ly: 472, paths: ['energy'] },
-
-      /* 8. 普物一层延伸边（5 条，虚线蓝灰） */
-      { id: 'u_gf_gp',   from: 'grav_field', to: 'grav_pot', label: '无旋可定义', pts: [[202,639],[202,679]], lx: 202, ly: 662, paths: ['grav','uni'], uni: true,
-        note: '普物延伸：引力场为保守场（∮ g·dl = 0），故存在单值标量引力势 φg = −GM/r。' },
-      { id: 'u_gp_epg',  from: 'grav_pot',   to: 'ep_g',     label: '决定 EpG=mφg', pts: [[270,696],[486,696],[486,416],[497,416]], lx: 382, ly: 696, paths: ['grav','uni'], uni: true, cross: true,
-        note: '普物延伸交叉闭环：引力势能 Ep = mφg = −GMm/r，在近地小范围退化为 mgh，与电势能 Ep = qφ 严格对称。' },
-      { id: 'u_f_torq',  from: 'net_force',  to: 'torque',   label: '对定点叉积', pts: [[1139,114],[1296,114],[1296,199]], lx: 1236, ly: 114, paths: ['uni'], uni: true,
-        note: '普物延伸：力对某参考点的叉积 M = r × F 定义力矩，开启刚体与有心力转动分析。' },
-      { id: 'u_torq_L',  from: 'torque',     to: 'ang_mom',  label: '时间积累改变', pts: [[1296,231],[1296,398]], lx: 1296, ly: 316, paths: ['uni'], uni: true,
-        note: '普物延伸（角动量定理）：∫ M外 dt = ΔL（M外 = dL/dt），与动量定理 ∫ F外 dt = Δp 完全对称。' },
-      { id: 'u_p_L',     from: 'mom',        to: 'ang_mom',  label: '位矢叉积 r×p', pts: [[1184,433],[1184,474],[1296,474],[1296,434]], lx: 1246, ly: 474, paths: ['uni'], uni: true,
-        note: '普物延伸：动量对参考点的矩 L = r × p 即为角动量；有心力力矩为零故角动量守恒（开普勒第二定律）。' }
-    ];
-
+    var CAT_STYLE = DATA.catStyle;
+    var NODES = DATA.nodes;
+    var EDGES = DATA.edges;
     var NODE_MAP = {};
     NODES.forEach(function(n) { NODE_MAP[n.id] = n; });
     var EDGE_MAP = {};
@@ -550,6 +279,283 @@
       return n;
     }
 
+    /* ==================== KaTeX Mini-TeX Parser ==================== */
+    var GREEK_V = {
+      alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ',
+      varepsilon: 'ε', epsilon: 'ε', eta: 'η', theta: 'θ',
+      lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π',
+      rho: 'ρ', sigma: 'σ', tau: 'τ', varphi: 'φ',
+      phi: 'φ', psi: 'ψ', omega: 'ω'
+    };
+    var GREEK_N = {
+      Delta: 'Δ', Phi: 'Φ', Omega: 'Ω', Sigma: 'Σ', Pi: 'Π',
+      hbar: 'ℏ', cdot: '⋅', times: '×', pm: '±',
+      le: '≤', ge: '≥', ne: '≠', approx: '≈',
+      ll: '≪', infty: '∞', nabla: '∇', oint: '∮', int: '∫',
+      to: '→', prime: '′', circ: '°', ell: 'ℓ'
+    };
+    var FUNCS = { sin: 'sin', cos: 'cos', tan: 'tan', ln: 'ln', lg: 'lg', max: 'max', min: 'min' };
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function readGroup(s, i) {
+      while (i < s.length && s[i] === ' ') i++;
+      if (s[i] === '{') {
+        var depth = 0, start = i + 1;
+        for (; i < s.length; i++) {
+          if (s[i] === '{') depth++;
+          else if (s[i] === '}') {
+            depth--;
+            if (depth === 0) return [s.slice(start, i), i + 1];
+          }
+        }
+        return [s.slice(start), s.length];
+      }
+      if (s[i] === '\\') {
+        var j = i + 1;
+        while (j < s.length && /[A-Za-z]/.test(s[j])) j++;
+        return [s.slice(i, j), j];
+      }
+      return [s[i] || '', i + 1];
+    }
+
+    /* Parse TeX math string into AST tokens */
+    function parseTeX(s) {
+      var out = [], i = 0, n = s.length;
+      while (i < n) {
+        var ch = s[i];
+        if (ch === ' ') { i++; continue; }
+        if (ch === '\\') {
+          var j = i + 1;
+          if (s[j] === ',' || s[j] === ';' || s[j] === ' ') { out.push({k:'sp'}); i = j + 1; continue; }
+          while (j < n && /[A-Za-z]/.test(s[j])) j++;
+          var cmd = s.slice(i + 1, j);
+          i = j;
+          if (cmd === 'frac') {
+            var a = readGroup(s, i); var b = readGroup(s, a[1]); i = b[1];
+            out.push({k:'frac', num: parseTeX(a[0]), den: parseTeX(b[0])});
+          } else if (cmd === 'mathrm' || cmd === 'text') {
+            var g = readGroup(s, i); i = g[1];
+            out.push({k:'rm', t: g[0]});
+          } else if (cmd === 'bar' || cmd === 'overline') {
+            var bg = readGroup(s, i); i = bg[1];
+            out.push({k:'bar', body: parseTeX(bg[0])});
+          } else if (cmd === 'sqrt') {
+            var sq = readGroup(s, i); i = sq[1];
+            out.push({k:'n', t:'√('});
+            out = out.concat(parseTeX(sq[0]));
+            out.push({k:'n', t:')'});
+          } else if (GREEK_V[cmd]) {
+            out.push({k:'v', t: GREEK_V[cmd]});
+          } else if (GREEK_N[cmd]) {
+            var isOp = (cmd === 'cdot' || cmd === 'times' || cmd === 'pm' || cmd === 'le' || cmd === 'ge' || cmd === 'ne' || cmd === 'approx' || cmd === 'll' || cmd === 'to');
+            out.push({k:'n', t: GREEK_N[cmd], op: isOp});
+          } else if (FUNCS[cmd]) {
+            out.push({k:'n', t: FUNCS[cmd], fn: true});
+          } else {
+            out.push({k:'n', t: cmd});
+          }
+          continue;
+        }
+        if (ch === '_' || ch === '^') {
+          var kind = ch === '_' ? 'sub' : 'sup';
+          var sg = readGroup(s, i + 1);
+          i = sg[1];
+          out.push({k: kind, body: parseTeX(sg[0])});
+          continue;
+        }
+        if (ch === '{' || ch === '}') { i++; continue; }
+        if (ch === '-') { out.push({k:'n', t:'−', op:true}); i++; continue; }
+        if (ch === '=' || ch === '+' || ch === '<' || ch === '>') { out.push({k:'n', t:ch, op:true}); i++; continue; }
+        if (ch === "'") { out.push({k:'n', t:'′'}); i++; continue; }
+        if (/[0-9.]/.test(ch)) {
+          var d = i;
+          while (d < n && /[0-9.]/.test(s[d])) d++;
+          out.push({k:'n', t: s.slice(i, d)});
+          i = d; continue;
+        }
+        if (/[A-Za-z]/.test(ch)) {
+          out.push({k:'v', t: ch}); i++; continue;
+        }
+        if (/[一-鿿]/.test(ch)) {
+          var z = i;
+          while (z < n && /[一-鿿]/.test(s[z])) z++;
+          out.push({k:'zh', t: s.slice(i, z)});
+          i = z; continue;
+        }
+        out.push({k:'n', t: ch});
+        i++;
+      }
+      return out;
+    }
+
+    function tokensToHtml(toks, inScript) {
+      var h = '';
+      for (var i = 0; i < toks.length; i++) {
+        var tk = toks[i];
+        if (tk.k === 'v') h += '<span class="kv">' + escHtml(tk.t) + '</span>';
+        else if (tk.k === 'n') {
+          var pad = (!inScript && tk.op && i > 0) ? ' ' : '';
+          var padR = (!inScript && (tk.op || tk.fn)) ? ' ' : '';
+          h += '<span class="kn">' + pad + escHtml(tk.t) + padR + '</span>';
+        } else if (tk.k === 'rm') {
+          if (/[一-鿿]/.test(tk.t)) h += '<span class="kzh">' + escHtml(tk.t) + '</span>';
+          else h += '<span class="kn">' + escHtml(tk.t) + '</span>';
+        } else if (tk.k === 'zh') h += '<span class="kzh">' + escHtml(tk.t) + '</span>';
+        else if (tk.k === 'sp') h += ' ';
+        else if (tk.k === 'bar') h += '<span class="kbar">' + tokensToHtml(tk.body, inScript) + '</span>';
+        else if (tk.k === 'sub') h += '<sub>' + tokensToHtml(tk.body, true) + '</sub>';
+        else if (tk.k === 'sup') h += '<sup>' + tokensToHtml(tk.body, true) + '</sup>';
+        else if (tk.k === 'frac') h += '<span class="kfrac"><span>' + tokensToHtml(tk.num, true) + '</span><span>' + tokensToHtml(tk.den, true) + '</span></span>';
+      }
+      return h;
+    }
+
+    /* Convert mixed text with $...$ into KaTeX-styled HTML */
+    function texHtml(str) {
+      if (!str) return '';
+      var parts = String(str).split('$');
+      var out = '';
+      for (var i = 0; i < parts.length; i++) {
+        if (i % 2 === 0) out += escHtml(parts[i]);
+        else out += '<span class="km">' + tokensToHtml(parseTeX(parts[i]), false) + '</span>';
+      }
+      return out;
+    }
+
+    /* ==================== SVG KaTeX Renderer ==================== */
+    /* Measure & render mixed text + $...$ (including stacked rac) inside SVG */
+    var mCanvas = document.createElement('canvas');
+    var mCtx = mCanvas.getContext('2d');
+
+    function fontStr(kind, size, weight) {
+      if (kind === 'v') return 'italic 400 ' + size + 'px KaTeX_Math, Georgia, serif';
+      if (kind === 'n' || kind === 'rm') return 'normal 400 ' + size + 'px KaTeX_Main, Georgia, serif';
+      return 'normal ' + (weight || 600) + ' ' + size + 'px "PingFang SC", "Microsoft YaHei", sans-serif';
+    }
+    function measureRun(txt, kind, size, weight) {
+      mCtx.font = fontStr(kind, size, weight);
+      return mCtx.measureText(txt).width;
+    }
+
+    /* Flatten mixed text + $...$ into drawable horizontal boxes (runs + stacked fracs) */
+    function layoutMixed(str, baseSize, weight) {
+      var segs = String(str).split('$');
+      var boxes = [];
+      function pushRun(txt, kind, sz, dy, overbar) {
+        var w = measureRun(txt, kind, sz, weight);
+        boxes.push({ type: 'run', txt: txt, kind: kind, sz: sz, dy: dy || 0, w: w, overbar: !!overbar });
+      }
+      function layoutTokens(toks, sz, baseDy, inScript) {
+        for (var i = 0; i < toks.length; i++) {
+          var tk = toks[i];
+          if (tk.k === 'v') {
+            pushRun(tk.t, 'v', sz, baseDy);
+          } else if (tk.k === 'n') {
+            var spL = (!inScript && tk.op && boxes.length > 0 && boxes[boxes.length - 1].txt !== '(') ? 1.8 : 0;
+            var spR = (!inScript && (tk.op || tk.fn)) ? 1.8 : 0;
+            if (spL) boxes.push({ type: 'gap', w: spL });
+            pushRun(tk.t, 'n', sz, baseDy);
+            if (spR) boxes.push({ type: 'gap', w: spR });
+          } else if (tk.k === 'rm') {
+            var k = /[一-鿿]/.test(tk.t) ? 'zh' : 'n';
+            pushRun(tk.t, k, k === 'zh' ? sz * 0.92 : sz, baseDy);
+          } else if (tk.k === 'zh') {
+            pushRun(tk.t, 'zh', sz * 0.92, baseDy);
+          } else if (tk.k === 'sp') {
+            boxes.push({ type: 'gap', w: sz * 0.2 });
+          } else if (tk.k === 'bar') {
+            var startIdx = boxes.length;
+            layoutTokens(tk.body, sz, baseDy, inScript);
+            for (var bi = startIdx; bi < boxes.length; bi++) boxes[bi].overbar = true;
+          } else if (tk.k === 'sub') {
+            layoutTokens(tk.body, sz * 0.74, baseDy + sz * 0.26, true);
+          } else if (tk.k === 'sup') {
+            layoutTokens(tk.body, sz * 0.74, baseDy - sz * 0.36, true);
+          } else if (tk.k === 'frac') {
+            var subSz = sz * 0.78;
+            var numBoxes = [];
+            var denBoxes = [];
+            var saved = boxes;
+            boxes = numBoxes; layoutTokens(tk.num, subSz, 0, true);
+            boxes = denBoxes; layoutTokens(tk.den, subSz, 0, true);
+            boxes = saved;
+            var nw = numBoxes.reduce(function(a, b) { return a + b.w; }, 0);
+            var dw = denBoxes.reduce(function(a, b) { return a + b.w; }, 0);
+            var fw = Math.max(nw, dw) + 4;
+            boxes.push({ type: 'gap', w: 1.5 });
+            boxes.push({ type: 'frac', num: numBoxes, den: denBoxes, nw: nw, dw: dw, w: fw, sz: subSz });
+            boxes.push({ type: 'gap', w: 1.5 });
+          }
+        }
+      }
+      for (var si = 0; si < segs.length; si++) {
+        if (!segs[si]) continue;
+        if (si % 2 === 0) {
+          pushRun(segs[si], 'zh', baseSize, 0);
+        } else {
+          layoutTokens(parseTeX(segs[si]), baseSize * 1.04, 0, false);
+        }
+      }
+      var totalW = boxes.reduce(function(a, b) { return a + b.w; }, 0);
+      return { boxes: boxes, totalW: totalW };
+    }
+
+    function drawBoxesSvg(parent, layout, cx, cy, fill, weight) {
+      var x = cx - layout.totalW / 2;
+      var baselineY = cy + 4.1;
+      function drawList(list, startX, baseY) {
+        var curX = startX;
+        for (var i = 0; i < list.length; i++) {
+          var b = list[i];
+          if (b.type === 'gap') {
+            curX += b.w;
+          } else if (b.type === 'run') {
+            var attrs = {
+              x: curX.toFixed(2),
+              y: (baseY + b.dy).toFixed(2),
+              fill: fill,
+              'font-size': b.sz.toFixed(2)
+            };
+            if (b.kind === 'v') {
+              attrs['font-family'] = 'KaTeX_Math, Georgia, serif';
+              attrs['font-style'] = 'italic';
+              attrs['font-weight'] = '400';
+            } else if (b.kind === 'n') {
+              attrs['font-family'] = 'KaTeX_Main, Georgia, serif';
+              attrs['font-weight'] = '400';
+            } else {
+              attrs['font-weight'] = String(weight || 600);
+            }
+            parent.appendChild(el('text', attrs, b.txt));
+            if (b.overbar) {
+              parent.appendChild(el('line', {
+                x1: (curX + 0.5).toFixed(2), y1: (baseY + b.dy - b.sz * 0.86).toFixed(2),
+                x2: (curX + b.w - 0.5).toFixed(2), y2: (baseY + b.dy - b.sz * 0.86).toFixed(2),
+                stroke: fill, 'stroke-width': '0.95'
+              }));
+            }
+            curX += b.w;
+          } else if (b.type === 'frac') {
+            var midX = curX + b.w / 2;
+            var barY = baseY - 3.6;
+            drawList(b.num, midX - b.nw / 2, barY - 2.6);
+            parent.appendChild(el('line', {
+              x1: (curX + 1).toFixed(2), y1: barY.toFixed(2),
+              x2: (curX + b.w - 1).toFixed(2), y2: barY.toFixed(2),
+              stroke: fill, 'stroke-width': '0.95'
+            }));
+            drawList(b.den, midX - b.dw / 2, barY + b.sz + 0.8);
+            curX += b.w;
+          }
+        }
+      }
+      drawList(layout.boxes, x, baselineY);
+    }
+
+    /* ==================== State & Interaction ==================== */
     function isHidden(node) { return state.cloze && node.cloze && !state.revealed.has(node.id); }
     function visibleNodes() { return NODES.filter(function(n) { return state.showUni || !n.uni; }); }
     function visibleEdges() { return EDGES.filter(function(e) { return state.showUni || !e.uni; }); }
@@ -576,15 +582,15 @@
         var e = EDGE_MAP[state.selectedId];
         var a = NODE_MAP[e.from];
         var b = NODE_MAP[e.to];
-        var aHtml = isHidden(a) ? '？' : a.html;
-        var bHtml = isHidden(b) ? '？' : b.html;
+        var aHtml = isHidden(a) ? '？' : texHtml(a.label);
+        var bHtml = isHidden(b) ? '？' : texHtml(b.label);
         var badge = e.uni
           ? '<span class="tag-pill" style="background:#486380;color:#fff;">普物延伸</span>'
           : (e.cross
             ? '<span class="tag-pill" style="background:#b64336;color:#fff;">交叉连接</span>'
             : '<span class="tag-pill" style="background:var(--surface);color:var(--primary);">命题</span>');
-        var note = e.note ? ' <span style="color:var(--text-3)">· ' + e.note + '</span>' : '';
-        inspectorBody.innerHTML = badge + '<strong style="color:var(--text)">【' + aHtml + '】</strong> — <span style="color:#b64336;font-weight:600">' + e.label + '</span> → <strong style="color:var(--text)">【' + bHtml + '】</strong>' + note;
+        var note = e.note ? ' <span style="color:var(--text-3)">· ' + texHtml(e.note) + '</span>' : '';
+        inspectorBody.innerHTML = badge + '<strong style="color:var(--text)">【' + aHtml + '】</strong> — <span style="color:#b64336;font-weight:600">' + texHtml(e.label) + '</span> → <strong style="color:var(--text)">【' + bHtml + '】</strong>' + note;
         return;
       }
 
@@ -592,17 +598,14 @@
         var n = NODE_MAP[state.selectedId];
         var rel = visibleEdges().filter(function(ed) { return ed.from === n.id || ed.to === n.id; });
         var list = rel.map(function(ed) {
-          var aa = isHidden(NODE_MAP[ed.from]) ? '？' : NODE_MAP[ed.from].html;
-          var bb = isHidden(NODE_MAP[ed.to]) ? '？' : NODE_MAP[ed.to].html;
-          return '【' + aa + '】→(' + ed.label + ')→【' + bb + '】';
+          var aa = isHidden(NODE_MAP[ed.from]) ? '？' : texHtml(NODE_MAP[ed.from].label);
+          var bb = isHidden(NODE_MAP[ed.to]) ? '？' : texHtml(NODE_MAP[ed.to].label);
+          return '【' + aa + '】→(' + texHtml(ed.label) + ')→【' + bb + '】';
         }).join(' ； ');
-        var errTxt = n.errNote
-          ? '<div class="err-note"><strong>勘误/界定：</strong>' + n.errNote + '</div>'
-          : '';
         var uniTxt = (state.showUni && n.uniNote)
-          ? '<div class="uni-note"><strong>普物微注：</strong>' + n.uniNote + '</div>'
+          ? '<div class="uni-note"><strong>普物微注：</strong>' + texHtml(n.uniNote) + '</div>'
           : '';
-        inspectorBody.innerHTML = '<div><span class="tag-pill" style="background:var(--surface);color:var(--primary);">' + CAT_STYLE[n.cat].label + '</span><strong style="color:var(--text)">' + (isHidden(n) ? '？' : n.html) + '</strong> <span style="color:var(--text-3)">（' + rel.length + ' 条命题）：</span><span>' + list + '</span></div>' + errTxt + uniTxt;
+        inspectorBody.innerHTML = '<div><span class="tag-pill" style="background:var(--surface);color:var(--primary);">' + CAT_STYLE[n.cat].label + '</span><strong style="color:var(--text)">' + (isHidden(n) ? '？' : texHtml(n.label)) + '</strong> <span style="color:var(--text-3)">（' + rel.length + ' 条命题）：</span><span>' + list + '</span></div>' + uniTxt;
         return;
       }
 
@@ -611,104 +614,34 @@
         inspectorBody.innerHTML = '<strong style="color:var(--accent)">课堂挖空模式：</strong>已隐藏 ' + cTotal + ' 个高频核心节点，点击带 <strong style="color:var(--accent)">？</strong> 的节点自测还原。';
       } else if (state.highlightCross) {
         var xCnt = visibleEdges().filter(function(e) { return e.cross; }).length;
-        inspectorBody.innerHTML = '<strong style="color:#b64336">交叉连接高亮（' + xCnt + ' 条）：</strong>涵盖系统承受力、牛顿第二定律（含质量惯性制约）、引力场→重力闭环、功能关系、动能定理、动量定理' + (state.showUni ? '及引力势 Ep=mφg 闭环' : '') + '。';
+        var sumTxt = state.showUni ? DATA.crossSummary : DATA.crossSummaryHs;
+        inspectorBody.innerHTML = '<strong style="color:#b64336">交叉连接高亮（' + xCnt + ' 条）：</strong>' + texHtml(sumTxt);
       } else if (state.path !== 'all') {
-        var names = {
-          kin: '运动学与轨迹：位置 r 扫出直线/曲线轨迹；位置 ⇄ 速度 ⇄ 加速度由「变化率（导数）」与「改变（积分）」互逆相连。',
-          dyn: '牛顿动力学桥梁：系统承受外力矢量和 F合，与质量 m（惯性）共同决定加速度 a = F合/m，再逐层改变速度与位置。',
-          energy: '功与机械能（空间积累）：保守力（重力、弹力）做功以负号量度势能变化，其他力做功改变机械能，总功（外力功+内力功）改变系统总动能。',
-          mom: '冲量与动量（时间积累）：合外力对时间的积累即冲量（内力冲量恒抵消），直接改变系统总动量 p = mv；合外力为零时动量守恒。',
-          grav: '质量与引力场：质量兼具惯性量度与引力源双重身份；质量激发保守引力场，对质量施力产生万有引力/重力' + (state.showUni ? '，并可定义引力势 φg' : '') + '。',
-          uni: '转动与保守场（普物延伸）：平动（F, p, I）经位矢叉积对称延伸至转动（M=r×F, L=r×p, 角动量定理）；引力场经无旋性延伸出引力势 φg 与 Ep=mφg。'
-        };
-        inspectorBody.innerHTML = '<strong style="color:var(--primary)">主线聚焦：</strong>' + names[state.path];
+        inspectorBody.innerHTML = '<strong style="color:var(--primary)">主线聚焦：</strong>' + texHtml(DATA.pathDescs[state.path] || '');
       } else {
-        inspectorBody.innerHTML = '共 <strong style="color:var(--text)">' + visibleNodes().length + ' 节点、' + visibleEdges().length + ' 条命题</strong>。点击任意节点/连线查看完整命题、勘误注记与普物微注，或用上方按钮切换主线聚焦、纯高中/普物模式与课堂挖空。';
+        inspectorBody.innerHTML = '共 <strong style="color:var(--text)">' + visibleNodes().length + ' 节点、' + visibleEdges().length + ' 条命题</strong>。点击任意节点/连线查看完整命题与普物微注，或用上方按钮切换主线聚焦、纯高中/普物模式与课堂挖空。';
       }
-    }
-
-    function renderFractionNode(g, n) {
-      var y = n.y;
-      var fill = '#2b2a26';
-      var fx = n.custom === 'ep_s' ? (n.x + 25) : (n.x + 14);
-      var leftT = el('text', { x: fx - 9, y: y + 4, 'text-anchor': 'end', 'font-size': '11.8', 'font-weight': '600', fill: fill });
-      var lParts = n.custom === 'ep_s'
-        ? [['r','弹性势能 '],['i','E'],['sub','ps'],['r','=']]
-        : [['r','动能 '],['i','E'],['sub','k'],['r','=']];
-      appendParts(leftT, lParts);
-      g.appendChild(leftT);
-
-      var numT = el('text', { x: fx, y: y - 3.2, 'text-anchor': 'middle', 'font-size': '9.8', 'font-family': 'KaTeX_Main, Georgia, serif', fill: fill }, '1');
-      g.appendChild(numT);
-      g.appendChild(el('line', { x1: fx - 5, y1: y - 0.5, x2: fx + 5, y2: y - 0.5, stroke: fill, 'stroke-width': '1' }));
-      var denT = el('text', { x: fx, y: y + 9.2, 'text-anchor': 'middle', 'font-size': '9.8', 'font-family': 'KaTeX_Main, Georgia, serif', fill: fill }, '2');
-      g.appendChild(denT);
-
-      var rightT = el('text', { x: fx + 8, y: y + 4, 'text-anchor': 'start', 'font-size': '11.8', 'font-weight': '600', fill: fill });
-      var s1 = el('tspan', { 'font-family': 'KaTeX_Math, Georgia, serif', 'font-style': 'italic', 'font-weight': '400' }, n.custom === 'ep_s' ? 'kx' : 'mv');
-      var s2 = el('tspan', { 'font-family': 'KaTeX_Main, Georgia, serif', 'font-size': '8.8', dy: '-4.5', 'font-weight': '400' }, '2');
-      rightT.appendChild(s1);
-      rightT.appendChild(s2);
-      g.appendChild(rightT);
-    }
-
-    function appendParts(t, parts) {
-      var pendingReset = 0;
-      parts.forEach(function(pt) {
-        var kind = pt[0];
-        var val = pt[1];
-        var ts = el('tspan', null, val);
-        if (kind === 'i') {
-          ts.setAttribute('font-family', 'KaTeX_Math, Georgia, "Times New Roman", serif');
-          ts.setAttribute('font-style', 'italic');
-          ts.setAttribute('font-weight', '400');
-        }
-        if (kind === 'sub' || kind === 'subi') {
-          ts.setAttribute('font-size', '8.8');
-          ts.setAttribute('dy', String(3 + pendingReset));
-          if (kind === 'subi') {
-            ts.setAttribute('font-family', 'KaTeX_Math, Georgia, "Times New Roman", serif');
-            ts.setAttribute('font-style', 'italic');
-            ts.setAttribute('font-weight', '400');
-          }
-          pendingReset = -3;
-        } else if (pendingReset !== 0) {
-          ts.setAttribute('dy', String(pendingReset));
-          pendingReset = 0;
-        }
-        t.appendChild(ts);
-      });
     }
 
     function renderNodeLabel(g, n) {
       if (isHidden(n)) {
         g.appendChild(el('text', {
-          x: n.x, y: n.y + 4.5, 'text-anchor': 'middle', 'font-size': '11.8', 'font-weight': '700', fill: '#8a5a3b'
+          x: n.x, y: n.y + 4.3, 'text-anchor': 'middle', 'font-size': '11.8', 'font-weight': '700', fill: '#8a5a3b'
         }, '？点击还原'));
         return;
       }
+      var fill = n.uni ? '#2f465e' : '#2b2a26';
       if (n.lines) {
+        var step = 15.5;
+        var topY = n.y - ((n.lines.length - 1) * step) / 2;
         n.lines.forEach(function(ln, idx) {
-          g.appendChild(el('text', {
-            x: n.x, y: n.y - 4 + idx * 16, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '600', fill: '#2b2a26'
-          }, ln));
+          var lay = layoutMixed(ln, 11.4, 600);
+          drawBoxesSvg(g, lay, n.x, topY + idx * step, fill, 600);
         });
         return;
       }
-      if (n.custom) {
-        renderFractionNode(g, n);
-        return;
-      }
-      var t = el('text', {
-        x: n.x, y: n.y + 4, 'text-anchor': 'middle', 'font-size': '11.8', 'font-weight': '600',
-        fill: n.uni ? '#2f465e' : '#2b2a26'
-      });
-      if (n.parts) {
-        appendParts(t, n.parts);
-      } else {
-        t.textContent = n.text;
-      }
-      g.appendChild(t);
+      var lay = layoutMixed(n.label, 11.8, 600);
+      drawBoxesSvg(g, lay, n.x, n.y, fill, 600);
     }
 
     function render() {
@@ -723,8 +656,7 @@
       updateCrossBtnCount();
       updateClozeStat();
 
-      /* Adjust SVG viewBox smoothly when hiding right-hand & bottom uni nodes */
-      svg.setAttribute('viewBox', state.showUni ? '0 0 1366 732' : '0 0 1254 676');
+      svg.setAttribute('viewBox', state.showUni ? DATA.viewBoxUni : DATA.viewBoxHs);
 
       var vNodes = visibleNodes();
       var vEdges = visibleEdges();
@@ -782,24 +714,17 @@
         else if (e.cross && state.highlightCross) { pAttrs['stroke-dasharray'] = '6 3.5'; pAttrs['class'] = 'cross-anim'; }
         g.appendChild(el('path', pAttrs));
 
-        /* Measure approximate pill width accounting for CJK vs ASCII */
-        var est = 0;
-        for (var ci = 0; ci < e.label.length; ci++) {
-          est += e.label.charCodeAt(ci) > 127 ? 10.4 : 6.0;
-        }
-        var pw = Math.max(30, Math.round(est + 10));
-        var ph = 17;
+        var eLay = layoutMixed(e.label, 10.2, isCrossEmph ? 700 : 600);
+        var pw = Math.max(30, Math.ceil(eLay.totalW + 10));
+        var ph = e.label.indexOf('\\frac') >= 0 ? 24 : 18;
         g.appendChild(el('rect', {
-          x: e.lx - pw / 2, y: e.ly - ph / 2, width: pw, height: ph, rx: 4,
+          x: (e.lx - pw / 2).toFixed(1), y: (e.ly - ph / 2).toFixed(1), width: pw, height: ph, rx: 4,
           fill: '#fffdf8',
           stroke: isCrossEmph ? '#b64336' : (e.uni ? '#486380' : 'none'),
           'stroke-width': (isCrossEmph || e.uni) ? '0.8' : '0'
         }));
-        g.appendChild(el('text', {
-          x: e.lx, y: e.ly + 3.6, 'text-anchor': 'middle',
-          'font-size': '10.2', 'font-weight': isCrossEmph ? '700' : '600',
-          fill: e.uni ? '#486380' : (isCrossEmph ? '#b64336' : '#b83c30')
-        }, e.label));
+        var txtColor = e.uni ? '#486380' : (isCrossEmph ? '#b64336' : '#b83c30');
+        drawBoxesSvg(g, eLay, e.lx, e.ly - 0.4, txtColor, isCrossEmph ? 700 : 600);
 
         g.addEventListener('click', function(ev) {
           ev.stopPropagation();
@@ -874,8 +799,6 @@
       state.selectedKind = null;
       render();
     });
-    document.getElementById('btn-errata').addEventListener('click', function() { errataPanel.classList.toggle('hidden'); });
-    document.getElementById('btn-close-errata').addEventListener('click', function() { errataPanel.classList.add('hidden'); });
     btnReset.addEventListener('click', function() {
       state.path = 'all';
       state.highlightCross = false;
@@ -884,8 +807,7 @@
       render();
     });
 
-    /* Debug & verification handle */
-    window.__MECH = {
+    window.__MAP = {
       state: state,
       render: render,
       selectNode: function(id){ state.selectedId = id; state.selectedKind = 'node'; render(); },
@@ -893,16 +815,21 @@
       setUni: function(v){ state.showUni = v; render(); },
       setCross: function(v){ state.highlightCross = v; render(); },
       setCloze: function(v){ state.cloze = v; render(); },
-      showErrata: function(v){ errataPanel.classList.toggle('hidden', !v); },
       counts: function(){ return { nodes: visibleNodes().length, edges: visibleEdges().length }; }
     };
 
-    if (document.fonts) {
-      document.fonts.load('italic 12px KaTeX_Math');
-      document.fonts.load('12px KaTeX_Main');
+    function boot() {
+      render();
     }
-    render();
-    })();
+    if (document.fonts && document.fonts.ready) {
+      Promise.all([
+        document.fonts.load('italic 12px KaTeX_Math'),
+        document.fonts.load('400 12px KaTeX_Main')
+      ]).then(boot, boot);
+    } else {
+      boot();
+    }
+  })();
   </script>
 </body>
 </html>
