@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 指数函数和对数函数 · 波简物理讲义</title>
+<meta name="description" content="波简物理讲义 · 高中物理第一章 数学基础">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#fbfbfd;--card:#fff;--ink:#1d1d1f;--sub:#5b6068;--line:#e6e6ea;--link:#0b62c4;--accent:#2b6cb0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.82;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 80px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topbar-in{max-width:920px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topbar a{color:var(--link);text-decoration:none;font-size:14px}
+.topbar .home{font-weight:600}
+.topbar .crumb{color:var(--sub);font-size:14px}
+.hero{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.hero .kicker{color:var(--sub);font-size:13px;letter-spacing:.04em;margin-bottom:8px}
+.hero h1{margin:0 0 10px;font-size:29px;font-weight:600;line-height:1.35}
+.hero .meta{color:var(--sub);font-size:13.5px}
+article h2{font-size:21px;font-weight:600;margin:38px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);line-height:1.45}
+article h3{font-size:17.5px;font-weight:600;margin:28px 0 10px}
+article h4{font-size:16px;font-weight:600;margin:22px 0 8px;color:var(--sub)}
+article p{margin:12px 0}
+article strong{font-weight:650;color:#111}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(11,98,196,.28)}
+a:hover{border-bottom-color:var(--link)}
+.wikilink-soon{border-bottom-style:dashed;color:#7a828c}
+ul{margin:12px 0;padding-left:24px}
+li{margin:6px 0}
+ul ul{margin:4px 0}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f4f6f9;font-weight:600}
+.fig{margin:22px 0;text-align:center}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto;background:#fff}
+.fig figcaption{font-size:13px;color:var(--sub);margin-top:8px;text-align:left}
+.math-block{margin:18px 0;overflow-x:auto;text-align:center}
+.math-block .katex{font-size:1.12em}
+.katex{font-variant-numeric:lining-nums tabular-nums}
+.callout{margin:18px 0;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:#fff;overflow:hidden}
+.callout-title{padding:9px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;border-bottom:1px solid var(--line)}
+.callout-body{padding:12px 15px}
+.callout-body p:first-child{margin-top:0}
+.callout-body p:last-child{margin-bottom:0}
+.callout-question{border-left-color:#c2871a}.callout-question .callout-title{background:#fff9ed}
+.callout-example{border-left-color:#2f8a5b}.callout-example .callout-title{background:#f0f8f3}
+.callout-important{border-left-color:#c0392b}.callout-important .callout-title{background:#fdf1ef}
+.callout-note{border-left-color:#2b6cb0}
+details.callout summary{cursor:pointer;padding:10px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;list-style:none}
+details.callout summary::-webkit-details-marker{display:none}
+details.callout summary::before{content:"▸ ";color:var(--sub)}
+details.callout[open] summary::before{content:"▾ "}
+.missing-asset{color:#b04242;font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager a{font-size:14px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 30px}
+.toc .toc-t{font-weight:600;font-size:14px;color:var(--sub);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2}
+.toc li{margin:4px 0;font-size:14.5px;break-inside:avoid}
+.toc .current{font-weight:600;color:#111}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:24px}
+.index-card{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
+.index-card .n{font-size:13px;color:var(--sub)}
+.index-card .t{font-size:16px;font-weight:600;margin-top:5px;color:var(--ink)}
+.stub{max-width:720px;margin:60px auto;padding:0 22px;text-align:center}
+.stub h1{font-size:22px}
+.stub p{color:var(--sub)}
+@media(max-width:640px){body{font-size:16px}.hero h1{font-size:24px}.toc ol{columns:1}.topbar-in{padding:10px 16px}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="topbar-in">
+<a class="home" href="../index.html">← 回到首页</a>
+<a href="index.html">讲义目录</a>
+<span class="crumb">高中物理 / 第一章 数学基础</span>
+<span style="flex:1"></span>
+<a href="01-introduction.html">01</a><a href="02-functions-equations-inequalities.html">02</a><a href="03-trigonometry.html">03</a><a href="04-exponential-logarithmic.html" class="current">04</a><a href="05-monotonicity-concavity.html">05</a><a href="06-vectors.html">06</a>
+</div></nav>
+<div class="wrap">
+<header class="hero"><div class="kicker">高中物理 · 第一章 数学基础</div><h1>04 指数函数和对数函数</h1><div class="meta">波简物理讲义 · 免费公开</div></header><div class="toc"><div class="toc-t">本章篇目</div><ol><li><a href="01-introduction.html">01 数学基础导论</a></li><li><a href="02-functions-equations-inequalities.html">02 函数、方程和不等式</a></li><li><a href="03-trigonometry.html">03 三角函数</a></li><li><a href="04-exponential-logarithmic.html" class="current">04 指数函数和对数函数</a></li><li><a href="05-monotonicity-concavity.html">05 函数的单调性和凹凸性</a></li><li><a href="06-vectors.html">06 矢量</a></li></ol></div><article><div class="callout callout-note"><div class="callout-title">前置知识</div><div class="callout-body"><p><a href="02-functions-equations-inequalities.html" class="wikilink">函数、自变量与因变量</a>。同一个衰变公式，已知时间可以求出剩余量，把剩余量代回去也可以反求经过的时间。</p></div></div>
+<h2 id="1-相同间隔内按相同比例变化">1 相同间隔内按相同比例变化</h2>
+<p>一束光依次通过几片相同的滤光片。设每片都透过照到它上面的光强的 $80\%$，入射光强为 $I_0$。通过第一片后，光强为 $0.8I_0$。第二片接收到的光已经弱了，它透过其中的 $80\%$，两片之后剩下 $0.8^2 I_0$。第一片使光强减小了 $0.2I_0$，第二片只使光强减小了 $0.16I_0$。<strong>各片透过的比例相同，损失的光强却逐片减小。</strong></p>
+<p>每经过一片，光强就多乘一个 $0.8$。经过 $n$ 片之后，光强为</p>
+<div class="math-block">$$I_n=I_0(0.8)^n$$</div>
+<p>这里的 $n$ 是滤光片的片数，只取非负整数。数学上把指数推广到任意实数，就得到<strong>指数函数</strong> $y=b^x$，其中 $b&gt;0$ 且 $b\ne1$。当 $x$ 从 $0$ 增加到 $1$ 时，函数值从 $1$ 变为 $b$。如果从别的 $x$ 出发，自变量每增加同样的 $h$，函数值又会怎样变化？由指数的运算法则，有</p>
+<div class="math-block">$$\dfrac{b^{x+h}}{b^x}=b^h$$</div>
+<p>右边与起点 $x$ 无关。取 $h&gt;0$，当 $b&gt;1$ 时，每走这样一段，函数值都增大为原来的 $b^h$ 倍。当 $0&lt;b&lt;1$ 时，每走这样一段，函数值都减小为原来的 $b^h$ 倍，始终大于 $0$。这两种情形的图像都经过 $(0,1)$。</p>
+<h2 id="2-从对数反求原数">2 从对数反求原数</h2>
+<p>已知 $2^3=8$，也就知道了“以 $2$ 为底，$8$ 的对数等于 $3$”。一般地，对 $b&gt;0$、$b\ne1$，<strong>对数</strong> $\log_b u$ 就是使 $b^x=u$ 成立的那个指数 $x$。指数函数的值恒为正，所以真数 $u$ 必须大于 $0$。</p>
+<div class="math-block">$$b^x=u\quad\Longleftrightarrow\quad x=\log_b u$$</div>
+<p>这两个式子可以来回读。已知 $8$ 求指数，写成 $\log_2 8=3$。已知 $\log_2 u=-2$ 反求真数，就有 $u=2^{-2}=\dfrac14$。负的对数也有明确的含义，当底数大于 $1$ 时，介于 $0$ 与 $1$ 之间的数取对数，结果为负。</p>
+<p><figure class="fig"><img src="assets/exp-log-symmetry.svg" alt="指数函数与对数函数的图像对称性.svg"></figure></p>
+<p>对调一个点的横、纵坐标，点就移到它关于直线 $y=x$ 的对称位置。指数曲线上的 $(0,1)$ 和 $(1,2)$，分别对应对数曲线上的 $(1,0)$ 和 $(2,1)$。因此同底的指数函数与对数函数互为反函数，两条曲线关于 $y=x$ 对称。底数大于 $1$ 时，两者都递增。底数介于 $0$ 与 $1$ 之间时，两者都递减。</p>
+<p>物理公式中常见两种记号。$\lg$ 表示以 $10$ 为底的常用对数，$\ln$ 表示以自然常数 $\mathrm{e}$ 为底的自然对数，其中 $\mathrm{e}\approx2.71828$。知道两个物理量之比的常用对数是 $s$，这个比值就是 $10^s$。如果给的是自然对数，比值就是 $\mathrm{e}^s$。</p>
+<p>回到滤光片。若两片各自透过的比例分别为 $u$ 和 $v$，合起来透过的比例就是 $uv$。写成 $u=\mathrm{e}^p$、$v=\mathrm{e}^q$，两者相乘便有 $uv=\mathrm{e}^{p+q}$。因此，<strong>比例相乘，对数相加</strong>。同理，把一个正数取 $r$ 次幂，取对数后，$r$ 就成为系数</p>
+<div class="math-block">$$\ln(uv)=\ln u+\ln v
+\qquad
+\ln(u^r)=r\ln u$$</div>
+<p>这两条关系对其他底数的对数也成立。对 $u,v&gt;0$，若底数 $a,b$ 都大于 $0$ 且不等于 $1$，还可用商与换底公式</p>
+<div class="math-block">$$\log_a(u/v)=\log_a u-\log_a v
+\qquad
+\log_a u=\dfrac{\log_b u}{\log_b a}$$</div>
+<p>商的对数可把 $u/v$ 写成 $u\,v^{-1}$ 后由前面两式得到。换底时，从 $u=a^{\log_a u}$ 出发，两边取以 $b$ 为底的对数，再除以 $\log_b a$。</p>
+<div class="callout callout-question"><div class="callout-title">例题</div><div class="callout-body"><p><a href="stubs/stub-d87a7435d6.html" class="wikilink wikilink-soon" title="本篇尚未发布">由星等差求太阳与天狼星的亮度比</a>。星等相差多少，对应的是亮度相差多少倍？</p>
+<p><a href="stubs/stub-f807b1991c.html" class="wikilink wikilink-soon" title="本篇尚未发布">由给定的对数式求火箭燃料质量比</a>。还原自然对数的真数以后，题目所求的质量比是哪一项？</p></div></div>
+<h2 id="3-半衰期与经过的时间">3 半衰期与经过的时间</h2>
+<p>设一份样品中起初有大量同种放射性原子核，数目为 $N_0$。经过一个<a href="stubs/stub-f1493381ac.html" class="wikilink wikilink-soon" title="本篇尚未发布">半衰期</a> $T$，大约还剩 $\dfrac12 N_0$。再过一个 $T$，在第一段时间里留下的那些核中，又约有一半留下来，剩下的约为 $\dfrac14 N_0$。对大量原子核，衰变规律给出任意时刻 $t$ 的平均剩余数 $N(t)$</p>
+<div class="math-block">$$\dfrac{N(t)}{N_0}=\left(\dfrac12\right)^{t/T}$$</div>
+<p>指数 $\dfrac{t}{T}$ 表示经过的时间相当于几个半衰期，两段时间用相同单位表示，这个商没有单位。若题目给出剩余比例，所求的时间就在指数上。例如，还剩 $\dfrac13$ 需要多久？$\dfrac13$ 介于 $\dfrac12$ 与 $\dfrac14$ 之间，所需的时间应当介于 $T$ 与 $2T$ 之间。对等式两边取自然对数，利用 $\ln(u^r)=r\ln u$，得到</p>
+<div class="math-block">$$\dfrac{t}{T}\ln\dfrac12=\ln\dfrac13$$</div>
+<p>两边的对数都是负数，相除得到 $t=\dfrac{\ln 3}{\ln 2}T\approx1.58T$。有些题给的是质量。同一种核素的每个原子核质量相同，所以在计算剩余比例时，分子可以用<strong>尚未衰变的母核总质量</strong>，分母用最初全部母核的总质量。衰变产物即使还留在样品中，也要与剩余母核区分开来。</p>
+<div class="callout callout-question"><div class="callout-title">例题</div><div class="callout-body"><p><a href="stubs/stub-f002642ef6.html" class="wikilink wikilink-soon" title="本篇尚未发布">由氡的衰变方程与剩余质量求粒子和时间</a>。衰变方程中缺少的粒子与样品经历的半衰期数，各需要题目中的哪些条件？</p></div></div>
+<p><figure class="fig"><img src="assets/half-life-log-scale.svg" alt="半衰期与对数坐标.svg"></figure></p>
+<p>左图中，相邻两点相隔一个半衰期，剩余比例依次减半。右图保留同样的横坐标，纵坐标改取剩余比例的以 $2$ 为底的对数。从 $1$ 到 $\dfrac12$，从 $\dfrac12$ 到 $\dfrac14$，纵坐标都恰好下降 $1$。曲线因而变成斜率为 $-1$ 的直线</p>
+<div class="math-block">$$\log_2\dfrac{N(t)}{N_0}=-\dfrac{t}{T}$$</div>
+<p>如果横轴直接用时间 $t$，纵轴仍用同一个对数，则斜率变为 $-\dfrac1T$。知道时间的单位，就可以从直线的斜率读出半衰期。</p>
+<ul><li><a href="stubs/stub-4fec1bacfa.html" class="wikilink wikilink-soon" title="本篇尚未发布">用氪81的半衰期判断冰芯剩余质量图像</a>。用指数衰减图像区分相等时间内减去相同质量和减去相同比例。</li></ul>
+<h2 id="4-从行星的轨道数据读出幂指数">4 从行星的轨道数据读出幂指数</h2>
+<p>指数衰减只需对纵轴的量取对数就能画成直线。再看<a href="stubs/stub-03c418a00f.html#3-开普勒第三定律-周期定律" class="wikilink wikilink-soon" title="本篇尚未发布">开普勒第三定律</a>。绕同一中心天体运行的行星，在行星质量相对于中心天体可忽略的近似下，轨道半长轴 $a$ 与公转周期 $T$ 满足</p>
+<div class="math-block">$$\dfrac{a^3}{T^2}=k$$</div>
+<p>这里变量 $a$ 和 $T$ 都在幂的底数上，指数 $3$ 和 $2$ 是常数。为了比较各条轨道，任选其中一条作参照，记它的半长轴和周期为 $a_0$ 和 $T_0$。两条轨道有同一个 $k$，两式相除，就有</p>
+<div class="math-block">$$\left(\dfrac{a}{a_0}\right)^3=\left(\dfrac{T}{T_0}\right)^2$$</div>
+<p>现在两边都是没有单位的正数。长度用米还是千米，时间用秒还是天，只要同类量的单位一致，两个比值就相同。两边取自然对数，将幂指数提出，得到</p>
+<div class="math-block">$$\ln\dfrac{a}{a_0}=\dfrac23\ln\dfrac{T}{T_0}$$</div>
+<p>若以 $\ln\dfrac{T}{T_0}$ 为横坐标、$\ln\dfrac{a}{a_0}$ 为纵坐标，每条轨道就对应平面上的一个点。参照轨道对应原点，其余轨道的数据应近似落在斜率为 $\dfrac23$ 的直线上。这个斜率正是 $a\propto T^{2/3}$ 中的幂指数。若交换两轴，读出的斜率就是 $\dfrac32$，对应的是 $T\propto a^{3/2}$。</p>
+<div class="callout callout-important"><div class="callout-title">怎样选取坐标</div><div class="callout-body"><p>指数关系中，自变量在指数上，对因变量与参照值之比取对数，就能得到它与原自变量的直线关系。幂律关系中，自变量在底数上，对两个变量各自与参照值之比都取对数，直线的斜率才给出幂指数。</p></div></div>
+<p>相关人物　<a href="stubs/stub-00fa532004.html#约翰内斯·开普勒" class="wikilink wikilink-soon" title="本篇尚未发布">开普勒</a></p></article><div class="pager"><a href="03-trigonometry.html">← 03 三角函数</a><a href="05-monotonicity-concavity.html">05 函数的单调性和凹凸性 →</a></div>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});}
+});
+</script>
+</body>
+</html>

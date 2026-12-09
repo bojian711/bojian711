@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 矢量 · 波简物理讲义</title>
+<meta name="description" content="波简物理讲义 · 高中物理第一章 数学基础">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#fbfbfd;--card:#fff;--ink:#1d1d1f;--sub:#5b6068;--line:#e6e6ea;--link:#0b62c4;--accent:#2b6cb0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.82;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 80px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topbar-in{max-width:920px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topbar a{color:var(--link);text-decoration:none;font-size:14px}
+.topbar .home{font-weight:600}
+.topbar .crumb{color:var(--sub);font-size:14px}
+.hero{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.hero .kicker{color:var(--sub);font-size:13px;letter-spacing:.04em;margin-bottom:8px}
+.hero h1{margin:0 0 10px;font-size:29px;font-weight:600;line-height:1.35}
+.hero .meta{color:var(--sub);font-size:13.5px}
+article h2{font-size:21px;font-weight:600;margin:38px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);line-height:1.45}
+article h3{font-size:17.5px;font-weight:600;margin:28px 0 10px}
+article h4{font-size:16px;font-weight:600;margin:22px 0 8px;color:var(--sub)}
+article p{margin:12px 0}
+article strong{font-weight:650;color:#111}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(11,98,196,.28)}
+a:hover{border-bottom-color:var(--link)}
+.wikilink-soon{border-bottom-style:dashed;color:#7a828c}
+ul{margin:12px 0;padding-left:24px}
+li{margin:6px 0}
+ul ul{margin:4px 0}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f4f6f9;font-weight:600}
+.fig{margin:22px 0;text-align:center}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto;background:#fff}
+.fig figcaption{font-size:13px;color:var(--sub);margin-top:8px;text-align:left}
+.math-block{margin:18px 0;overflow-x:auto;text-align:center}
+.math-block .katex{font-size:1.12em}
+.katex{font-variant-numeric:lining-nums tabular-nums}
+.callout{margin:18px 0;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:#fff;overflow:hidden}
+.callout-title{padding:9px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;border-bottom:1px solid var(--line)}
+.callout-body{padding:12px 15px}
+.callout-body p:first-child{margin-top:0}
+.callout-body p:last-child{margin-bottom:0}
+.callout-question{border-left-color:#c2871a}.callout-question .callout-title{background:#fff9ed}
+.callout-example{border-left-color:#2f8a5b}.callout-example .callout-title{background:#f0f8f3}
+.callout-important{border-left-color:#c0392b}.callout-important .callout-title{background:#fdf1ef}
+.callout-note{border-left-color:#2b6cb0}
+details.callout summary{cursor:pointer;padding:10px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;list-style:none}
+details.callout summary::-webkit-details-marker{display:none}
+details.callout summary::before{content:"▸ ";color:var(--sub)}
+details.callout[open] summary::before{content:"▾ "}
+.missing-asset{color:#b04242;font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager a{font-size:14px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 30px}
+.toc .toc-t{font-weight:600;font-size:14px;color:var(--sub);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2}
+.toc li{margin:4px 0;font-size:14.5px;break-inside:avoid}
+.toc .current{font-weight:600;color:#111}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:24px}
+.index-card{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
+.index-card .n{font-size:13px;color:var(--sub)}
+.index-card .t{font-size:16px;font-weight:600;margin-top:5px;color:var(--ink)}
+.stub{max-width:720px;margin:60px auto;padding:0 22px;text-align:center}
+.stub h1{font-size:22px}
+.stub p{color:var(--sub)}
+@media(max-width:640px){body{font-size:16px}.hero h1{font-size:24px}.toc ol{columns:1}.topbar-in{padding:10px 16px}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="topbar-in">
+<a class="home" href="../index.html">← 回到首页</a>
+<a href="index.html">讲义目录</a>
+<span class="crumb">高中物理 / 第一章 数学基础</span>
+<span style="flex:1"></span>
+<a href="01-introduction.html">01</a><a href="02-functions-equations-inequalities.html">02</a><a href="03-trigonometry.html">03</a><a href="04-exponential-logarithmic.html">04</a><a href="05-monotonicity-concavity.html">05</a><a href="06-vectors.html" class="current">06</a>
+</div></nav>
+<div class="wrap">
+<header class="hero"><div class="kicker">高中物理 · 第一章 数学基础</div><h1>06 矢量</h1><div class="meta">波简物理讲义 · 免费公开</div></header><div class="toc"><div class="toc-t">本章篇目</div><ol><li><a href="01-introduction.html">01 数学基础导论</a></li><li><a href="02-functions-equations-inequalities.html">02 函数、方程和不等式</a></li><li><a href="03-trigonometry.html">03 三角函数</a></li><li><a href="04-exponential-logarithmic.html">04 指数函数和对数函数</a></li><li><a href="05-monotonicity-concavity.html">05 函数的单调性和凹凸性</a></li><li><a href="06-vectors.html" class="current">06 矢量</a></li></ol></div><article><p>矢量也叫向量（vector）。矢量既有大小，也有方向。和矢量相对的概念是标量（scalar），用一个数值及适当的单位表示，无须指定空间方向。</p>
+<p>矢量有两个要素：模长（即长度）和方向。</p>
+<p>矢量可以用一个箭头来表示。箭头的方向代表矢量的方向，箭头的长短反映矢量的大小。</p>
+<p>本讲义的矢量用粗斜体字母表示，例如 $\boldsymbol F$ 表示力，$F$ 可以表示力的大小。沿某条坐标轴规定正方向后，力在该轴的分量用普通斜体字母表示，例如 $F_x$。手写时常用字母上方的箭头标出矢量。</p>
+<p>下表汇总了高中物理常见的物理量。学完相关章节后，可以回来按所研究的对象核对每个量的含义。</p>
+<div class="table-wrap"><table><thead><tr><th>矢量</th><th>常用符号</th><th>标量</th><th>常用符号</th></tr></thead><tbody><tr><td>力</td><td>$\boldsymbol F$</td><td>长度</td><td>$l$</td></tr><tr><td>位移</td><td>$\Delta\boldsymbol r$</td><td>时间</td><td>$t$</td></tr><tr><td>速度</td><td>$\boldsymbol v$</td><td>质量</td><td>$m$</td></tr><tr><td>角速度</td><td>$\boldsymbol\omega$</td><td>功</td><td>$W$</td></tr><tr><td>加速度</td><td>$\boldsymbol a$</td><td>功率</td><td>$P$</td></tr><tr><td>冲量</td><td>$\boldsymbol I$</td><td>能量</td><td>$E$</td></tr><tr><td>动量</td><td>$\boldsymbol p$</td><td>电势</td><td>$\varphi$</td></tr><tr><td>电场强度</td><td>$\boldsymbol E$</td><td>电容</td><td>$C$</td></tr><tr><td>磁感应强度</td><td>$\boldsymbol B$</td><td>电荷量</td><td>$q$</td></tr><tr><td>波的传播速度</td><td>$\boldsymbol v$</td><td>电流</td><td>$I$</td></tr><tr><td></td><td></td><td>电阻</td><td>$R$</td></tr><tr><td></td><td></td><td>电动势</td><td>$\mathcal E$</td></tr><tr><td></td><td></td><td>电感</td><td>$L$</td></tr><tr><td></td><td></td><td>磁通量</td><td>$\Phi$</td></tr><tr><td></td><td></td><td>波长</td><td>$\lambda$</td></tr><tr><td></td><td></td><td>频率</td><td>$f$ 或 $\nu$</td></tr><tr><td></td><td></td><td>温度</td><td>$T$</td></tr><tr><td></td><td></td><td>压强</td><td>$p$</td></tr><tr><td></td><td></td><td>体积</td><td>$V$</td></tr><tr><td></td><td></td><td>物质的量</td><td>$n$</td></tr><tr><td></td><td></td><td>质量密度</td><td>$\rho$</td></tr><tr><td></td><td></td><td>数密度</td><td>$n$</td></tr></tbody></table></div>
+<p>波的传播速度可指定传播方向；在只问传播快慢时，波速 $v$ 表示它的大小。电流可以用相对于预先选定参考方向的正负号表示，仍是标量。</p></article><div class="pager"><a href="05-monotonicity-concavity.html">← 05 函数的单调性和凹凸性</a><span></span></div>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});}
+});
+</script>
+</body>
+</html>

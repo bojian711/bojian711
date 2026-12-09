@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>车轮转过六十度时轮缘上的点走过多长的弧 · 波简物理讲义</title>
+<meta name="description" content="波简物理讲义 · 高中物理第一章 数学基础">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#fbfbfd;--card:#fff;--ink:#1d1d1f;--sub:#5b6068;--line:#e6e6ea;--link:#0b62c4;--accent:#2b6cb0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.82;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 80px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topbar-in{max-width:920px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topbar a{color:var(--link);text-decoration:none;font-size:14px}
+.topbar .home{font-weight:600}
+.topbar .crumb{color:var(--sub);font-size:14px}
+.hero{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.hero .kicker{color:var(--sub);font-size:13px;letter-spacing:.04em;margin-bottom:8px}
+.hero h1{margin:0 0 10px;font-size:29px;font-weight:600;line-height:1.35}
+.hero .meta{color:var(--sub);font-size:13.5px}
+article h2{font-size:21px;font-weight:600;margin:38px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);line-height:1.45}
+article h3{font-size:17.5px;font-weight:600;margin:28px 0 10px}
+article h4{font-size:16px;font-weight:600;margin:22px 0 8px;color:var(--sub)}
+article p{margin:12px 0}
+article strong{font-weight:650;color:#111}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(11,98,196,.28)}
+a:hover{border-bottom-color:var(--link)}
+.wikilink-soon{border-bottom-style:dashed;color:#7a828c}
+ul{margin:12px 0;padding-left:24px}
+li{margin:6px 0}
+ul ul{margin:4px 0}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f4f6f9;font-weight:600}
+.fig{margin:22px 0;text-align:center}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto;background:#fff}
+.fig figcaption{font-size:13px;color:var(--sub);margin-top:8px;text-align:left}
+.math-block{margin:18px 0;overflow-x:auto;text-align:center}
+.math-block .katex{font-size:1.12em}
+.katex{font-variant-numeric:lining-nums tabular-nums}
+.callout{margin:18px 0;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:#fff;overflow:hidden}
+.callout-title{padding:9px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;border-bottom:1px solid var(--line)}
+.callout-body{padding:12px 15px}
+.callout-body p:first-child{margin-top:0}
+.callout-body p:last-child{margin-bottom:0}
+.callout-question{border-left-color:#c2871a}.callout-question .callout-title{background:#fff9ed}
+.callout-example{border-left-color:#2f8a5b}.callout-example .callout-title{background:#f0f8f3}
+.callout-important{border-left-color:#c0392b}.callout-important .callout-title{background:#fdf1ef}
+.callout-note{border-left-color:#2b6cb0}
+details.callout summary{cursor:pointer;padding:10px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;list-style:none}
+details.callout summary::-webkit-details-marker{display:none}
+details.callout summary::before{content:"▸ ";color:var(--sub)}
+details.callout[open] summary::before{content:"▾ "}
+.missing-asset{color:#b04242;font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager a{font-size:14px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 30px}
+.toc .toc-t{font-weight:600;font-size:14px;color:var(--sub);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2}
+.toc li{margin:4px 0;font-size:14.5px;break-inside:avoid}
+.toc .current{font-weight:600;color:#111}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:24px}
+.index-card{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
+.index-card .n{font-size:13px;color:var(--sub)}
+.index-card .t{font-size:16px;font-weight:600;margin-top:5px;color:var(--ink)}
+.stub{max-width:720px;margin:60px auto;padding:0 22px;text-align:center}
+.stub h1{font-size:22px}
+.stub p{color:var(--sub)}
+@media(max-width:640px){body{font-size:16px}.hero h1{font-size:24px}.toc ol{columns:1}.topbar-in{padding:10px 16px}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="topbar-in">
+<a class="home" href="../index.html">← 回到首页</a>
+<a href="index.html">讲义目录</a>
+<span class="crumb">高中物理 / 第一章 数学基础</span>
+<span style="flex:1"></span>
+<a href="01-introduction.html">01</a><a href="02-functions-equations-inequalities.html">02</a><a href="03-trigonometry.html">03</a><a href="04-exponential-logarithmic.html">04</a><a href="05-monotonicity-concavity.html">05</a><a href="06-vectors.html">06</a>
+</div></nav>
+<div class="wrap">
+<div class="stub"><div class="kicker" style="color:#6b7078;font-size:13px">波简物理讲义</div><h1>车轮转过六十度时轮缘上的点走过多长的弧</h1><p>这篇尚未发布到本站点。章节发布后，此处会替换为正文。</p><p><a href="../index.html">← 回到讲义目录</a></p></div>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});}
+});
+</script>
+</body>
+</html>

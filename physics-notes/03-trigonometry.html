@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 三角函数 · 波简物理讲义</title>
+<meta name="description" content="波简物理讲义 · 高中物理第一章 数学基础">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#fbfbfd;--card:#fff;--ink:#1d1d1f;--sub:#5b6068;--line:#e6e6ea;--link:#0b62c4;--accent:#2b6cb0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.82;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 80px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topbar-in{max-width:920px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topbar a{color:var(--link);text-decoration:none;font-size:14px}
+.topbar .home{font-weight:600}
+.topbar .crumb{color:var(--sub);font-size:14px}
+.hero{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.hero .kicker{color:var(--sub);font-size:13px;letter-spacing:.04em;margin-bottom:8px}
+.hero h1{margin:0 0 10px;font-size:29px;font-weight:600;line-height:1.35}
+.hero .meta{color:var(--sub);font-size:13.5px}
+article h2{font-size:21px;font-weight:600;margin:38px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);line-height:1.45}
+article h3{font-size:17.5px;font-weight:600;margin:28px 0 10px}
+article h4{font-size:16px;font-weight:600;margin:22px 0 8px;color:var(--sub)}
+article p{margin:12px 0}
+article strong{font-weight:650;color:#111}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(11,98,196,.28)}
+a:hover{border-bottom-color:var(--link)}
+.wikilink-soon{border-bottom-style:dashed;color:#7a828c}
+ul{margin:12px 0;padding-left:24px}
+li{margin:6px 0}
+ul ul{margin:4px 0}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f4f6f9;font-weight:600}
+.fig{margin:22px 0;text-align:center}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto;background:#fff}
+.fig figcaption{font-size:13px;color:var(--sub);margin-top:8px;text-align:left}
+.math-block{margin:18px 0;overflow-x:auto;text-align:center}
+.math-block .katex{font-size:1.12em}
+.katex{font-variant-numeric:lining-nums tabular-nums}
+.callout{margin:18px 0;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:#fff;overflow:hidden}
+.callout-title{padding:9px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;border-bottom:1px solid var(--line)}
+.callout-body{padding:12px 15px}
+.callout-body p:first-child{margin-top:0}
+.callout-body p:last-child{margin-bottom:0}
+.callout-question{border-left-color:#c2871a}.callout-question .callout-title{background:#fff9ed}
+.callout-example{border-left-color:#2f8a5b}.callout-example .callout-title{background:#f0f8f3}
+.callout-important{border-left-color:#c0392b}.callout-important .callout-title{background:#fdf1ef}
+.callout-note{border-left-color:#2b6cb0}
+details.callout summary{cursor:pointer;padding:10px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;list-style:none}
+details.callout summary::-webkit-details-marker{display:none}
+details.callout summary::before{content:"▸ ";color:var(--sub)}
+details.callout[open] summary::before{content:"▾ "}
+.missing-asset{color:#b04242;font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager a{font-size:14px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 30px}
+.toc .toc-t{font-weight:600;font-size:14px;color:var(--sub);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2}
+.toc li{margin:4px 0;font-size:14.5px;break-inside:avoid}
+.toc .current{font-weight:600;color:#111}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:24px}
+.index-card{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
+.index-card .n{font-size:13px;color:var(--sub)}
+.index-card .t{font-size:16px;font-weight:600;margin-top:5px;color:var(--ink)}
+.stub{max-width:720px;margin:60px auto;padding:0 22px;text-align:center}
+.stub h1{font-size:22px}
+.stub p{color:var(--sub)}
+@media(max-width:640px){body{font-size:16px}.hero h1{font-size:24px}.toc ol{columns:1}.topbar-in{padding:10px 16px}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="topbar-in">
+<a class="home" href="../index.html">← 回到首页</a>
+<a href="index.html">讲义目录</a>
+<span class="crumb">高中物理 / 第一章 数学基础</span>
+<span style="flex:1"></span>
+<a href="01-introduction.html">01</a><a href="02-functions-equations-inequalities.html">02</a><a href="03-trigonometry.html" class="current">03</a><a href="04-exponential-logarithmic.html">04</a><a href="05-monotonicity-concavity.html">05</a><a href="06-vectors.html">06</a>
+</div></nav>
+<div class="wrap">
+<header class="hero"><div class="kicker">高中物理 · 第一章 数学基础</div><h1>03 三角函数</h1><div class="meta">波简物理讲义 · 免费公开</div></header><div class="toc"><div class="toc-t">本章篇目</div><ol><li><a href="01-introduction.html">01 数学基础导论</a></li><li><a href="02-functions-equations-inequalities.html">02 函数、方程和不等式</a></li><li><a href="03-trigonometry.html" class="current">03 三角函数</a></li><li><a href="04-exponential-logarithmic.html">04 指数函数和对数函数</a></li><li><a href="05-monotonicity-concavity.html">05 函数的单调性和凹凸性</a></li><li><a href="06-vectors.html">06 矢量</a></li></ol></div><article><p>一个球斜向上抛出，已知抛出的速率和方向，怎样求它在水平方向和竖直方向各有多快？一个点绕圆心匀速转动，为什么它在竖直方向上的投影会按正弦规律往复运动？这两个问题可以从同一张图讲起。正弦和余弦给出了圆上一点的两个坐标。知道速度的大小和方向，就可以用它们求分量。角度随时间改变时，它们又能描述振动。</p>
+<h2 id="1-从直角三角形到单位圆">1 从直角三角形到单位圆</h2>
+<p>在直角三角形中选定锐角 $\theta$。斜边的位置固定，两条直角边中，与 $\theta$ 相对的是对边，构成 $\theta$ 一边的是邻直角边。把三角形按比例放大，角度不变，三组边长之比也不变。</p>
+<div class="math-block">$$\begin{gathered}
+\sin\theta=\dfrac{\text{对边}}{\text{斜边}}\\
+\cos\theta=\dfrac{\text{邻直角边}}{\text{斜边}}\\
+\tan\theta=\dfrac{\text{对边}}{\text{邻直角边}}
+\end{gathered}$$</div>
+<p>例如，一段直坡水平向前延伸 $4\,\mathrm{m}$，同时升高 $3\,\mathrm{m}$，坡长就是 $5\,\mathrm{m}$。坡面与水平面的夹角为 $\theta$，于是 $\sin\theta=\dfrac{3}{5}$，$\cos\theta=\dfrac{4}{5}$，$\tan\theta=\dfrac{3}{4}$。把竖直高度除以水平距离得到的是<strong>坡度</strong>。两个锐角互余，同一条直角边是一个角的对边，也是另一个角的邻直角边，因此 $\sin(90^\circ-\theta)=\cos\theta$。</p>
+<p><figure class="fig"><img src="assets/trig-slope-right-triangle.svg" alt="与坡角相邻的直角边长四米，对边长三米。" style="width:320px;max-width:100%"><figcaption>与坡角相邻的直角边长四米，对边长三米。</figcaption></figure></p>
+<p>现在把角的一边放在 $x$ 轴正半轴上，绕原点 $O$ 转动这条射线，约定逆时针为正，顺时针为负。射线可以转过直角、平角，也可以转好几圈。以 $O$ 为圆心、以 $1$ 为半径画<strong>单位圆</strong>，转过 $\theta$ 后的射线与圆交于 $P$。当 $P$ 在第一象限时，从 $P$ 向 $x$ 轴作垂线，所成直角三角形的斜边恰好是 $1$。两条直角边的长度分别等于 $\cos\theta$ 和 $\sin\theta$。把这个关系推广到其余象限，就得到任意角的定义</p>
+<div class="math-block">$$P=(\cos\theta,\sin\theta)$$</div>
+<p><figure class="fig"><img src="assets/trig-unit-circle-projection.svg" alt="转过一百五十度后，横坐标为负，纵坐标为正。" style="width:440px;max-width:100%"><figcaption>转过一百五十度后，横坐标为负，纵坐标为正。</figcaption></figure></p>
+<p>图中 $150^\circ$ 的终边在第二象限，与 $x$ 轴负半轴成 $30^\circ$。点 $P$ 在原点左侧、在 $x$ 轴上方，所以 $\cos150^\circ=-\dfrac{\sqrt{3}}{2}$，$\sin150^\circ=\dfrac{1}{2}$。每转过一整圈，点 $P$ 回到原处。顺时针转 $30^\circ$ 与逆时针转 $330^\circ$ 也会到达同一点。<strong>正弦和余弦的正负随坐标而定。</strong></p>
+<p>单位圆上的点满足 $x^2+y^2=1$。过原点和 $P$ 的直线在 $x\ne0$ 时，斜率等于 $y$ 与 $x$ 的比值。这两条几何关系分别给出</p>
+<div class="math-block">$$\begin{gathered}
+\cos^2\theta+\sin^2\theta=1\\
+\tan\theta=\dfrac{\sin\theta}{\cos\theta}\quad(\cos\theta\ne0)
+\end{gathered}$$</div>
+<p>正弦与余弦的符号分别由 $y$、$x$ 的符号确定。两坐标同号时，正切为正。两坐标异号时，正切为负。</p>
+<p><figure class="fig"><img src="assets/trig-four-quadrants-signs.svg" alt="正切的符号由横、纵坐标是否同号决定。" style="width:390px;max-width:100%"><figcaption>正切的符号由横、纵坐标是否同号决定。</figcaption></figure></p>
+<p>下表列出常用值。$30^\circ$ 和 $60^\circ$ 的值可以从对折的等边三角形求出，$45^\circ$ 的值可以从等腰直角三角形求出。$90^\circ$ 的终边竖直，正切无定义。</p>
+<div class="table-wrap"><table><thead><tr><th>$\theta$</th><th>$0^\circ$</th><th>$30^\circ$</th><th>$45^\circ$</th><th>$60^\circ$</th><th>$90^\circ$</th></tr></thead><tbody><tr><td>$\sin\theta$</td><td>$0$</td><td>$\dfrac{1}{2}$</td><td>$\dfrac{\sqrt{2}}{2}$</td><td>$\dfrac{\sqrt{3}}{2}$</td><td>$1$</td></tr><tr><td>$\cos\theta$</td><td>$1$</td><td>$\dfrac{\sqrt{3}}{2}$</td><td>$\dfrac{\sqrt{2}}{2}$</td><td>$\dfrac{1}{2}$</td><td>$0$</td></tr><tr><td>$\tan\theta$</td><td>$0$</td><td>$\dfrac{\sqrt{3}}{3}$</td><td>$1$</td><td>$\sqrt{3}$</td><td>无定义</td></tr></tbody></table></div>
+<p>偶尔遇到 $\cot\theta$（余切）、$\sec\theta$（正割）、$\csc\theta$（余割）时，可以在分母非零的条件下分别写成 $\dfrac{\cos\theta}{\sin\theta}$、$\dfrac{1}{\cos\theta}$、$\dfrac{1}{\sin\theta}$。在单位圆上，若终边与直线 $x=1$ 相交，交点为 $(1,\tan\theta)$，它到原点的距离为 $|\sec\theta|$。若终边所在直线与 $y=1$ 相交，交点为 $(\cot\theta,1)$，它到原点的距离为 $|\csc\theta|$。以上两处交点都取终边所在的整条直线来确定。</p>
+<h2 id="2-从夹角求物理量的分量">2 从夹角求物理量的分量</h2>
+<p>取水平向右为 $x$ 轴正方向，竖直向上为 $y$ 轴正方向。设球的速度为 $\boldsymbol{v}$，大小为 $v$，方向由从 $x$ 轴正半轴转向速度的角 $\theta$ 给出。把单位圆图中的半径放大到 $v$，箭头末端的两个坐标就成了速度的两个<strong>分量</strong></p>
+<div class="math-block">$$v_x=v\cos\theta
+\qquad
+v_y=v\sin\theta$$</div>
+<p>如果球向右上方飞，题目给的是速度与<strong>竖直方向</strong>的夹角 $\alpha$，紧邻 $\alpha$ 的分量就是 $v_y$，此时 $v_y=v\cos\alpha$，$v_x=v\sin\alpha$。同一个速度改用另一个角来描述，水平分量和竖直分量都应保持原值。反过来，若已知两个分量，则 $v=\sqrt{v_x^2+v_y^2}$。当 $v_x\ne0$ 时，$\tan\theta=\dfrac{v_y}{v_x}$。相反方向的两个速度可以有相同的比值，方向还要结合两个分量的正负来定。</p>
+<p><figure class="fig"><img src="assets/trig-velocity-projection.svg" alt="两个角互余，速度及其分量相同。" style="width:360px;max-width:100%"><figcaption>两个角互余，速度及其分量相同。</figcaption></figure></p>
+<div class="callout callout-question"><div class="callout-title">物理应用 · 速度的分量</div><div class="callout-body"><p><a href="stubs/stub-f818543291.html" class="wikilink wikilink-soon" title="本篇尚未发布">斜向左上方的速度在两轴上的分量</a>。速度箭头落在第二象限，两个分量中哪一个取负值？</p></div></div>
+<p>有些物理公式本身就包含了投影。求恒力做的功 $W=Fs\cos\theta$ 时，$\theta$ 是<strong>力与位移的夹角</strong>，$F\cos\theta$ 是沿位移方向的力分量。物体向右移动，力却斜向左上方时，这个分量为负，恒力做负功。求匀强磁场穿过平面的磁通量 $\Phi=BS\cos\theta$ 时，$\theta$ 是<strong>磁场与所选平面法线的夹角</strong>。磁场沿着平面时，它与法线垂直，磁通量为零。这两个公式用的都是余弦，角的两边由各自的物理量决定。见 <a href="stubs/stub-dab00991cc.html" class="wikilink wikilink-soon" title="本篇尚未发布">功和功率</a>、<a href="stubs/stub-79a6e24769.html" class="wikilink wikilink-soon" title="本篇尚未发布">磁通量</a>。</p>
+<p>在 <a href="stubs/stub-0c1aa2446f.html" class="wikilink wikilink-soon" title="本篇尚未发布">斜抛运动</a> 中，还会用到一个倍角公式 $\sin2\theta=2\sin\theta\cos\theta$。忽略空气阻力，重力加速度 $g$ 视为常量，球以速率 $v_0$、仰角 $\theta$ 斜向上抛出，落回抛出点所在的水平面。水平速度是 $v_0\cos\theta$，飞行时间是 $\dfrac{2v_0\sin\theta}{g}$，两者相乘就得到水平射程</p>
+<div class="math-block">$$R=\dfrac{v_0^2}{g}\,2\sin\theta\cos\theta
+=\dfrac{v_0^2}{g}\sin2\theta$$</div>
+<p>在上述条件下，保持 $v_0$ 不变，$\theta=45^\circ$ 时射程最大，因为这时 $\sin2\theta=1$。$30^\circ$ 和 $60^\circ$ 两种抛法的射程一样远，因为 $\sin60^\circ=\sin120^\circ$。</p>
+<h2 id="3-弧度-弧长与小角近似">3 弧度、弧长与小角近似</h2>
+<p>一个点沿半径为 $R$ 的圆朝同一方向运动，经过的弧长为 $s$。<strong>转角的弧度数</strong>等于弧长与半径的比值。下式中 $\theta$ 表示转角的大小，以弧度计。</p>
+<div class="math-block">$$\theta=\dfrac{s}{R}
+\qquad
+s=R\theta$$</div>
+<p>弧长恰等于半径时，圆心角为 $1\,\mathrm{rad}$。一周的弧长是 $2\pi R$，转角就是 $2\pi\,\mathrm{rad}$。据此可得到常用的对应关系。</p>
+<div class="table-wrap"><table><thead><tr><th>角度</th><th>$30^\circ$</th><th>$45^\circ$</th><th>$60^\circ$</th><th>$90^\circ$</th><th>$180^\circ$</th><th>$360^\circ$</th></tr></thead><tbody><tr><td>弧度</td><td>$\dfrac{\pi}{6}$</td><td>$\dfrac{\pi}{4}$</td><td>$\dfrac{\pi}{3}$</td><td>$\dfrac{\pi}{2}$</td><td>$\pi$</td><td>$2\pi$</td></tr></tbody></table></div>
+<p>例如，$150^\circ$ 与半周相差 $30^\circ$，它的弧度数就是 $\pi-\dfrac{\pi}{6}=\dfrac{5\pi}{6}$。用弧度表示时，三角函数的自变量通常省略 $\mathrm{rad}$。因此 $\sin 1$ 表示 $1\,\mathrm{rad}$ 的正弦，而 $\sin1^\circ$ 表示一度的正弦。</p>
+<div class="callout callout-question"><div class="callout-title">物理应用 · 轮缘的弧长</div><div class="callout-body"><p><a href="stubs/stub-bd282794af.html" class="wikilink wikilink-soon" title="本篇尚未发布">车轮转过六十度时轮缘上的点走过多长的弧</a>。已知车轮半径，怎样从转角求出轮缘上一点走过的路程？</p></div></div>
+<p>在圆周运动中，同一段时间内，半径越大，同一转角对应的弧长越长。对于匀速圆周运动，把 $s=R\theta$ 的两边同除以所用的时间，就得到线速度大小与角速度大小的关系 $v=R\omega$，这里 $\omega$ 的单位是 $\mathrm{rad/s}$。见 <a href="stubs/stub-93fee04f05.html#3-线速度和角速度的关系" class="wikilink wikilink-soon" title="本篇尚未发布">线速度和角速度的关系</a>。</p>
+<p><figure class="fig"><img src="assets/trig-arc-length-same-angle.svg" alt="同一转角下，外侧的弧更长。" style="width:340px;max-width:100%"><figcaption>同一转角下，外侧的弧更长。</figcaption></figure></p>
+<p>图中两段圆弧所对的圆心角相等，所以 $s_1=R_1\theta$，$s_2=R_2\theta$。</p>
+<p><strong>小角近似</strong>也和弧度有关。单位圆上，从 $(1,0)$ 出发转过一个小锐角 $\theta$，走过的弧长为 $\theta$，上升的高度为 $\sin\theta$。弧越短，这段弧的方向越接近竖直方向，弧长与上升高度越接近。当 $|\theta|\ll1$ 且 $\theta$ 用弧度表示时，有</p>
+<div class="math-block">$$\sin\theta\approx\theta
+\qquad
+\tan\theta\approx\theta
+\qquad
+\cos\theta\approx1$$</div>
+<p><figure class="fig"><img src="assets/trig-small-angle-approx.svg" alt="两个三角形把单位圆的扇形夹在中间。" style="width:365px;max-width:100%"><figcaption>两个三角形把单位圆的扇形夹在中间。</figcaption></figure></p>
+<p>图中点 $A$ 处的切线与角 $\theta$ 的终边交于 $T$。$PB=\sin\theta$，$AT=\tan\theta$。三角形 $OAP$、扇形 $OAP$ 和三角形 $OAT$ 的面积依次增大。因为 $OA=1$，把这三个面积都乘以 $2$，就得到 $0&lt;\sin\theta&lt;\theta&lt;\tan\theta$（$0&lt;\theta&lt;\dfrac{\pi}{2}$）。当 $\theta$ 趋近于 $0$ 时，$\tan\theta$ 与 $\sin\theta$ 的比值 $\dfrac{1}{\cos\theta}$ 趋近于 $1$，夹在中间的 $\theta$ 与它们也越来越接近。</p>
+<p>例如，$5^\circ$ 约为 $0.08727\,\mathrm{rad}$，而 $\sin5^\circ\approx0.08716$。在 <a href="stubs/stub-c5901d2ef5.html" class="wikilink wikilink-soon" title="本篇尚未发布">单摆</a> 中，摆线长为 $L$，摆角为 $\theta$，摆球偏离最低点的水平距离为 $L|\sin\theta|$，沿圆弧量得的距离为 $L|\theta|$。摆角很小时，这两个距离很接近。</p>
+<h2 id="4-从圆上的投影读正弦图像">4 从圆上的投影读正弦图像</h2>
+<p>让单位圆上的点从 $(1,0)$ 出发逆时针转一周。另画一组坐标轴，横轴记转过的角 $\theta$，纵轴记点的高度 $y$。转到四分之一周时，高度达到 $1$，再转四分之一周，高度回到 $0$，随后变为负值。一周内的五个位置确定了正弦曲线的零点和最高、最低点。点的高度始终在 $-1$ 和 $1$ 之间，转过 $2\pi$ 后从头重复，正弦函数的最小正周期就是 $2\pi$。</p>
+<p>这些点也可以取得更密。例如 $\theta$ 从 $\dfrac{\pi}{2}$ 增加到 $\pi$，点的高度从 $1$ 逐渐降到 $0$。当两个角相差 $2\pi$ 时，点回到同一个位置，正弦值相等。</p>
+<p>若改记点的横坐标，就得到余弦曲线。它从 $1$ 开始，比正弦曲线提前四分之一周达到最大值，即 $\cos\theta=\sin\left(\theta+\dfrac{\pi}{2}\right)$。</p>
+<p><figure class="fig"><img src="assets/trig-sine-cosine-phase.svg" alt="余弦的峰比正弦的峰早四分之一周。" style="width:550px;max-width:100%"><figcaption>余弦的峰比正弦的峰早四分之一周。</figcaption></figure></p>
+<h3 id="4.1-振幅-周期和初相">4.1 振幅、周期和初相</h3>
+<p>在 <a href="stubs/stub-a140f9e66a.html" class="wikilink wikilink-soon" title="本篇尚未发布">简谐振动</a> 中，横轴取时间 $t$，纵轴取振子相对平衡位置的位移 $x$。用正弦函数表示为</p>
+<div class="math-block">$$x(t)=A\sin(\omega t+\varphi)$$</div>
+<p>这里取 $A&gt;0$、$\omega&gt;0$。</p>
+<div class="table-wrap"><table><thead><tr><th>量</th><th>怎样从位移图像上读出</th></tr></thead><tbody><tr><td><strong>振幅</strong> $A$</td><td>平衡位置到波峰的纵向距离，取正值。最高点到最低点的距离是 $2A$。</td></tr><tr><td><strong>周期</strong> $T$</td><td>相邻两个波峰的时间间隔，也可以取相邻两次沿同一方向过零的时间间隔。相邻峰与谷之间经历 $\dfrac{T}{2}$。</td></tr><tr><td><strong>角频率</strong> $\omega$</td><td>一个周期内相位增加 $2\pi$，所以 $\omega=\dfrac{2\pi}{T}=2\pi f$，其中频率 $f=\dfrac{1}{T}$。$f$ 用 $\mathrm{Hz}$，$\omega$ 用 $\mathrm{rad/s}$。</td></tr><tr><td><strong>相位</strong> $\omega t+\varphi$ 和<strong>初相</strong> $\varphi$</td><td>相位给出振子处于一周中的哪个位置。$t=0$ 时相位就是初相。由初始位移可求 $\sin\varphi=\dfrac{x(0)}{A}$，图线在该点上升还是下降，可以进一步区分对应的相位。</td></tr></tbody></table></div>
+<p>同样从平衡位置开始计时，若振子向正方向运动，图线从零上升，可以取 $\varphi=0$。若向负方向运动，图线从零下降，可以取 $\varphi=\pi$。同一个初相加减 $2\pi$ 的整数倍，描述的运动完全相同。比较相同 $A$、相同 $\omega&gt;0$ 的图线时，把 $\omega t+\varphi$ 写成 $\omega\left(t+\dfrac{\varphi}{\omega}\right)$，可知相对于 $\varphi=0$ 的图线，有符号的水平位移是 $-\dfrac{\varphi}{\omega}$，单位是时间。</p>
+<div class="callout callout-question"><div class="callout-title">物理应用 · 由运动方向选初相</div><div class="callout-body"><p><a href="stubs/stub-0aa7824d2a.html" class="wikilink wikilink-soon" title="本篇尚未发布">由初位移和运动方向确定振子的初相</a>。振子在一周期内两次经过平衡位置正侧的同一点，哪一次对应图线下降的一段？</p></div></div>
+<h3 id="4.2-动态演示">4.2 动态演示</h3>
+<p>在「旋转矢量描迹」模式下，观察圆周点的高度怎样描出正弦曲线。随后取 $A=1$、$\varphi=0$，把 $\omega$ 从 $1$ 改为 $2$。横坐标每增加 $\pi$，相位就增加 $2\pi$，所以相邻两个波峰的间距减半。相邻两次<strong>同向过零</strong>相隔一个周期，相邻两次异向过零相隔半个周期。</p>
+<iframe src="https://bojian711.github.io/bojian711/sine-graph.html" title="正弦型函数" width="100%" height="720" frameborder="0" allowfullscreen></iframe>
+<p>在 Obsidian 中可切换到阅读视图操作，也可<a href="https://bojian711.github.io/bojian711/sine-graph.html" target="_blank" rel="noopener">单独打开正弦型函数演示</a>。</p>
+<p>保持 $\omega=2$，勾选「对照」，把 $\varphi$ 从 $0$ 调到 $\dfrac{\pi}{3}$。由 $2x+\dfrac{\pi}{3}=2\left(x+\dfrac{\pi}{6}\right)$ 可知，原来位于 $x=0$ 的向上过零点移到 $x=-\dfrac{\pi}{6}$。最后把 $A$ 从 $1$ 增至 $2$，峰与谷分别变为 $2$ 和 $-2$，过零点的位置保持原样。</p>
+<h3 id="4.3-同一条正弦曲线-横轴可以表示什么">4.3 同一条正弦曲线，横轴可以表示什么</h3>
+<p>在 <a href="stubs/stub-d38484b08d.html" class="wikilink wikilink-soon" title="本篇尚未发布">正弦交流电的描述</a> 中，$i(t)=I_{\mathrm m}\sin(\omega t+\varphi)$ 描述电流随时间的变化，峰值 $I_{\mathrm m}$ 的单位是安培。若频率为 $50\,\mathrm{Hz}$，一周期是 $0.020\,\mathrm{s}$。从正峰值到相邻的负峰值只需 $0.010\,\mathrm{s}$。</p>
+<p>在 <a href="stubs/stub-c2b3d2fba5.html" class="wikilink wikilink-soon" title="本篇尚未发布">机械波的描述</a> 中，若跟踪<strong>同一个质点</strong>，横轴是时间 $t$，纵轴是该质点的位移 $x(t)$，相邻两峰相隔一个周期 $T$。若记录<strong>同一时刻绳上各质点</strong>相对平衡位置的位移 $y(s)$，横轴 $s$ 表示沿绳的位置，相邻两峰相隔一个波长 $\lambda$。例如相邻波峰相距 $2\,\mathrm{m}$，说明波长是 $2\,\mathrm{m}$。要知道某个质点隔多久再次到达波峰，还需要知道波速或频率。</p>
+<p><figure class="fig"><img src="assets/trig-period-wavelength-axis.svg" alt="相邻波峰的间隔在左图表示时间，在右图表示距离。" style="width:540px;max-width:100%"><figcaption>相邻波峰的间隔在左图表示时间，在右图表示距离。</figcaption></figure></p>
+<h2 id="5-常用的三角恒等变形">5 常用的三角恒等变形</h2>
+<p>已知一个角的正弦求余弦，依据的是同角平方关系和象限。式中有两个角时，可以用和差公式把它们拆开，也可以把两项合成一个角的函数。一式里既有 $\theta$ 又有 $2\theta$ 时，倍角公式可以把它们统一到同一个角。</p>
+<h3 id="5.1-同角关系与诱导公式">5.1 同角关系与诱导公式</h3>
+<p>由 $\cos^2\theta=1-\sin^2\theta$ 开方，所得 $\cos\theta$ 的符号由角的终边所在象限确定。换角时也可以看终边。图中 $\theta$ 与 $\pi-\theta$ 对应的两点关于 $y$ 轴对称，纵坐标相等，横坐标互为相反数，所以 $\sin(\pi-\theta)=\sin\theta$，$\cos(\pi-\theta)=-\cos\theta$。$\theta$ 与 $-\theta$ 对应的两点关于 $x$ 轴对称，所以 $\sin(-\theta)=-\sin\theta$，$\cos(-\theta)=\cos\theta$。</p>
+<p><figure class="fig"><img src="assets/trig-identity-symmetric-angles.svg" alt="两组对称点分别共用一个纵坐标和一个横坐标。" style="width:520px;max-width:100%"><figcaption>两组对称点分别共用一个纵坐标和一个横坐标。</figcaption></figure></p>
+<p>正弦和余弦互换时，可以从 $\cos\theta=\sin\left(\dfrac{\pi}{2}+\theta\right)$ 及单位圆的对称性推出下面两式。例如，关于纵轴对称的两个点给出 $\sin(\pi-\theta)=\sin\theta$、$\cos(\pi-\theta)=-\cos\theta$。</p>
+<div class="math-block">$$\begin{gathered}
+\cos\left(\dfrac{\pi}{2}-\theta\right)=\sin\theta\\
+\cos\left(\dfrac{\pi}{2}+\theta\right)=-\sin\theta
+\end{gathered}$$</div>
+<p><strong>例 1</strong>　已知 $\theta$ 在第二象限，且 $\sin\theta=\dfrac{3}{5}$。求 $\cos\theta$ 和 $\tan\theta$。</p>
+<details class="callout callout-example"><summary>点击查看答案</summary><div class="callout-body"><p>由平方关系得 $\cos^2\theta=\dfrac{16}{25}$。第二象限的横坐标为负，所以 $\cos\theta=-\dfrac{4}{5}$，进而 $\tan\theta=\dfrac{\sin\theta}{\cos\theta}=-\dfrac{3}{4}$。</p></div></details>
+<p><strong>例 2</strong>　化简 $\cos\left(\dfrac{\pi}{2}+\theta\right)-\sin(-\theta)$。</p>
+<details class="callout callout-example"><summary>点击查看答案</summary><div class="callout-body"><p>第一项等于 $-\sin\theta$，第二项 $\sin(-\theta)$ 也等于 $-\sin\theta$，两者之差为 $0$。</p></div></details>
+<h3 id="5.2-和角与差角">5.2 和角与差角</h3>
+<p>单位圆上的点 $P$ 对应角 $\alpha+\beta$。从 $P$ 向角 $\alpha$ 的终边作垂线，垂足为 $H$。在图示位置，$OH=\cos\beta$，$HP=\sin\beta$。从 $O$ 到 $H$、从 $H$ 到 $P$ 的两段向上投影分别为 $\cos\beta\sin\alpha$ 和 $\sin\beta\cos\alpha$，相加就是 $\sin(\alpha+\beta)$。</p>
+<p><figure class="fig"><img src="assets/trig-identity-sum-angle.svg" alt="纵轴左侧的两段标线对应正弦和角式中的两项。" style="width:520px;max-width:100%"><figcaption>纵轴左侧的两段标线对应正弦和角式中的两项。</figcaption></figure></p>
+<p>沿 $x$ 轴看，$O$ 到 $H$ 向右，$H$ 到 $P$ 向左，相应的横坐标变化为 $\cos\beta\cos\alpha$ 和 $-\sin\beta\sin\alpha$。两者相加得到 $\cos(\alpha+\beta)$。和角公式对任意实数角成立，把 $\beta$ 换成 $-\beta$ 就得到差角公式。</p>
+<div class="math-block">$$\begin{aligned}
+\sin(\alpha\pm\beta)&amp;=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta\\
+\cos(\alpha\pm\beta)&amp;=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta
+\end{aligned}$$</div>
+<p><strong>例 3</strong>　化简 $\cos\theta\cos\dfrac{\pi}{6}+\sin\theta\sin\dfrac{\pi}{6}$。</p>
+<details class="callout callout-example"><summary>点击查看答案</summary><div class="callout-body"><p>两项分别是两个角的余弦乘积和正弦乘积，中间为加号。合并后得到 $\cos\left(\theta-\dfrac{\pi}{6}\right)$。</p></div></details>
+<p><strong>例 4</strong>　把 $\sin\left(\theta-\dfrac{\pi}{6}\right)$ 展开成 $\sin\theta$ 项与 $\cos\theta$ 项之和。</p>
+<details class="callout callout-example"><summary>点击查看答案</summary><div class="callout-body"><p>按正弦差角公式，两个系数分别为 $\cos\dfrac{\pi}{6}=\dfrac{\sqrt{3}}{2}$ 和 $-\sin\dfrac{\pi}{6}=-\dfrac{1}{2}$。展开后为 $\dfrac{\sqrt{3}}{2}\sin\theta-\dfrac{1}{2}\cos\theta$。</p></div></details>
+<h3 id="5.3-倍角与降幂">5.3 倍角与降幂</h3>
+<p>在和角公式中令两个角都等于 $\theta$，就得到倍角公式。余弦倍角式可用同角平方关系改写成只含正弦平方或只含余弦平方的形式。</p>
+<div class="math-block">$$\begin{aligned}
+\sin2\theta&amp;=2\sin\theta\cos\theta\\
+\cos2\theta&amp;=\cos^2\theta-\sin^2\theta\\
+&amp;=1-2\sin^2\theta=2\cos^2\theta-1
+\end{aligned}$$</div>
+<p>式中出现同角正弦与余弦的乘积时，可以把乘积合成一个倍角正弦。若要消去平方，可以从余弦倍角式反解出平方项。</p>
+<div class="math-block">$$\begin{gathered}
+\sin^2\theta=\dfrac{1-\cos2\theta}{2}\\
+\cos^2\theta=\dfrac{1+\cos2\theta}{2}
+\end{gathered}$$</div>
+<p><strong>例 5</strong>　把 $3\sin\theta\cos\theta$ 写成只含 $\sin2\theta$ 的式子。</p>
+<details class="callout callout-example"><summary>点击查看答案</summary><div class="callout-body"><p>由 $2\sin\theta\cos\theta=\sin2\theta$，原式等于 $\dfrac{3}{2}\sin2\theta$。</p></div></details>
+<p><strong>例 6</strong>　把 $4\cos^2\theta$ 写成常量与一个余弦项之和。</p>
+<details class="callout callout-example"><summary>点击查看答案</summary><div class="callout-body"><p>由 $\cos^2\theta=\dfrac{1+\cos2\theta}{2}$，得到 $4\cos^2\theta=2+2\cos2\theta$。</p></div></details>
+<p><strong>例 7</strong>　把 $1-\cos\theta$ 写成只含半角正弦的式子。</p>
+<details class="callout callout-example"><summary>点击查看答案</summary><div class="callout-body"><p>在 $\cos2u=1-2\sin^2u$ 中取 $u=\dfrac{\theta}{2}$，得到 $1-\cos\theta=2\sin^2\dfrac{\theta}{2}$。</p></div></details>
+<h3 id="5.4-同角正弦项与余弦项的合成">5.4 同角正弦项与余弦项的合成</h3>
+<p>式子 $a\sin\theta+b\cos\theta$ 中两个角相同，且 $a$、$b$ 至少有一个不为零。把 $a$、$b$ 看成点 $Q$ 的横、纵坐标，取 $R=\sqrt{a^2+b^2}$，并以从 $x$ 轴正半轴到 $OQ$ 的有向角为<strong>辅助角</strong> $\varphi$。</p>
+<p><figure class="fig"><img src="assets/trig-identity-auxiliary-angle.svg" alt="图中两个系数一正一负，辅助角的终边在第四象限。" style="width:365px;max-width:100%"><figcaption>图中两个系数一正一负，辅助角的终边在第四象限。</figcaption></figure></p>
+<p>这样就有 $R\cos\varphi=a$、$R\sin\varphi=b$。展开下式右边，$\sin\theta$ 和 $\cos\theta$ 的系数恰好分别为 $a$ 和 $b$。</p>
+<div class="math-block">$$a\sin\theta+b\cos\theta=R\sin(\theta+\varphi)$$</div>
+<p><strong>例 8</strong>　把 $\sin\theta-\sqrt{3}\cos\theta$ 写成一个正弦式。</p>
+<details class="callout callout-example"><summary>点击查看答案</summary><div class="callout-body"><p>$R=\sqrt{1+3}=2$，所以 $\cos\varphi=\dfrac{1}{2}$、$\sin\varphi=-\dfrac{\sqrt{3}}{2}$。辅助角的终边在第四象限，可取 $\varphi=-\dfrac{\pi}{3}$。原式等于 $2\sin\left(\theta-\dfrac{\pi}{3}\right)$。</p></div></details>
+<h3 id="5.5-和差化积与积化和差">5.5 和差化积与积化和差</h3>
+<p>比较 $\theta+\delta$ 和 $\theta-\delta$ 这两个角的单位圆终点。图中它们对称地分处角 $\theta$ 的终边两侧。两条单位半径在这条终边上的投影均为 $\cos\delta$，垂直于它的投影相互抵消。合成后取横坐标，就得到两余弦之和。</p>
+<p><figure class="fig"><img src="assets/trig-identity-sum-to-product.svg" alt="两条单位矢量合成后，横投影等于原来两个横投影之和。" style="width:450px;max-width:100%"><figcaption>两条单位矢量合成后，横投影等于原来两个横投影之和。</figcaption></figure></p>
+<p>这也可以由和差公式相加得到。反用这个等式，便能把余弦乘积拆成两个余弦项。相加时留下同号项，相减时留下异号项。同理，$\sin\alpha\cos\beta=\dfrac{\sin(\alpha+\beta)+\sin(\alpha-\beta)}2$。</p>
+<div class="math-block">$$\cos(\theta+\delta)+\cos(\theta-\delta)=2\cos\theta\cos\delta$$</div>
+<p><strong>例 9</strong>　化简 $\cos\left(\theta+\dfrac{\pi}{6}\right)+\cos\left(\theta-\dfrac{\pi}{6}\right)$。</p>
+<details class="callout callout-example"><summary>点击查看答案</summary><div class="callout-body"><p>两个角的平均值为 $\theta$，半差为 $\dfrac{\pi}{6}$。原式等于 $2\cos\theta\cos\dfrac{\pi}{6}=\sqrt{3}\cos\theta$。</p></div></details>
+<p><strong>例 10</strong>　把 $\cos\theta\cos(\theta+\delta)$ 展开成余弦之和，其中 $\delta$ 为常量。</p>
+<details class="callout callout-example"><summary>点击查看答案</summary><div class="callout-body"><p>两个角的和为 $2\theta+\delta$，两角相减可得 $\delta$。反用上面的和差化积公式，得到</p>
+<div class="math-block">$$\begin{gathered}
+\cos\theta\cos(\theta+\delta)\\
+=\dfrac{\cos\delta+\cos(2\theta+\delta)}{2}
+\end{gathered}$$</div></div></details>
+<p>两角和差公式与倍角公式的推导还可参看 <a href="#5.2-和角与差角" class="wikilink-local">5.2 和角与差角</a>、<a href="#5.3-倍角与降幂" class="wikilink-local">5.3 倍角与降幂</a>。</p></article><div class="pager"><a href="02-functions-equations-inequalities.html">← 02 函数、方程和不等式</a><a href="04-exponential-logarithmic.html">04 指数函数和对数函数 →</a></div>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});}
+});
+</script>
+</body>
+</html>

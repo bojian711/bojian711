@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 函数的单调性和凹凸性 · 波简物理讲义</title>
+<meta name="description" content="波简物理讲义 · 高中物理第一章 数学基础">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#fbfbfd;--card:#fff;--ink:#1d1d1f;--sub:#5b6068;--line:#e6e6ea;--link:#0b62c4;--accent:#2b6cb0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.82;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 80px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topbar-in{max-width:920px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topbar a{color:var(--link);text-decoration:none;font-size:14px}
+.topbar .home{font-weight:600}
+.topbar .crumb{color:var(--sub);font-size:14px}
+.hero{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.hero .kicker{color:var(--sub);font-size:13px;letter-spacing:.04em;margin-bottom:8px}
+.hero h1{margin:0 0 10px;font-size:29px;font-weight:600;line-height:1.35}
+.hero .meta{color:var(--sub);font-size:13.5px}
+article h2{font-size:21px;font-weight:600;margin:38px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);line-height:1.45}
+article h3{font-size:17.5px;font-weight:600;margin:28px 0 10px}
+article h4{font-size:16px;font-weight:600;margin:22px 0 8px;color:var(--sub)}
+article p{margin:12px 0}
+article strong{font-weight:650;color:#111}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(11,98,196,.28)}
+a:hover{border-bottom-color:var(--link)}
+.wikilink-soon{border-bottom-style:dashed;color:#7a828c}
+ul{margin:12px 0;padding-left:24px}
+li{margin:6px 0}
+ul ul{margin:4px 0}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f4f6f9;font-weight:600}
+.fig{margin:22px 0;text-align:center}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto;background:#fff}
+.fig figcaption{font-size:13px;color:var(--sub);margin-top:8px;text-align:left}
+.math-block{margin:18px 0;overflow-x:auto;text-align:center}
+.math-block .katex{font-size:1.12em}
+.katex{font-variant-numeric:lining-nums tabular-nums}
+.callout{margin:18px 0;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:#fff;overflow:hidden}
+.callout-title{padding:9px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;border-bottom:1px solid var(--line)}
+.callout-body{padding:12px 15px}
+.callout-body p:first-child{margin-top:0}
+.callout-body p:last-child{margin-bottom:0}
+.callout-question{border-left-color:#c2871a}.callout-question .callout-title{background:#fff9ed}
+.callout-example{border-left-color:#2f8a5b}.callout-example .callout-title{background:#f0f8f3}
+.callout-important{border-left-color:#c0392b}.callout-important .callout-title{background:#fdf1ef}
+.callout-note{border-left-color:#2b6cb0}
+details.callout summary{cursor:pointer;padding:10px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;list-style:none}
+details.callout summary::-webkit-details-marker{display:none}
+details.callout summary::before{content:"▸ ";color:var(--sub)}
+details.callout[open] summary::before{content:"▾ "}
+.missing-asset{color:#b04242;font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager a{font-size:14px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 30px}
+.toc .toc-t{font-weight:600;font-size:14px;color:var(--sub);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2}
+.toc li{margin:4px 0;font-size:14.5px;break-inside:avoid}
+.toc .current{font-weight:600;color:#111}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:24px}
+.index-card{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
+.index-card .n{font-size:13px;color:var(--sub)}
+.index-card .t{font-size:16px;font-weight:600;margin-top:5px;color:var(--ink)}
+.stub{max-width:720px;margin:60px auto;padding:0 22px;text-align:center}
+.stub h1{font-size:22px}
+.stub p{color:var(--sub)}
+@media(max-width:640px){body{font-size:16px}.hero h1{font-size:24px}.toc ol{columns:1}.topbar-in{padding:10px 16px}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="topbar-in">
+<a class="home" href="../index.html">← 回到首页</a>
+<a href="index.html">讲义目录</a>
+<span class="crumb">高中物理 / 第一章 数学基础</span>
+<span style="flex:1"></span>
+<a href="01-introduction.html">01</a><a href="02-functions-equations-inequalities.html">02</a><a href="03-trigonometry.html">03</a><a href="04-exponential-logarithmic.html">04</a><a href="05-monotonicity-concavity.html" class="current">05</a><a href="06-vectors.html">06</a>
+</div></nav>
+<div class="wrap">
+<header class="hero"><div class="kicker">高中物理 · 第一章 数学基础</div><h1>05 函数的单调性和凹凸性</h1><div class="meta">波简物理讲义 · 免费公开</div></header><div class="toc"><div class="toc-t">本章篇目</div><ol><li><a href="01-introduction.html">01 数学基础导论</a></li><li><a href="02-functions-equations-inequalities.html">02 函数、方程和不等式</a></li><li><a href="03-trigonometry.html">03 三角函数</a></li><li><a href="04-exponential-logarithmic.html">04 指数函数和对数函数</a></li><li><a href="05-monotonicity-concavity.html" class="current">05 函数的单调性和凹凸性</a></li><li><a href="06-vectors.html">06 矢量</a></li></ol></div><article><h2 id="1-单调性告诉我们增减-凹凸性告诉我们斜率怎样变化">1 单调性告诉我们增减，凹凸性告诉我们斜率怎样变化</h2>
+<p>在物理问题中，只知道一个量随另一个量增大，往往还不够。汽车的速度都在增加，一辆增加得越来越快，另一辆增加得越来越慢，它们所受合力的变化就不同。函数图像的弯曲方向，能帮助我们把这两种过程区分开。</p>
+<p>在给定区间内，任取 $x_1&lt;x_2$，都有 $f(x_1)&lt;f(x_2)$，称函数在该区间内<strong>严格单调递增</strong>；都有 $f(x_1)&gt;f(x_2)$，称函数在该区间内<strong>严格单调递减</strong>。若允许等号，则分别称单调不减、单调不增。单调性必须连同区间一起说，例如 $y=x^2$ 在 $x&gt;0$ 时递增，在 $x&lt;0$ 时递减。</p>
+<p>原篇用“正相关”“负相关”说明增减关系。这里作一个区分：确定的函数关系用“单调递增”“单调递减”更准确；统计中的相关性还允许数据散布，不能直接当成严格的函数关系。</p>
+<p>接着看斜率怎样变化。同样大小的横坐标增量，对应的纵坐标增量越来越大，图像的斜率就有增大的趋势；对应的纵坐标增量越来越小，斜率就有减小的趋势。这里的斜率带正负号，负斜率从 $-5$ 变为 $-2$，也是增大。</p>
+<p><figure class="fig"><img src="assets/concavity-four-trends.svg" alt="函数凹凸性-四种变化趋势.svg"></figure></p>
+<div class="table-wrap"><table><thead><tr><th>函数值的变化</th><th>斜率的变化</th><th>变化过程</th></tr></thead><tbody><tr><td>递增</td><td>增大</td><td>增加得越来越快</td></tr><tr><td>递增</td><td>减小</td><td>增加得越来越慢</td></tr><tr><td>递减</td><td>减小</td><td>减小得越来越快</td></tr><tr><td>递减</td><td>增大</td><td>减小得越来越慢</td></tr></tbody></table></div>
+<div class="callout callout-important"><div class="callout-title">本篇的凹凸名称约定</div><div class="callout-body"><p>沿用原篇的命名：斜率递增、图像呈碗口形的称为<strong>凹</strong>；斜率递减、图像呈拱顶形的称为<strong>凸</strong>。凸分析等数学语境常把前一种称为“凸函数”，与这里的名称相反。跨教材使用时，最好核对“斜率增大还是减小”“曲线在弦线上方还是下方”，避免只凭名称判断。</p></div></div>
+<p>直线的斜率恒定，是两种弯曲趋势的边界情形。严格的数学定义允许非严格不等号，因而仿射函数可以同时满足两类条件。</p>
+<h2 id="2-从斜率-弦线和切线判断凹凸性">2 从斜率、弦线和切线判断凹凸性</h2>
+<h3 id="2.1-导数给出的判据">2.1 导数给出的判据</h3>
+<p>尚未学过导数时，可以先用切线斜率和图像理解本节。导数的完整定义与计算见 <a href="stubs/stub-f49aac5630.html" class="wikilink wikilink-soon" title="本篇尚未发布">一元微积分</a>。</p>
+<p>若函数在区间内二阶可导，一阶导数表示斜率，二阶导数表示斜率的变化率</p>
+<div class="math-block">$$f'(x)=\dfrac{\mathrm{d}y}{\mathrm{d}x}
+\qquad
+f''(x)=\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}$$</div>
+<p>$f'&gt;0$ 保证递增，$f'&lt;0$ 保证递减；$f''&gt;0$ 保证斜率递增，$f''&lt;0$ 保证斜率递减。这是区间上的充分判据，不能把严格递增误写成“每一点都必须有 $f'&gt;0$”，例如 $x^3$ 在原点的导数为零，仍严格递增。</p>
+<h3 id="2.2-曲线与弦线的位置">2.2 曲线与弦线的位置</h3>
+<p>连接曲线上两点得到一条弦线。斜率递增的曲线处在这条弦线的下方；斜率递减的曲线处在弦线的上方。这个位置关系也可以在没有导数时用来定义凹凸性。</p>
+<p>设区间端点为 $x_1,x_2$，$0\leqslant\lambda\leqslant1$。斜率递增型对应</p>
+<div class="math-block">$$f\bigl((1-\lambda)x_1+\lambda x_2\bigr)
+\leqslant(1-\lambda)f(x_1)+\lambda f(x_2)$$</div>
+<p>右边是弦线上相同横坐标处的纵坐标。斜率递减型的不等号反向。取 $\lambda=1/2$，就能比较“中间位置的函数值”和“两端函数值的平均”。</p>
+<p><figure class="fig"><img src="assets/concavity-chord-tangent.svg" alt="函数凹凸性-弦线与切线.svg"></figure></p>
+<p>在同一凹凸区间内，斜率递增型的曲线还处在任一点切线的上方；斜率递减型则处在切线的下方。因此，用切线作近似时，可以预先判断近似值偏大还是偏小。例如 $x&gt;0$ 时，$\sqrt{x}$ 的斜率递减，在 $x=1$ 处用切线近似，有</p>
+<div class="math-block">$$\sqrt{1+\varepsilon}\leqslant1+\dfrac{\varepsilon}{2}
+\qquad (\varepsilon&gt;-1)$$</div>
+<p>当 $|\varepsilon|\ll1$ 时，两边接近；右边给出偏大的近似值。使用切线近似的范围越大，通常越需要另查误差。</p>
+<h2 id="3-用运动规律判断图像的弯曲方向">3 用运动规律判断图像的弯曲方向</h2>
+<h3 id="3.1-位移—时间图像的斜率是速度">3.1 位移—时间图像的斜率是速度</h3>
+<p>物体沿直线运动，先规定坐标原点和正方向，用 $x$ 表示位置坐标。其 $x$—$t$ 图像满足</p>
+<div class="math-block">$$\dfrac{\mathrm{d}x}{\mathrm{d}t}=v
+\qquad
+\dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}=a$$</div>
+<p>因此，$v$ 的正负决定图像递增还是递减，$a$ 的正负决定斜率增大还是减小。</p>
+<div class="table-wrap"><table><thead><tr><th>速度与加速度</th><th>$x$—$t$ 图像</th><th>速率变化</th></tr></thead><tbody><tr><td>$v&gt;0$，$a&gt;0$</td><td>递增，斜率增大</td><td>变快</td></tr><tr><td>$v&gt;0$，$a&lt;0$</td><td>递增，斜率减小</td><td>变慢</td></tr><tr><td>$v&lt;0$，$a&lt;0$</td><td>递减，斜率减小</td><td>变快</td></tr><tr><td>$v&lt;0$，$a&gt;0$</td><td>递减，斜率增大</td><td>变慢</td></tr></tbody></table></div>
+<p><strong>判断加速、减速，要比较速度和加速度的方向。</strong> 碗口形图像只能说明 $a&gt;0$，物体向负方向运动时，它对应的恰好可能是减速过程。图像弯曲的方向也不表示物体实际转弯，直线运动同样可以有弯曲的 $x$—$t$ 图像。</p>
+<h3 id="3.2-速度—时间图像的斜率是加速度">3.2 速度—时间图像的斜率是加速度</h3>
+<p>对质量恒定的物体，沿选定正方向写牛顿第二定律</p>
+<div class="math-block">$$a=\dfrac{\mathrm{d}v}{\mathrm{d}t}=\dfrac{F_{\mathrm{合}}}{m}$$</div>
+<p>$v$—$t$ 曲线向上走，说明 $a&gt;0$；曲线同时越来越平，说明 $a$ 在减小。在质量恒定的条件下，合力的代数值也在减小。若图像向下走且越来越陡，则 $a&lt;0$ 且越来越负，合力沿负方向的分量绝对值增大。</p>
+<p>这里必须认清坐标轴。$x$—$t$ 图像的凹凸性对应加速度的正负，$v$—$t$ 图像的凹凸性对应加速度的变化趋势，两者不能混用。相关图像的斜率与面积含义见 <a href="stubs/stub-e05b5b0c4f.html" class="wikilink wikilink-soon" title="本篇尚未发布">物理学中的函数图像</a>。</p>
+<ul><li><a href="stubs/stub-4f3deeea82.html" class="wikilink wikilink-soon" title="本篇尚未发布">从正电粒子的速度图像比较电势能和场强</a>。用速度图像的斜率读出加速度，再由牛顿第二定律比较电场力。</li></ul>
+<h2 id="4-在没有求出函数时筛选物理模型">4 在没有求出函数时筛选物理模型</h2>
+<p>设一个质量为 $m$ 的物体从静止开始竖直下落，取向下为正方向。假设重力恒定，阻力大小与速率成正比，比例系数为 $b&gt;0$。在物体向下运动的阶段，运动方程是</p>
+<div class="math-block">$$m\dfrac{\mathrm{d}v}{\mathrm{d}t}=mg-bv$$</div>
+<p>刚释放时，$v=0$，阻力为零，加速度为 $g$。以后 $v$ 增加，阻力增大，向下的合力减小，加速度也就逐渐减小。于是，$v$—$t$ 图像应当递增且越来越平。阻力接近重力时，速度接近<strong>终端速度</strong>，即合力为零所对应的速度</p>
+<div class="math-block">$$v_{\infty}=\dfrac{mg}{b}$$</div>
+<p><figure class="fig"><img src="assets/concavity-terminal-velocity.svg" alt="函数凹凸性-终端速度与位移.svg"></figure></p>
+<p>仅靠这条物理推理，就能排除“速度随时间线性增加”“速度增加得越来越快”“速度持续增加却在有限时刻突然变成水平线”等不符合该模型的图像。整个过程的位置图像却是递增、斜率增大的，因为位置图像的斜率就是仍在增加的速度。速度增大得越来越慢，与位置增加得越来越快，可以同时成立。</p>
+<div class="callout callout-note"><div class="callout-title">学过微积分后再看定量结果</div><div class="callout-body"><p>定义时间常量 $\tau=m/b$。这个模型的解为</p>
+<div class="math-block">$$v(t)=v_{\infty}\bigl(1-\mathrm{e}^{-t/\tau}\bigr)$$</div>
+<p>取释放点为位置原点，积分得到</p>
+<div class="math-block">$$x(t)=v_{\infty}\left[t-\tau\bigl(1-\mathrm{e}^{-t/\tau}\bigr)\right]$$</div>
+<p>初速度、初位置、初始加速度和终端速度都与前面的定性判断一致。</p></div></div>
+<p>这类分析也用于恒压充电、接近热平衡等过程。不过，弯曲方向相同的函数可以有很多种。<strong>单调性、凹凸性和极限值能排除模型，通常不能唯一确定模型。</strong> 上面的指数形式还依赖“阻力与速度成正比”这一具体假设；若阻力与速率平方成正比，速度也可递增趋于极限，函数形式却会改变。</p>
+<h2 id="5-用凹凸性估算位移-功和冲量">5 用凹凸性估算位移、功和冲量</h2>
+<h3 id="5.1-端点相同-面积仍可能不同">5.1 端点相同，面积仍可能不同</h3>
+<p>设物体在 $0\leqslant t\leqslant T$ 内沿正方向运动，初、末速度分别为 $v_0,v_1$。若 $v$—$t$ 曲线的斜率在整个区间内递增，曲线就在端点弦线下方。实际位移小于或等于端点构成的梯形面积</p>
+<div class="math-block">$$\Delta x\leqslant\dfrac{v_0+v_1}{2}T$$</div>
+<p><figure class="fig"><img src="assets/concavity-area-estimate.svg" alt="函数凹凸性-面积估计.svg"></figure></p>
+<p>若斜率在整个区间内递减，不等号反向。匀加速运动对应直线，等号成立。可见，已知初、末速度，并不足以无条件使用“平均速度等于初末速度的算术平均”。例如上一节的阻力下落，速度曲线斜率递减，所以同样的初末速度和用时下，实际位移比端点梯形面积大。</p>
+<p>再用区间中点的切线比较面积，可以得到更完整的界限。斜率递增型满足</p>
+<div class="math-block">$$T\,v\left(\dfrac{T}{2}\right)
+\leqslant\Delta x
+\leqslant\dfrac{v_0+v_1}{2}T$$</div>
+<p>因为中点切线在曲线下方，而这条切线在整个区间内的积分恰好等于中点纵坐标乘区间宽度。斜率递减型的两个不等号都反向。这里讨论的是有符号位移；若速度过零，路程需要把正、负速度区间分别取面积绝对值再相加。</p>
+<h3 id="5.2-从位移面积迁移到功和冲量">5.2 从位移面积迁移到功和冲量</h3>
+<p>对一维运动，$F_x$—$x$ 图像的有符号面积是力做的功，$F_x$—$t$ 图像的有符号面积是冲量的 $x$ 分量。它们同样可以用弦线夹出面积范围。若 $F_x(x)$ 在 $[x_1,x_2]$ 上斜率递增，则</p>
+<div class="math-block">$$W\leqslant\dfrac{F_x(x_1)+F_x(x_2)}{2}(x_2-x_1)$$</div>
+<p>斜率递减时反向。仅知道力在增大，还不能判断用端点梯形估算的功偏大还是偏小，必须再知道力增加得越来越快还是越来越慢。对于沿正方向拉伸的理想弹簧，外力与伸长量成正比，图像是直线，梯形法恰好准确；对于非线性的弹性材料，就要核查曲线的弯曲趋势。面积的严格定义见 <a href="stubs/stub-cf52fe6f15.html" class="wikilink wikilink-soon" title="本篇尚未发布">定积分</a>。</p>
+<h2 id="6-势能曲线的凹凸性与平衡稳定性">6 势能曲线的凹凸性与平衡稳定性</h2>
+<p>以下关系属于微积分在力学中的应用，可先理解图像，再在学习势能时回看。设质点沿一条直线运动，所受合力为只依赖位置的保守力，系统势能为 $E_{\mathrm p}(x)$。沿 $x$ 方向的力为</p>
+<div class="math-block">$$F_x=-\dfrac{\mathrm{d}E_{\mathrm p}}{\mathrm{d}x}$$</div>
+<p>在平衡位置 $x_0$，势能曲线的斜率为零，因而 $F_x(x_0)=0$。但斜率为零只能说明平衡，还需要看偏离后力朝哪里。</p>
+<p><figure class="fig"><img src="assets/concavity-potential-stability.svg" alt="函数凹凸性-势能与稳定性.svg"></figure></p>
+<p>若势能在 $x_0$ 附近呈碗口形，右侧斜率为正，力向左；左侧斜率为负，力向右。偏离后，力都指回平衡位置，对应<strong>稳定平衡</strong>。若势能在附近呈拱顶形，偏离后力把质点继续推离平衡位置，对应<strong>不稳定平衡</strong>。稳定不等于质点会自行停回原处，无耗散时它可能在平衡位置附近往复运动。</p>
+<p>若 $E_{\mathrm p}''(x_0)&gt;0$，在足够小的偏离范围内，可以把力近似为</p>
+<div class="math-block">$$F_x\approx-E_{\mathrm p}''(x_0)(x-x_0)$$</div>
+<p>它具有弹簧回复力的形式，有效劲度系数为 $E_{\mathrm p}''(x_0)$。这解释了为什么很多不同系统在稳定平衡位置附近都能近似作简谐振动。这里要求二阶导数为正；若二阶导数为零，仍需检查更高阶变化，不能马上判为不稳定或无关紧要。例如势能与 $(x-x_0)^4$ 成正比且系数为正时，仍是稳定平衡，但回复力不再近似为非零系数的一次函数。</p>
+<h2 id="7-建模与解题时怎样使用这些判断">7 建模与解题时怎样使用这些判断</h2>
+<p>拿到物理图像，先看横、纵轴和研究区间。把斜率翻译成物理量，再结合运动规律或约束判断它怎样变化。这样，即使还没有求出完整函数，也能对模型提出具体要求。</p>
+<ul><li><strong>画趋势图、筛选选项时</strong>：同时核对初值、单调性、斜率变化和极限状态。只画“向上走”常常不足以区分候选图像。</li><li><strong>估算累计量时</strong>：确认纵轴对横轴的积分是否就是所求量，再用切线、弦线给出界限。不要只凭端点套匀变速或线性公式。</li><li><strong>作局部近似时</strong>：切线给出一次近似，凹凸性帮助判断误差方向；近似能用多远，仍要结合实际误差要求。</li><li><strong>寻找平衡及其稳定性时</strong>：先找势能斜率为零的位置，再看附近的势能形状和力的方向。</li></ul>
+<p>最后留意适用区间。<strong>拐点</strong>指曲线凹凸性发生改变的位置，二阶导数在某点为零，并不保证该点是拐点。$y=x^4$ 在原点二阶导数为零，两侧斜率却都递增。若所考察区间跨过拐点，整段曲线与弦线的上下关系就需要重新检查，前面的单一凹凸区间估计不能直接照搬。</p></article><div class="pager"><a href="04-exponential-logarithmic.html">← 04 指数函数和对数函数</a><a href="06-vectors.html">06 矢量 →</a></div>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});}
+});
+</script>
+</body>
+</html>

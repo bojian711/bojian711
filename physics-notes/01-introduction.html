@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 数学基础导论 · 波简物理讲义</title>
+<meta name="description" content="波简物理讲义 · 高中物理第一章 数学基础">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#fbfbfd;--card:#fff;--ink:#1d1d1f;--sub:#5b6068;--line:#e6e6ea;--link:#0b62c4;--accent:#2b6cb0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.82;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 80px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topbar-in{max-width:920px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topbar a{color:var(--link);text-decoration:none;font-size:14px}
+.topbar .home{font-weight:600}
+.topbar .crumb{color:var(--sub);font-size:14px}
+.hero{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.hero .kicker{color:var(--sub);font-size:13px;letter-spacing:.04em;margin-bottom:8px}
+.hero h1{margin:0 0 10px;font-size:29px;font-weight:600;line-height:1.35}
+.hero .meta{color:var(--sub);font-size:13.5px}
+article h2{font-size:21px;font-weight:600;margin:38px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);line-height:1.45}
+article h3{font-size:17.5px;font-weight:600;margin:28px 0 10px}
+article h4{font-size:16px;font-weight:600;margin:22px 0 8px;color:var(--sub)}
+article p{margin:12px 0}
+article strong{font-weight:650;color:#111}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(11,98,196,.28)}
+a:hover{border-bottom-color:var(--link)}
+.wikilink-soon{border-bottom-style:dashed;color:#7a828c}
+ul{margin:12px 0;padding-left:24px}
+li{margin:6px 0}
+ul ul{margin:4px 0}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f4f6f9;font-weight:600}
+.fig{margin:22px 0;text-align:center}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto;background:#fff}
+.fig figcaption{font-size:13px;color:var(--sub);margin-top:8px;text-align:left}
+.math-block{margin:18px 0;overflow-x:auto;text-align:center}
+.math-block .katex{font-size:1.12em}
+.katex{font-variant-numeric:lining-nums tabular-nums}
+.callout{margin:18px 0;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:#fff;overflow:hidden}
+.callout-title{padding:9px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;border-bottom:1px solid var(--line)}
+.callout-body{padding:12px 15px}
+.callout-body p:first-child{margin-top:0}
+.callout-body p:last-child{margin-bottom:0}
+.callout-question{border-left-color:#c2871a}.callout-question .callout-title{background:#fff9ed}
+.callout-example{border-left-color:#2f8a5b}.callout-example .callout-title{background:#f0f8f3}
+.callout-important{border-left-color:#c0392b}.callout-important .callout-title{background:#fdf1ef}
+.callout-note{border-left-color:#2b6cb0}
+details.callout summary{cursor:pointer;padding:10px 15px;font-weight:600;font-size:14.5px;background:#f4f6f9;list-style:none}
+details.callout summary::-webkit-details-marker{display:none}
+details.callout summary::before{content:"▸ ";color:var(--sub)}
+details.callout[open] summary::before{content:"▾ "}
+.missing-asset{color:#b04242;font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pager a{font-size:14px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 30px}
+.toc .toc-t{font-weight:600;font-size:14px;color:var(--sub);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2}
+.toc li{margin:4px 0;font-size:14.5px;break-inside:avoid}
+.toc .current{font-weight:600;color:#111}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:24px}
+.index-card{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
+.index-card .n{font-size:13px;color:var(--sub)}
+.index-card .t{font-size:16px;font-weight:600;margin-top:5px;color:var(--ink)}
+.stub{max-width:720px;margin:60px auto;padding:0 22px;text-align:center}
+.stub h1{font-size:22px}
+.stub p{color:var(--sub)}
+@media(max-width:640px){body{font-size:16px}.hero h1{font-size:24px}.toc ol{columns:1}.topbar-in{padding:10px 16px}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="topbar-in">
+<a class="home" href="../index.html">← 回到首页</a>
+<a href="index.html">讲义目录</a>
+<span class="crumb">高中物理 / 第一章 数学基础</span>
+<span style="flex:1"></span>
+<a href="01-introduction.html" class="current">01</a><a href="02-functions-equations-inequalities.html">02</a><a href="03-trigonometry.html">03</a><a href="04-exponential-logarithmic.html">04</a><a href="05-monotonicity-concavity.html">05</a><a href="06-vectors.html">06</a>
+</div></nav>
+<div class="wrap">
+<header class="hero"><div class="kicker">高中物理 · 第一章 数学基础</div><h1>01 数学基础导论</h1><div class="meta">波简物理讲义 · 免费公开</div></header><div class="toc"><div class="toc-t">本章篇目</div><ol><li><a href="01-introduction.html" class="current">01 数学基础导论</a></li><li><a href="02-functions-equations-inequalities.html">02 函数、方程和不等式</a></li><li><a href="03-trigonometry.html">03 三角函数</a></li><li><a href="04-exponential-logarithmic.html">04 指数函数和对数函数</a></li><li><a href="05-monotonicity-concavity.html">05 函数的单调性和凹凸性</a></li><li><a href="06-vectors.html">06 矢量</a></li></ol></div><article><h2 id="1-数学在物理学习中的作用">1 数学在物理学习中的作用</h2>
+<p>物理和数学这两门学科有着密切的关系。描述物理原理和建立物理模型需要用到数学工具，反过来，物理学的发展也推动着某些数学领域的进步。</p>
+<p>定量研究是学科从感性认识深入到理性认识的重要途径。利用数学知识，可以构建物理概念，简洁有力地表述定理、定律，从已知条件推导未知结果，形成既符合实验事实、又能在逻辑上自洽的理论体系。</p>
+<p>数学还帮助我们认识不同物理问题之间的联系。表面上不同的物理过程，可能具有相似的数学结构；掌握一种数学方法，往往就获得了研究一类问题的工具。学习时既要关注具体结果，也要留意推导过程中的共同思路。</p>
+<p>高中物理通常以初等代数、几何、三角函数等作为主要工具，也会研究变速、非均匀等问题。学习微积分等知识后，我们可以更统一地描述变化与累积，处理更一般的物理模型。从高中入门走向强基和竞赛，数学工具会逐步丰富，物理概念和模型的理解也需要同步深化。</p>
+<h2 id="2-用数学研究物理的基本过程">2 用数学研究物理的基本过程</h2>
+<p>物理问题不会自动变成数学问题。我们需要先理解研究对象和物理过程，识别主要因素，作出适当的简化，再依据物理规律建立数学关系。</p>
+<p>这个过程可以概括为四步：</p>
+<div class="table-wrap"><table><thead><tr><th>步骤</th><th>主要任务</th></tr></thead><tbody><tr><td>分析物理情境</td><td>明确研究对象、过程和条件，判断哪些因素需要考虑，哪些可以忽略</td></tr><tr><td>建立数学关系</td><td>选择合适的物理量与表示方式，依据物理规律建立关系，并说明适用范围</td></tr><tr><td>进行数学推演</td><td>运用代数、几何、图像或微积分等方法，求解、比较或预测</td></tr><tr><td>回到物理检验</td><td>解释结果的物理意义，检查单位、正负号、取值范围和数量级，必要时与实验比较</td></tr></tbody></table></div>
+<p><strong>物理规律决定我们应当建立什么关系，数学方法帮助我们研究这个关系，所得结论最终还要回到物理情境中接受检验。</strong></p>
+<p>这里还要区分假设与结论。建模时忽略某些因素，是对研究条件作出的简化，不能把这种简化当作推导已经证明的事实。如果模型预测与实际现象存在明显差异，就要重新检查假设、测量和推演过程。</p>
+<h2 id="3-本章的内容与学习路径">3 本章的内容与学习路径</h2>
+<p>本章从高中入门出发，逐步介绍强基和竞赛学习中需要用到的数学知识，并为后续深入学习物理保留接口。我们侧重讲清这些知识是什么、为什么需要、怎样使用，同时通过必要的推导帮助大家理解其依据。更完整的证明与理论体系，可以结合数学课程继续学习。</p>
+<p>学习时可以分层推进：</p>
+<ul><li><strong>入门阶段</strong>：重视概念、基本运算和直观理解，能够读懂数学表达，说明各个量的含义，并在简单物理情境中正确使用。</li><li><strong>进阶阶段</strong>：加强推导与迁移，理解不同表示方法之间的联系，尝试用多种方法研究同一个问题。</li><li><strong>深化阶段</strong>：进一步研究模型的条件与边界，学习更一般的数学工具，并判断何时有必要使用它们。</li></ul>
+<p>这些层次表示学习的深浅，不是严格的考试范围划分，也不要求每个学生第一次阅读时就达到同一程度。</p>
+<p><strong>不必等到数学工具全部学完，才开始学习物理；也不必等到数学课堂讲到某个知识点，才允许自己接触它。</strong> 可以先建立直观认识，在物理问题中使用，再回到数学上深化理解。数学与物理交替推进，往往比彼此等待更有成效。</p>
+<p>本章各篇之间设有知识链接，可以顺序阅读，也可以按当前需要回看。例如，函数关系、矢量表示、函数图像与微积分，是几条可以反复往返的学习路径：<a href="02-functions-equations-inequalities.html" class="wikilink">02函数、方程和不等式</a>、<a href="06-vectors.html" class="wikilink">06矢量</a>、<a href="stubs/stub-e05b5b0c4f.html" class="wikilink wikilink-soon" title="本篇尚未发布">30物理学中的函数图像</a>、<a href="stubs/stub-f49aac5630.html" class="wikilink wikilink-soon" title="本篇尚未发布">28一元微积分</a>、<a href="stubs/stub-cf52fe6f15.html" class="wikilink wikilink-soon" title="本篇尚未发布">29定积分</a>。</p>
+<h2 id="4-怎样学习后续的专题">4 怎样学习后续的专题</h2>
+<p>学习一个数学工具时，不宜只记名称和公式。应当逐步弄清它描述什么、成立需要什么条件、运算遵循什么规则、适合研究哪类物理问题，以及所得结果怎样解释。</p>
+<p>阅读后续专题中的例题时，先关注为什么选用这种工具，再看计算步骤。看懂解答之后，还要尝试独立完成，并思考条件改变时原来的方法是否仍然成立。配套练习用于检查理解、巩固运算和训练迁移，应结合自己的学习阶段逐步完成。</p>
+<p>必要的重复有助于理解。同一概念在不同物理情境中再次出现时，应当比较它们的共同结构和使用条件，而不只是因为“以前见过”就略过。基础内容也值得回读，尤其是在接触更复杂的模型之后。</p>
+<p>互联网可以提供不同角度的讲解、动态图像、交互实验和系统课程。后续专题会在需要的地方安排中英文资源链接，并说明阅读或操作的目的。使用链接时，要带着明确的问题，先形成自己的判断，再通过阅读、观察或操作加以核对。</p>
+<p>资源的形式不能代替学习过程。无论看讲解、用软件还是借助 AI，都应当能用自己的语言解释概念，独立完成必要的推导，并说明结论的适用条件。</p>
+<h2 id="5-需要避免的两种倾向">5 需要避免的两种倾向</h2>
+<p>一种倾向是把物理习题完全当成套公式的数学应用题。在没有理解物理过程、公式条件、字母含义和单位的情况下，凭直觉挑选公式，即使偶尔得到正确数值，也不能说明真正掌握了方法。</p>
+<p>另一种倾向是只满足于定性的概念理解，忽视数学表达、定量推导和必要的练习。认为自己“道理都懂”，却不能建立关系、完成计算或解释结果，同样会限制物理学习的深入。</p>
+<p>我们希望把两者结合起来：用物理理解指导数学表达，通过数学推演深化物理认识，并在解释与检验结果的过程中不断修正自己的理解。</p></article><div class="pager"><span></span><a href="02-functions-equations-inequalities.html">02 函数、方程和不等式 →</a></div>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});}
+});
+</script>
+</body>
+</html>
