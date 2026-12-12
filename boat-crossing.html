@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang='zh-CN'>
+<html lang='zh-CN' data-stage='instrument'>
 <head>
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
@@ -48,6 +48,340 @@ button.on{background:var(--p2);color:#fff;border-color:var(--p2)}
 .c2{color:var(--p2);font-weight:700}
 .c3{color:var(--p3);font-weight:700}
 </style>
+<style id='bojian-v4-darkclone'>
+:root[data-theme='dark']{
+    --bg:#17181c; --panel:#212329; --fg:#e6e6e6; --muted:#9aa0a8; --line:#3a3d45;
+    --p1:#cf9179; --p2:#7fa8d4; --p3:#8fae7f; --btn:#2c2f37;
+  }
+</style>
+<style id='bojian-v4-style'>
+/* BOJIAN-V4: Muted Swiss Braun Instrument + Observatory Optical Stage */
+:root{
+  --bj-chassis:#EFECE6; --bj-face:#F7F5F0; --bj-screen:#FFFFFF;
+  --bj-ink:#22252A; --bj-ink-2:#4B515B; --bj-muted:#757B85;
+  --bj-line:#D8D4CA; --bj-border:#C4BEB2; --bj-btn:#EAE6DE;
+  --bj-p1:#9A553B; --bj-p2:#34608F; --bj-p3:#3B7366;
+  --bj-stage:#FFFFFF;
+  --bg:var(--bj-screen); --page:var(--bj-chassis); --paper:var(--bj-face);
+  --panel:var(--bj-face); --card:var(--bj-face); --surface:var(--bj-face);
+  --stage:var(--bj-stage); --fg:var(--bj-ink); --ink:var(--bj-ink); --text:var(--bj-ink);
+  --muted:var(--bj-muted); --line:var(--bj-line); --border:var(--bj-line); --track:var(--bj-line);
+  --btn:var(--bj-btn); --wash:var(--bj-btn); --active:rgba(52,96,143,0.12);
+  --p1:var(--bj-p1); --p2:var(--bj-p2); --p3:var(--bj-p3);
+  --accent:var(--bj-p2); --accent2:var(--bj-p2); --focus:var(--bj-p1);
+  --teal:var(--bj-p3); --gold:var(--bj-p1); --blue:var(--bj-p2); --amber:var(--bj-p1); --red:var(--bj-p1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme='light']){
+    --bj-chassis:#15181D; --bj-face:#1B1F26; --bj-screen:#12151B;
+    --bj-ink:#E5E8EE; --bj-ink-2:#B0B7C3; --bj-muted:#828A99;
+    --bj-line:#2B313C; --bj-border:#38404E; --bj-btn:#242A34;
+    --bj-p1:#D4947A; --bj-p2:#7BA6D4; --bj-p3:#6BB8A6;
+    --bj-stage:#12151B;
+    --active:rgba(123,166,212,0.16);
+  }
+}
+:root[data-theme='dark']{
+  --bj-chassis:#15181D; --bj-face:#1B1F26; --bj-screen:#12151B;
+  --bj-ink:#E5E8EE; --bj-ink-2:#B0B7C3; --bj-muted:#828A99;
+  --bj-line:#2B313C; --bj-border:#38404E; --bj-btn:#242A34;
+  --bj-p1:#D4947A; --bj-p2:#7BA6D4; --bj-p3:#6BB8A6;
+  --bj-stage:#12151B;
+  --active:rgba(123,166,212,0.16);
+}
+:root[data-stage='observatory']{
+  --bj-stage:#0E1524;
+  --stage:#0E1524;
+  --space:#0E1524;
+}
+
+html{background:transparent!important}
+body{
+  background:transparent!important;
+  color:var(--bj-ink)!important;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  padding:2px 0!important;
+}
+
+/* 温和瑞士博朗仪器外框 */
+.wrap, body > main{
+  background:var(--bj-chassis)!important;
+  border:1px solid var(--bj-border)!important;
+  border-radius:10px!important;
+  padding:0!important;
+  overflow:hidden;
+  box-shadow:0 2px 10px rgba(24,27,32,.05);
+}
+body > main > article{
+  background:transparent!important;border:none!important;border-radius:0!important;padding:0!important;
+}
+
+/* 仪器顶部铭牌栏 */
+.wrap > .head, .wrap > header, main > header, article > header, .bj-auto-head{
+  background:var(--bj-chassis)!important;
+  border-bottom:1px solid var(--bj-line)!important;
+  padding:9px 13px!important;
+  margin:0!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+  color:var(--bj-ink)!important;
+}
+.wrap > .head b, .bj-auto-head b, main > header h1, article > header h1, .wrap > .head h1{
+  font-size:14.5px!important;font-weight:700!important;letter-spacing:.01em;color:var(--bj-ink)!important;
+}
+.wrap > .head .sub, main > header p, article > header p{
+  font-size:12px!important;color:var(--bj-muted)!important;
+}
+
+/* 画布舞台区 */
+.wrap > canvas, .stage, .scene, .views, .canvas-box, .canvas-wrap{
+  background:var(--bj-stage)!important;
+}
+.wrap > canvas{
+  border-bottom:1px solid var(--bj-line);
+}
+.stage, .scene, .canvas-box{
+  border:none!important;border-radius:0!important;border-bottom:1px solid var(--bj-line)!important;
+  box-shadow:none!important;margin:0!important;
+}
+:root[data-stage='observatory'] .wrap > canvas,
+:root[data-stage='observatory'] .stage,
+:root[data-stage='observatory'] .scene,
+:root[data-stage='observatory'] .views,
+:root[data-stage='observatory'] .views canvas,
+:root[data-stage='observatory'] canvas{
+  background:#0E1524!important;
+}
+:root[data-stage='observatory'] .views{
+  padding:6px 8px;border-bottom:1px solid var(--bj-line);
+}
+:root[data-stage='observatory'] .stage .legend,
+:root[data-stage='observatory'] .scene .legend{
+  background:#11192B!important;color:#93A7C6!important;border-top:1px solid rgba(148,179,224,0.16)!important;
+}
+:root[data-stage='observatory'] .stage-tools button{
+  background:rgba(15,23,40,0.78)!important;color:#DCE7F7!important;border-color:rgba(148,179,224,0.28)!important;
+}
+
+/* 仪器控制面板区 */
+.panel, .controls-panel, .ctrl{
+  background:var(--bj-face)!important;
+  border-radius:0!important;
+  margin-top:0!important;
+  padding:10px 13px 12px!important;
+  border-top:none!important;
+}
+.method, details.method{
+  background:var(--bj-chassis)!important;
+  border-top:1px solid var(--bj-line)!important;
+  border-radius:0!important;
+  margin-top:0!important;
+  padding:8px 13px!important;
+}
+body > main > article > .stage-list,
+body > main > article > .explain,
+body > main > article > .controls,
+body > main > article > .parameter,
+body > main > article > .model,
+body > main > .readings,
+body > main > .controls,
+body > main > .actions,
+body > main > .foot{
+  padding-left:13px!important;padding-right:13px!important;
+}
+body > main > article > .model, body > main > .foot{padding-bottom:10px!important}
+
+/* 瑞士精密推子滑轨（平和低饱和实填槽） */
+input[type='range']{
+  -webkit-appearance:none!important;appearance:none!important;
+  height:8px!important;border-radius:3px!important;
+  border:1px solid var(--bj-line)!important;
+  background:linear-gradient(90deg,var(--bj-p2) 0%,var(--bj-p2) var(--pct,50%),var(--bj-chassis) var(--pct,50%))!important;
+  outline:none;cursor:pointer;
+}
+input[type='range']::-webkit-slider-runnable-track{background:transparent!important;height:6px}
+input[type='range']::-webkit-slider-thumb{
+  -webkit-appearance:none!important;appearance:none!important;
+  width:11px!important;height:17px!important;border-radius:2px!important;
+  background:var(--bj-ink)!important;border:1.5px solid var(--bj-face)!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.22);margin-top:-5.5px;cursor:ew-resize;
+}
+input[type='range']::-moz-range-thumb{
+  width:11px;height:17px;border-radius:2px;
+  background:var(--bj-ink);border:1.5px solid var(--bj-face);cursor:ew-resize;
+}
+
+/* 克制机械触感按键 */
+button{
+  background:var(--bj-btn)!important;
+  color:var(--bj-ink)!important;
+  border:1px solid var(--bj-border)!important;
+  border-radius:5px!important;
+  box-shadow:0 1px 0 var(--bj-line);
+  font-weight:600;
+  transition:filter .12s ease, transform .06s ease;
+}
+button:hover{filter:brightness(0.96)}
+button:active{transform:translateY(1px);box-shadow:none}
+button.on, button.active, button[aria-pressed='true']{
+  background:var(--bj-p2)!important;
+  color:#FFFFFF!important;
+  border-color:var(--bj-p2)!important;
+  box-shadow:none!important;
+}
+button:disabled{opacity:.42;cursor:not-allowed}
+
+/* 统一可拖动时间控制条 (.bj-timebar) */
+.bj-timebar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;
+  margin-top:8px;padding:7px 10px;
+  background:var(--bj-chassis);
+  border:1px solid var(--bj-line);
+  border-radius:6px;
+  font-size:12.5px;
+}
+.bj-timebar .bj-tbtn{padding:4px 11px;font-size:12px;min-width:58px}
+.bj-timebar .bj-tlbl{color:var(--bj-muted);white-space:nowrap;font-size:12px}
+.bj-timebar input[type='range']{flex:1 1 130px;min-width:90px}
+.bj-timebar output{
+  font-family:KaTeX_Main,Georgia,serif;font-variant-numeric:tabular-nums;
+  font-size:12.5px;font-weight:700;color:var(--bj-ink);min-width:58px;text-align:right;
+}
+
+.readout{font-variant-numeric:tabular-nums}
+.rule{border-top:1px solid var(--bj-line)!important;color:var(--bj-ink)!important}
+.hint{color:var(--bj-muted)!important}
+.tag-M,.c1{color:var(--bj-p1)!important}
+.tag-m,.c2{color:var(--bj-p2)!important}
+.c3{color:var(--bj-p3)!important}
+</style>
+<script id='bojian-v4-runtime'>
+(function(){
+  var R=document.documentElement;
+  var stage=R.getAttribute('data-stage')||'instrument';
+  var origMM=window.matchMedia?window.matchMedia.bind(window):null;
+  var sysDark=origMM?origMM('(prefers-color-scheme: dark)').matches:false;
+  var darkListeners=[];
+  function effectivePageDark(){
+    var t=R.getAttribute('data-theme');
+    if(t==='dark') return true;
+    if(t==='light') return false;
+    return sysDark;
+  }
+  function effectiveCanvasDark(){
+    return stage==='observatory' ? true : effectivePageDark();
+  }
+  if(origMM){
+    var realMQ=origMM('(prefers-color-scheme: dark)');
+    var onSys=function(e){sysDark=!!e.matches; notifyTheme();};
+    if(realMQ.addEventListener) realMQ.addEventListener('change',onSys);
+    else if(realMQ.addListener) realMQ.addListener(onSys);
+    window.matchMedia=function(q){
+      if(typeof q==='string'&&q.indexOf('prefers-color-scheme')>=0&&q.indexOf('dark')>=0){
+        return {
+          media:q,
+          get matches(){return effectiveCanvasDark();},
+          addEventListener:function(t,fn){if(t==='change'&&typeof fn==='function')darkListeners.push(fn);},
+          removeEventListener:function(t,fn){var i=darkListeners.indexOf(fn);if(i>=0)darkListeners.splice(i,1);},
+          addListener:function(fn){if(typeof fn==='function')darkListeners.push(fn);},
+          removeListener:function(fn){var i=darkListeners.indexOf(fn);if(i>=0)darkListeners.splice(i,1);}
+        };
+      }
+      return origMM(q);
+    };
+  }
+  // For observatory stage, supply luminous dark-chamber tokens to JS getComputedStyle(document.documentElement) calls
+  if(stage==='observatory' && typeof window.getComputedStyle==='function'){
+    var origGCS=window.getComputedStyle.bind(window);
+    var obsMap={
+      '--bg':'#0E1524','--page':'#0E1524','--paper':'#0E1524','--stage':'#0E1524','--space':'#0E1524',
+      '--panel':'#152035','--card':'#152035','--surface':'#152035','--faint':'#141E33',
+      '--metal':'#25354E','--wash':'#1B2942','--active':'#233552','--warm':'#3D2E25',
+      '--fg':'#EAF1FC','--ink':'#EAF1FC','--text':'#EAF1FC',
+      '--muted':'#8FA2BF','--gray':'#8EA0B8','--line':'#2B3B56','--border':'#2B3B56',
+      '--p1':'#E09C78','--p2':'#7BB5E8','--p3':'#6EC9B6',
+      '--accent':'#7BB5E8','--accent2':'#7BB5E8','--teal':'#6EC9B6','--soft':'#5BA398',
+      '--gold':'#E2B472','--blue':'#7BB5E8','--amber':'#E09C78','--red':'#E58074',
+      '--focus':'#E6A782','--paint':'#E6B084','--flash':'#F4C97A',
+      '--grid':'rgba(148,179,224,0.11)','--cone':'rgba(224,156,120,0.14)','--cone-past':'rgba(123,181,232,0.11)'
+    };
+    window.getComputedStyle=function(el,pseudo){
+      var cs=origGCS(el,pseudo);
+      if(el===R || el===document.body){
+        return new Proxy(cs,{
+          get:function(target,prop){
+            if(prop==='getPropertyValue'){
+              return function(name){
+                var k=String(name||'').trim();
+                if(Object.prototype.hasOwnProperty.call(obsMap,k)) return obsMap[k];
+                return target.getPropertyValue(name);
+              };
+            }
+            var v=target[prop];
+            return typeof v==='function'?v.bind(target):v;
+          }
+        });
+      }
+      return cs;
+    };
+  }
+  function notifyTheme(){
+    var m=effectiveCanvasDark();
+    darkListeners.forEach(function(fn){try{fn({matches:m,media:'(prefers-color-scheme: dark)'});}catch(e){}});
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}
+  }
+  window.addEventListener('message',function(ev){
+    var d=ev&&ev.data;
+    if(d&&d.type==='bojian-theme'&&(d.theme==='dark'||d.theme==='light')){
+      R.setAttribute('data-theme',d.theme);
+      notifyTheme();
+    }
+  });
+  function syncRanges(){
+    var ins=document.querySelectorAll('input[type="range"]');
+    for(var i=0;i<ins.length;i++){
+      var el=ins[i], mn=parseFloat(el.min), mx=parseFloat(el.max), v=parseFloat(el.value);
+      if(isNaN(mn))mn=0; if(isNaN(mx))mx=100; if(isNaN(v))v=mn;
+      var pct=mx>mn?((v-mn)/(mx-mn)*100):0;
+      if(pct<0)pct=0; if(pct>100)pct=100;
+      el.style.setProperty('--pct',pct.toFixed(1)+'%');
+    }
+  }
+  function postResize(){
+    try{
+      if(window.parent===window) return;
+      var b=document.body; if(!b) return;
+      var csB=getComputedStyle(b), padB=parseFloat(csB.paddingBottom)||0, maxB=0;
+      for(var i=0;i<b.children.length;i++){
+        var ch=b.children[i], tg=ch.tagName;
+        if(tg==='SCRIPT'||tg==='STYLE'||tg==='LINK')continue;
+        var cs=getComputedStyle(ch);
+        if(cs.display==='none'||cs.position==='fixed')continue;
+        var r=ch.getBoundingClientRect();
+        if(r.height>0){var mb=parseFloat(cs.marginBottom)||0; if(r.bottom+mb>maxB)maxB=r.bottom+mb;}
+      }
+      var h=Math.ceil(maxB+padB);
+      if(h>120) window.parent.postMessage({type:'bojian-resize',height:h},'*');
+    }catch(e){}
+  }
+  document.addEventListener('input',syncRanges,true);
+  document.addEventListener('change',syncRanges,true);
+  window.addEventListener('DOMContentLoaded',function(){
+    syncRanges();
+    setInterval(syncRanges,350);
+    if(typeof ResizeObserver==='function'&&document.body){
+      var ro=new ResizeObserver(postResize);
+      ro.observe(document.body);
+      for(var i=0;i<document.body.children.length;i++){
+        var ch=document.body.children[i];
+        if(ch.tagName!=='SCRIPT'&&ch.tagName!=='STYLE'&&ch.tagName!=='LINK') ro.observe(ch);
+      }
+    }
+    setTimeout(postResize,120); setTimeout(postResize,500);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){syncRanges();postResize();});
+  });
+})();
+</script>
 </head>
 <body>
 <div class='wrap'>
@@ -80,6 +414,11 @@ button.on{background:var(--p2);color:#fff;border-color:var(--p2)}
       <label class='chk'><input id='kRef' type='checkbox' checked>参考方向</label>
       <label class='chk'><input id='kCir' type='checkbox' checked>速度圆</label>
       <label class='chk'><input id='kLoop' type='checkbox'>循环</label>
+    </div>
+    <div class='bj-timebar' id='bjTimeBar'>
+      <span class='bj-tlbl'>时间进度</span>
+      <input id='bjTimeRange' type='range' min='0' max='1000' step='1' value='0'>
+      <output id='bjTimeOut'>0.00 s</output>
     </div>
     <div class='readout'>
       <span>渡河时间 <span class='n' id='oT'>—</span> s</span>
@@ -128,6 +467,7 @@ var oT=$('oT'), oX=$('oX'), oS=$('oS'), oV=$('oV'), oTh=$('oTh');
 var oTm=$('oTm'), oSm=$('oSm'), oAm=$('oAm');
 var bPlay=$('bPlay'), bTmin=$('bTmin'), bSmin=$('bSmin'), bReset=$('bReset');
 var kRef=$('kRef'), kCir=$('kCir'), kLoop=$('kLoop');
+var bjTimeRange=$('bjTimeRange'), bjTimeOut=$('bjTimeOut');
 var hint=$('hint');
 
 /* ===== 派生量 ===== */
@@ -613,6 +953,12 @@ function arrowOY(x,y,c){
 }
 
 /* ===== 读数 ===== */
+function timeSpan(){var tt=TT(); return isFinite(tt)?tt:60;}
+function syncTimeBar(){
+  var tm=timeSpan();
+  if(bjTimeRange) bjTimeRange.value=String(Math.round(clamp(tCur/tm,0,1)*1000));
+  if(bjTimeOut) bjTimeOut.textContent=num(tCur,2)+' s';
+}
 function upd(){
   oD.textContent=num(d,0);
   oW.textContent=num(vw,1);
@@ -630,6 +976,7 @@ function upd(){
   var playing=running&&started;
   bPlay.textContent=(!started)?'开始':(playing?'暂停':(tCur>=TT()-1e-6?'重新播放':'继续'));
   if(playing) bPlay.classList.remove('on'); else bPlay.classList.add('on');
+  syncTimeBar();
 }
 
 /* ===== 差分提示 ===== */
@@ -757,6 +1104,13 @@ bReset.addEventListener('click',function(){
 kRef.addEventListener('change',function(){refresh();});
 kCir.addEventListener('change',function(){refresh();});
 kLoop.addEventListener('change',function(){refresh();});
+bjTimeRange.addEventListener('input',function(){
+  running=false;
+  var frac=clamp(parseFloat(bjTimeRange.value)/1000,0,1);
+  tCur=frac*timeSpan();
+  started=(tCur>0);
+  refresh();
+});
 
 /* ===== 主循环 ===== */
 function draw(){ var T=theme(); drawScene(T); drawVel(T); }
