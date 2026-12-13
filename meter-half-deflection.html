@@ -432,7 +432,7 @@ button:disabled{opacity:.42;cursor:not-allowed}
   </div>
   <div class='bj-timebar' id='bjTimeBar'>
     <span class='bj-tlbl'>调节进度</span>
-    <input id='bjTimeRange' type='range' min='0' max='1000' step='1' value='0' disabled>
+    <input id='bjTimeRange' type='range' min='0' max='1000' step='1' value='0'>
     <output id='bjTimeOut'>0.00 s</output>
   </div>
   <p class='note' id='hint'>减小变阻器的接入阻值，使指针指到满偏刻线。</p>
@@ -771,7 +771,7 @@ function refresh() {
   play.hidden = !half;
   play.textContent = running ? '暂停' : tCur >= duration ? '重新播放' : tCur > 0 ? '继续' : '播放调节';
   if (bjTimeRange) {
-    bjTimeRange.disabled = !half;
+    bjTimeRange.disabled = false;
     const pFrac = Math.max(0, Math.min(1, tCur / duration));
     bjTimeRange.value = String(Math.round(pFrac * 1000));
     bjTimeRange.style.setProperty('--pct', (pFrac * 100).toFixed(1) + '%');
@@ -862,7 +862,10 @@ assist.addEventListener('click', () => {
 });
 play.addEventListener('click', toggle);
 if (bjTimeRange) bjTimeRange.addEventListener('input', () => {
-  if (stage !== 'half') return;
+  if (stage !== 'half') {
+    slider.value = String(CORE.fullSetting(mode, Number(condition.value)));
+    record();
+  }
   stopAnimation();
   const fraction = Math.max(0, Math.min(1, Number(bjTimeRange.value) / 1000));
   tCur = fraction * duration;

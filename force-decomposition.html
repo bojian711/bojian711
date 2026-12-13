@@ -554,6 +554,21 @@ button:disabled{opacity:.42;cursor:not-allowed}
   });
 })();
 </script>
+<style id='bojian-fd-dark'>
+/* BOJIAN-FD-DARK */
+#cv{background:var(--bj-screen)!important}
+.card{background:var(--bj-face)!important;border-color:var(--bj-line)!important;color:var(--bj-ink)!important;box-shadow:none!important}
+.card h2, header h1{color:var(--bj-ink)!important}
+.mlabel{background:color-mix(in srgb, var(--bj-screen) 90%, transparent)!important;color:var(--bj-ink)!important}
+.mbadge{background:var(--bj-screen)!important}
+.hint{background:color-mix(in srgb, var(--bj-face) 92%, transparent)!important;border-color:var(--bj-line)!important;color:var(--bj-muted)!important}
+.legend,.canvas-box .legend{background:color-mix(in srgb, var(--bj-face) 92%, transparent)!important;border-color:var(--bj-line)!important;color:var(--bj-ink)!important}
+.readout .item,.readout > div{background:var(--bj-chassis)!important;border-color:var(--bj-line)!important;color:var(--bj-ink)!important}
+.step{background:var(--bj-chassis)!important;color:var(--bj-muted)!important}
+.step.now{background:var(--bj-p2)!important;color:#fff!important}
+.step.done{background:var(--bj-p3)!important;color:#fff!important}
+.modes button small{color:inherit!important;opacity:.75}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -912,7 +927,7 @@ button:disabled{opacity:.42;cursor:not-allowed}
   }
 
   function draw() {
-    ctx.clearRect(0, 0, W, H);
+    var _dk=(document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)); ctx.fillStyle=_dk?'#12151B':'#FFFFFF'; ctx.fillRect(0,0,W,H);
     hideAllLabels();
     const O = toPx({ x: 0, y: 0 });
     const now = performance.now();
@@ -920,10 +935,10 @@ button:disabled{opacity:.42;cursor:not-allowed}
 
     // 网格与坐标轴
     ctx.save();
-    ctx.strokeStyle = "#eef1f6"; ctx.lineWidth = 1;
+    ctx.strokeStyle=_dk?'rgba(255,255,255,0.06)':'#eef1f6'; ctx.lineWidth = 1;
     for (let x = origin.x % SCALE; x < W; x += SCALE) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = origin.y % SCALE; y < H; y += SCALE) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.2;
+    ctx.strokeStyle=_dk?'rgba(255,255,255,0.16)':'#cbd5e1'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(0, O.y); ctx.lineTo(W, O.y); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(O.x, 0); ctx.lineTo(O.x, H); ctx.stroke();
     ctx.restore();
