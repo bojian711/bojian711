@@ -472,6 +472,7 @@ window.__CORE={
   read:function(){return {T:TV,comp:COMPV,add:ADDV,cat:CATV,Q:S.Q,K:S.K,
     tShown:parseFloat(oT.textContent),compShown:parseFloat(oComp.textContent),addShown:parseFloat(oAdd.textContent)};}
 };
+CATV=kCat.checked;
 arm(); resize(); postHeight();
 if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){draw();postHeight();});
 requestAnimationFrame(step);
