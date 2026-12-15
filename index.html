@@ -8,7 +8,6 @@
     <style>
         :root {
             --bg: #f5f5f7;
-            --card: rgba(255, 255, 255, 0.94);
             --text: #1d1d1f;
             --subtle: #3f4247;
             --muted: #6b7078;
@@ -16,186 +15,92 @@
             --link: #0066cc;
             --chip: #f2f2f4;
             --chip-text: #52565c;
-            --shadow: 0 18px 50px rgba(0, 0, 0, 0.06);
-            --soft-shadow: 0 8px 26px rgba(0, 0, 0, 0.045);
-            --radius: 24px;
         }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
             margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
-            line-height: 1.58;
+            line-height: 1.5;
             color: var(--text);
-            background:
-                radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), transparent 34rem),
-                var(--bg);
+            background: var(--bg);
             -webkit-font-smoothing: antialiased;
         }
-        .container { max-width: 1080px; margin: 0 auto; padding: 34px 20px 42px; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 20px 20px 32px; }
 
-        .top-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-            color: var(--muted);
-            font-size: 14px;
-        }
-        .nav-name { font-weight: 650; color: var(--text); letter-spacing: -0.01em; }
-        .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
-        .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.12s ease; }
+        .intro { margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; }
+        .nav-name { font-weight: 650; color: var(--text); }
+        .nav-links { display: flex; gap: 14px; }
+        .nav-links a { color: var(--muted); text-decoration: none; }
         .nav-links a:hover { color: var(--link); }
+        h1 { margin: 12px 0 4px; font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 720; }
+        .identity { color: var(--subtle); font-size: 14px; margin: 0 0 2px; }
+        .about-line { color: var(--muted); font-size: 13.5px; margin: 4px 0 6px; }
+        .site-note { margin: 0 0 8px; color: var(--subtle); font-size: 13.5px; }
+        .links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pill-link { padding: 2px 10px; border: 1px solid #d7e6fb; background: #f7faff; color: var(--link);
+            font-size: 13px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+        .pill-link:hover { background: #edf5ff; border-color: #bfd8f7; }
 
-        .card {
-            background: var(--card);
-            border: 1px solid rgba(255, 255, 255, 0.74);
-            border-radius: var(--radius);
-            padding: 34px 36px;
-            margin-bottom: 20px;
-            box-shadow: var(--shadow);
-            backdrop-filter: blur(18px);
+        .subject-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+        .subject-nav a, .branch-chip {
+            display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
+            border-radius: 999px; background: var(--chip); color: var(--chip-text);
+            font-size: 13px; text-decoration: none;
         }
+        .subject-nav a:hover, .branch-chip:hover { background: #e8f1fd; color: var(--link); }
+        .count { font-size: 11.5px; color: var(--muted); }
+        .en-sub { font-size: 0.72em; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 7px; }
+        .en-block { display: block; margin-top: 2px; font-size: 0.9em; color: var(--muted); }
 
-        h1 { margin: 0 0 8px; font-size: 42px; line-height: 1.12; letter-spacing: -0.045em; font-weight: 760; }
-        h2 {
-            margin: 0 0 20px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--line);
-            font-size: 25px;
-            line-height: 1.25;
-            letter-spacing: -0.025em;
-            font-weight: 720;
-        }
+        .subject { margin-bottom: 16px; scroll-margin-top: 12px; }
+        .subject-head { margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1px solid #cfd3da;
+            font-size: 19px; font-weight: 720; letter-spacing: -0.02em; }
+        .subject-count { float: right; font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+        .branch-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
+        .branch-chip { font-size: 12px; padding: 1px 9px; }
+        .branch-head { margin: 10px 0 2px; padding: 0; font-size: 13.5px; font-weight: 650;
+            color: var(--subtle); scroll-margin-top: 12px; }
+        .branch-note { margin: 0 0 3px; color: #9aa0a8; font-size: 12px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .identity { color: var(--subtle); font-size: 16px; margin: 0 0 4px; }
-        .about-line { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
-        .site-note { margin: 0 0 18px; color: var(--subtle); font-size: 15px; }
+        .project-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #eceef2; }
+        .project-item { display: grid; grid-template-columns: 320px minmax(0, 1fr); align-items: baseline;
+            gap: 12px; padding: 4px 4px; border-bottom: 1px solid #eceef2; font-size: 13.5px; }
+        .project-item:hover { background: #eef4fc; }
+        .project-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .project-name a { color: var(--text); text-decoration: none; font-weight: 620; }
+        .project-name a:hover { color: var(--link); text-decoration: underline; }
+        .title-en { font-size: 11.5px; color: #8a8f98; margin-left: 7px; font-weight: 400; }
+        .project-desc { color: var(--muted); font-size: 12.8px; white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis; }
+        .empty { color: #9aa0a8; font-size: 13px; margin: 4px 0 0; }
 
-        .links { display: flex; flex-wrap: wrap; gap: 10px; }
-        .pill-link {
-            display: inline-flex;
-            align-items: center;
-            padding: 5px 13px;
-            border: 1px solid #d7e6fb;
-            background: rgba(247, 250, 255, 0.9);
-            color: var(--link);
-            font-size: 14.5px;
-            line-height: 1.5;
-            border-radius: 999px;
-            text-decoration: none;
-            transition: all 0.16s ease;
-            white-space: nowrap;
-        }
-        .pill-link:hover { background: #edf5ff; border-color: #bfd8f7; transform: translateY(-1px); }
-
-        /* 二级目录导航条 */
-        .cat-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: -4px 0 6px;
-        }
-        .cat-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 12px;
-            border-radius: 999px;
-            background: var(--chip);
-            color: var(--chip-text);
-            font-size: 13.5px;
-            text-decoration: none;
-            transition: all 0.15s ease;
-        }
-        .cat-chip:hover { background: #e8f1fd; color: var(--link); }
-        .cat-chip .count {
-            font-size: 11.5px;
-            color: var(--muted);
-            background: rgba(255, 255, 255, 0.85);
-            border-radius: 999px;
-            padding: 0 6px;
-            line-height: 1.5;
-        }
-
-        /* 二级分类小节 */
-        .cat-section { margin-bottom: 30px; scroll-margin-top: 24px; }
-        .cat-section:last-child { margin-bottom: 0; }
-        .cat-head {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            margin: 0 0 14px;
-            padding-bottom: 8px;
-            border-bottom: 1px dashed var(--line);
-        }
-        .cat-title { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; color: var(--subtle); }
-        .cat-num { font-size: 12.5px; color: var(--muted); }
-        .cat-empty { color: #9aa0a8; font-size: 14px; margin: 0; }
-
-        .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-        .project-card {
-            background: rgba(255, 255, 255, 0.72);
-            border: 1px solid #eceef2;
-            border-radius: 18px;
-            padding: 18px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.032);
-            min-height: 150px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
-        }
-        .project-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.06); }
-        .project-title { font-size: 17px; font-weight: 720; letter-spacing: -0.012em; margin-bottom: 6px; }
-        .project-title a { color: var(--text); text-decoration: none; transition: color 0.12s ease; }
-        .project-title a:hover { color: var(--link); }
-        .project-desc { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
-
-        /* 双语排版 */
-        .title-en { display: block; font-size: 12.8px; font-weight: 500; letter-spacing: 0; color: #8a8f98; margin-top: 2px; }
-        .desc-en { color: #9aa0a8; font-size: 12.6px; line-height: 1.5; margin-top: 5px; }
-        .en-sub { font-size: 0.68em; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 8px; }
-        .en-block { display: block; margin-top: 3px; font-size: 0.9em; color: var(--muted); }
-
-        .footer { text-align: center; color: #8a8f98; font-size: 13.5px; padding: 8px 0 24px; }
+        .footer { text-align: center; color: #8a8f98; font-size: 12.5px; padding: 6px 0 18px; }
         .footer a { color: var(--link); text-decoration: none; }
         .footer a:hover { text-decoration: underline; }
 
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .pill-link, .project-card, .cat-chip { transition: none; }
-        }
-        @media (max-width: 900px) {
-            .project-grid { grid-template-columns: 1fr 1fr; }
-            .project-card { min-height: auto; }
-        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         @media (max-width: 820px) {
-            .container { padding: 24px 14px 36px; }
+            .container { padding: 14px 12px 24px; }
             .top-nav { display: none; }
-            .card { padding: 26px 24px; border-radius: 20px; }
-        }
-        @media (max-width: 560px) {
-            h1 { font-size: 34px; }
-            h2 { font-size: 23px; }
-            .project-grid { grid-template-columns: 1fr; }
-            .pill-link { font-size: 14px; padding: 5px 11px; }
+            .project-item { grid-template-columns: 1fr; gap: 0; padding: 5px 4px; }
+            .project-desc { font-size: 12.5px; }
         }
     </style>
 </head>
 <body>
     <main class="container">
-        <nav class="top-nav">
-            <div class="nav-name">bojian711</div>
-            <div class="nav-links">
-                <a href="#concept-maps">概念图大全<span class="en-sub">Concept Maps</span></a>
-                <a href="#lecture-notes">物理讲义<span class="en-sub">Lecture Notes</span></a>
-                <a href="#projects">物理动态交互<span class="en-sub">Simulations</span></a>
-                <a href="#english">英语<span class="en-sub">English</span></a>
-            </div>
-        </nav>
-
-        <section class="card">
+        <div class="intro">
+            <nav class="top-nav">
+                <div class="nav-name">bojian711</div>
+                <div class="nav-links">
+                    <a href="#subject-physics">物理</a>
+                    <a href="#subject-maths">数学</a>
+                    <a href="#subject-english">英语</a>
+                </div>
+            </nav>
             <h1>bojian711</h1>
             <p class="identity">物理学教研<span class="en-sub">Physics Education</span></p>
             <p class="identity">📮 Wechat: secondanye</p>
@@ -205,462 +110,112 @@
                 <a class="pill-link" href="https://bojian.cc" target="_blank" rel="noopener">物理自学网站 · Physics Site</a>
                 <a class="pill-link" href="https://github.com/bojian711" target="_blank" rel="noopener">GitHub</a>
             </div>
+        </div>
+
+        <nav class="subject-nav">
+                <a href="#subject-physics">物理<span class="en-sub">Physics</span> <span class="count">54</span></a>
+                <a href="#subject-maths">数学<span class="en-sub">Mathematics</span> <span class="count">5</span></a>
+                <a href="#subject-english">英语<span class="en-sub">English</span> <span class="count">1</span></a>
+        </nav>
+
+        <section class="subject" id="subject-physics">
+            <h2 class="subject-head">物理<span class="en-sub">Physics</span><span class="subject-count">54 items</span></h2>
+            <div class="branch-nav"><a class="branch-chip" href="#branch-cat-lecture">物理讲义 <span class="count">1</span></a><a class="branch-chip" href="#branch-cat-concept">概念图大全 <span class="count">5</span></a><a class="branch-chip" href="#branch-cat-apparatus">实验器材 <span class="count">6</span></a><a class="branch-chip" href="#branch-cat-mechanics">力学模拟 <span class="count">27</span></a><a class="branch-chip" href="#branch-cat-EM">电磁学模拟 <span class="count">9</span></a><a class="branch-chip" href="#branch-cat-optics">光学模拟 <span class="count">5</span></a><a class="branch-chip" href="#branch-cat-thermal">热学模拟 <span class="count">0</span></a><a class="branch-chip" href="#branch-cat-modern">近代物理模拟 <span class="count">1</span></a></div>
+            <h3 class="branch-head" id="branch-cat-lecture">物理讲义<span class="en-sub">Lecture Notes</span><span class="subject-count">1 item</span></h3>
+            <p class="branch-note" title="高中物理讲义正文，从 Obsidian 库直接发布。当前放出第一章「数学基础」前六篇，保留篇目互链、公式与转曲矢量插图，持续更新。High-school physics lecture notes published directly from the Obsidian vault. The first six chapters of &quot;Mathematical Foundations&quot; are live, with cross-linked notes, typeset formulas and outlined vector figures. More coming.">高中物理讲义正文，从 Obsidian 库直接发布。当前放出第一章「数学基础」前六篇，保留篇目互链、公式与转曲矢量插图，持续更新。<span class="en-block">High-school physics lecture notes published directly from the Obsidian vault. The first six chapters of "Mathematical Foundations" are live, with cross-linked notes, typeset formulas and outlined vector figures. More coming.</span></p>
+            <ul class="project-list">
+                <li class="project-item"><span class="project-name"><a href="./physics-notes/index.html">高中物理 · 第一章 数学基础</a><span class="title-en">Ch.1 Mathematical Foundations</span></span><span class="project-desc" title="数学在物理中的作用、函数与不等式、三角函数、指数与对数、单调性与凹凸性、矢量。篇目之间可双向跳转，公式与插图按原稿呈现。  /  The role of mathematics in physics; functions and inequalities; trigonometry; exponentials and logarithms; monotonicity and concavity; vectors. Notes are cross-linked, with original formulas and figures.">数学在物理中的作用、函数与不等式、三角函数、指数与对数、单调性与凹凸性、矢量。篇目之间可双向跳转，公式与插图按原稿呈现。</span></li>
+            </ul>
+            <h3 class="branch-head" id="branch-cat-concept">概念图大全<span class="en-sub">Concept Maps</span><span class="subject-count">5 items</span></h3>
+            <p class="branch-note" title="以诺瓦克概念图串联中学物理五大模块知识网络，厘清“概念—连接词—交叉连接”因果结构，并克制延伸一层大学普通物理视角；共 5 项，持续更新中。Interactive Novak concept maps linking high-school physics propositions and cross-links across five core modules, with a concise one-layer extension into university general physics (5 maps, continuously updated).">以诺瓦克概念图串联中学物理五大模块知识网络，厘清“概念—连接词—交叉连接”因果结构，并克制延伸一层大学普通物理视角；共 5 项，持续更新中。<span class="en-block">Interactive Novak concept maps linking high-school physics propositions and cross-links across five core modules, with a concise one-layer extension into university general physics (5 maps, continuously updated).</span></p>
+            <ul class="project-list">
+                <li class="project-item"><span class="project-name"><a href="./mechanics-concept-map.html">经典力学全景概念图</a><span class="title-en">Classical Mechanics Panoramic Concept Map</span></span><span class="project-desc" title="串联运动学与轨迹、牛顿动力学、功与机械能、冲量动量及质量引力场 28 个核心概念与 39 条有向命题；支持主线聚焦、交叉连接高亮、课堂挖空自测，并可一键切换纯高中与普物延伸层（力矩、角动量与引力势）  /  Connects 28 core concepts and 39 directed propositions across kinematics, Newtonian dynamics, work–energy, impulse–momentum and gravitation; includes storyline focus, cross-link highlighting, classroom cloze mode, and a one-click toggle for university-level extensions (torque, angular momentum and gravitational potential).">串联运动学与轨迹、牛顿动力学、功与机械能、冲量动量及质量引力场 28 个核心概念与 39 条有向命题；支持主线聚焦、交叉连接高亮、课堂挖空自测，并可一键切换纯高中与普物延伸层（力矩、角动量与引力势）</span></li>
+                <li class="project-item"><span class="project-name"><a href="./electromagnetism-concept-map.html">电磁学全景概念图</a><span class="title-en">Electromagnetism Panoramic Concept Map</span></span><span class="project-desc" title="串联静电场与保守功、电流与电路源、磁场与磁力、电磁感应双通路及麦克斯韦对称 29 个核心概念与 40 条有向命题；支持主线聚焦、交叉连接高亮、课堂挖空自测与普物延伸层（位移电流与电磁波）  /  Connects 29 core concepts and 40 directed propositions spanning electrostatics, electric currents, magnetism, electromagnetic induction and Maxwell symmetry; includes storyline focus, cross-link highlighting, classroom cloze mode, and university-level extensions (displacement current and electromagnetic waves).">串联静电场与保守功、电流与电路源、磁场与磁力、电磁感应双通路及麦克斯韦对称 29 个核心概念与 40 条有向命题；支持主线聚焦、交叉连接高亮、课堂挖空自测与普物延伸层（位移电流与电磁波）</span></li>
+                <li class="project-item"><span class="project-name"><a href="./thermodynamics-concept-map.html">热学全景概念图</a><span class="title-en">Thermodynamics Panoramic Concept Map</span></span><span class="project-desc" title="串联分子动理论、理想气体状态方程、热力学第一定律、物态变化与热力学第二定律 23 个核心概念与 31 条有向命题；支持主线聚焦、交叉连接高亮、课堂挖空，并可一键切换普物延伸层（麦克斯韦速率分布、卡诺效率与熵）  /  Links 23 core concepts and 31 directed propositions across kinetic theory, ideal-gas law, first &amp; second laws of thermodynamics and phase transitions; includes storyline focus, cross-links, classroom cloze mode, and university extensions (Maxwell speed distribution, Carnot efficiency and entropy).">串联分子动理论、理想气体状态方程、热力学第一定律、物态变化与热力学第二定律 23 个核心概念与 31 条有向命题；支持主线聚焦、交叉连接高亮、课堂挖空，并可一键切换普物延伸层（麦克斯韦速率分布、卡诺效率与熵）</span></li>
+                <li class="project-item"><span class="project-name"><a href="./optics-concept-map.html">光学全景概念图</a><span class="title-en">Optics Panoramic Concept Map</span></span><span class="project-desc" title="串联几何光学与成像、光的干涉与衍射、偏振与电磁波谱、色散及光子粒子性 22 个核心概念与 29 条有向命题；支持主线聚焦、交叉连接、课堂挖空与普物延伸层（费马原理、惠更斯—菲涅耳原理与马吕斯定律）  /  Connects 22 core concepts and 29 directed propositions spanning geometric optics, interference, diffraction, polarization, dispersion and photons; includes storyline focus, cross-links, classroom cloze mode, and university extensions (Fermat's principle, Huygens–Fresnel principle and Malus's law).">串联几何光学与成像、光的干涉与衍射、偏振与电磁波谱、色散及光子粒子性 22 个核心概念与 29 条有向命题；支持主线聚焦、交叉连接、课堂挖空与普物延伸层（费马原理、惠更斯—菲涅耳原理与马吕斯定律）</span></li>
+                <li class="project-item"><span class="project-name"><a href="./modern-physics-concept-map.html">近代物理全景概念图</a><span class="title-en">Modern Physics Panoramic Concept Map</span></span><span class="project-desc" title="串联能量量子化与光电效应、德布罗意物质波、玻尔原子能级与光谱、原子核衰变与质能方程 22 个核心概念与 27 条有向命题；支持主线聚焦、交叉连接、课堂挖空与普物延伸层（不确定关系、薛定谔方程与狭义相对论）  /  Maps 22 core concepts and 27 directed propositions across energy quantization, photoelectric effect, matter waves, Bohr atomic levels, radioactive decay and mass–energy equivalence; includes university extensions (uncertainty principle, Schrödinger equation and special relativity).">串联能量量子化与光电效应、德布罗意物质波、玻尔原子能级与光谱、原子核衰变与质能方程 22 个核心概念与 27 条有向命题；支持主线聚焦、交叉连接、课堂挖空与普物延伸层（不确定关系、薛定谔方程与狭义相对论）</span></li>
+            </ul>
+            <h3 class="branch-head" id="branch-cat-apparatus">实验器材<span class="en-sub">Laboratory Apparatus</span><span class="subject-count">6 items</span></h3>
+            <ul class="project-list">
+                <li class="project-item"><span class="project-name"><a href="./vernier-caliper.html">游标卡尺读数</a><span class="title-en">Vernier Caliper Reading</span></span><span class="project-desc" title="拖动游标，练习主尺与游标读数  /  Drag the vernier slider and practise reading the main scale and the vernier scale.">拖动游标，练习主尺与游标读数</span></li>
+                <li class="project-item"><span class="project-name"><a href="./micrometer-reading.html">螺旋测微器读数</a><span class="title-en">Micrometer Reading</span></span><span class="project-desc" title="旋转微分筒，练习螺旋测微器读数  /  Turn the thimble and practise taking a reading from a micrometer screw gauge.">旋转微分筒，练习螺旋测微器读数</span></li>
+                <li class="project-item"><span class="project-name"><a href="./optical-lever.html">光的反射放大：桌面微小形变</a><span class="title-en">Optical Lever: Micro-Deformation of a Tabletop</span></span><span class="project-desc" title="调桌面下沉量、支架脚距与镜到墙距离，看极小倾角被长光路拉长成墙上光斑的可见位移  /  Set the tabletop sag, the support spacing and the mirror-to-wall distance; see a tiny tilt stretched by a long light path into a visible shift of the laser spot.">调桌面下沉量、支架脚距与镜到墙距离，看极小倾角被长光路拉长成墙上光斑的可见位移</span></li>
+                <li class="project-item"><span class="project-name"><a href="./balance-weighing.html">托盘天平的使用</a><span class="title-en">Using a Beam Balance</span></span><span class="project-desc" title="待测物体质量随机给出，先调平衡螺母使空盘平衡，再放上物体、取放砝码、移动游码读数；另可切换左码右物、游码未归零调平两种反常操作  /  The mass of the object is set at random. Level the empty balance with the adjusting nuts, then place the object, add or remove weights and move the rider to read the result. Two faulty procedures are included: swapping the pans and levelling with the rider off zero.">待测物体质量随机给出，先调平衡螺母使空盘平衡，再放上物体、取放砝码、移动游码读数；另可切换左码右物、游码未归零调平两种反常操作</span></li>
+                <li class="project-item"><span class="project-name"><a href="./stopwatch-reading.html">机械秒表读数</a><span class="title-en">Mechanical Stopwatch Reading</span></span><span class="project-desc" title="按动按钮启停指针，练习机械秒表的读数  /  Start and stop the hands and practise reading a mechanical stopwatch.">按动按钮启停指针，练习机械秒表的读数</span></li>
+                <li class="project-item"><span class="project-name"><a href="./circuit-lab.html">电路实验台</a><span class="title-en">Circuit Lab: Wiring, Meters &amp; Graphs</span></span><span class="project-desc" title="在接线柱之间连线，自由组合电源、电表、电阻箱、二极管、电容器与电感器；自动生成标准电路图和 circuitikz 源码，画伏安特性曲线，横轴选时间还能看充放电的弛豫过程；一键规整把元件排整齐、导线不再交叉，曲线可保存后叠加对比  /  Connect terminals and build your own circuit from sources, meters, a resistance box, a diode, a capacitor and an inductor. The standard schematic and circuitikz source are generated automatically; plot I–U curves, pick time as the horizontal axis to watch charging and discharging, tidy the wiring with one click, and save curves to compare them on the same axes.">在接线柱之间连线，自由组合电源、电表、电阻箱、二极管、电容器与电感器；自动生成标准电路图和 circuitikz 源码，画伏安特性曲线，横轴选时间还能看充放电的弛豫过程；一键规整把元件排整齐、导线不再交叉，曲线可保存后叠加对比</span></li>
+            </ul>
+            <h3 class="branch-head" id="branch-cat-mechanics">力学模拟<span class="en-sub">Mechanics</span><span class="subject-count">27 items</span></h3>
+            <ul class="project-list">
+                <li class="project-item"><span class="project-name"><a href="./line-pursuit.html">同一直线上的相遇与追及</a><span class="title-en">Meeting and Pursuit on a Straight Line</span></span><span class="project-desc" title="调节初速度与加速度，可选减速到零后静止或反向加速，按钮切换地面参考系与以 1 号为参考系，观察追及、相遇与 v-t 图  /  Set initial velocities and accelerations; each object either stops at rest or reverses after slowing to zero; switch between the ground frame and the frame of No. 1; follow the pursuit, the meetings and the v–t graphs.">调节初速度与加速度，可选减速到零后静止或反向加速，按钮切换地面参考系与以 1 号为参考系，观察追及、相遇与 v-t 图</span></li>
+                <li class="project-item"><span class="project-name"><a href="./reference-frame-drop.html">飞机投球与参考系</a><span class="title-en">Dropping a Ball from a Plane: Reference Frames</span></span><span class="project-desc" title="水平飞行的飞机每隔 T 相对自身静止释放一小球，一键切换地面参考系与飞机参考系：单球轨迹随参考系改变，各球之间的相对运动不变  /  A plane in level flight releases a ball from rest relative to itself every T seconds. Switch between the ground frame and the plane frame with one click: a single ball’s trajectory depends on the frame, while the relative motion of the balls does not.">水平飞行的飞机每隔 T 相对自身静止释放一小球，一键切换地面参考系与飞机参考系：单球轨迹随参考系改变，各球之间的相对运动不变</span></li>
+                <li class="project-item"><span class="project-name"><a href="./oblique-projectile.html">斜抛运动</a><span class="title-en">Oblique Projectile Motion</span></span><span class="project-desc" title="调节抛出高度、初速度大小与方向角，观察轨迹、位移与速度的斜交分解三角形、射程与包络线  /  Set launch height, initial speed and direction angle; view the trajectory, the oblique decomposition triangles of displacement and velocity, the range and the envelope.">调节抛出高度、初速度大小与方向角，观察轨迹、位移与速度的斜交分解三角形、射程与包络线</span></li>
+                <li class="project-item"><span class="project-name"><a href="./block-on-plank.html">板块模型</a><span class="title-en">Block-on-Plank Model</span></span><span class="project-desc" title="木块—木板 v-t 图象，观察相对滑动与共速过程  /  v–t graphs for block and plank: watch relative sliding and how they reach a common speed.">木块—木板 v-t 图象，观察相对滑动与共速过程</span></li>
+                <li class="project-item"><span class="project-name"><a href="./ball-groove-motion.html">小球与光滑球槽</a><span class="title-en">Ball in a Smooth Spherical Groove</span></span><span class="project-desc" title="小球在光滑球槽内的运动演示  /  A demonstration of a ball moving inside a smooth spherical groove.">小球在光滑球槽内的运动演示</span></li>
+                <li class="project-item"><span class="project-name"><a href="./spring-oscillator.html">水平弹簧振子</a><span class="title-en">Horizontal Spring Oscillator</span></span><span class="project-desc" title="x-t、v-t、a-t 三图对比，观察简谐振动的相位关系  /  Compare the x–t, v–t and a–t graphs and read off the phase relations of simple harmonic motion.">x-t、v-t、a-t 三图对比，观察简谐振动的相位关系</span></li>
+                <li class="project-item"><span class="project-name"><a href="./two-mass-spring.html">弹簧双振子</a><span class="title-en">Two Masses Coupled by a Spring</span></span><span class="project-desc" title="弹簧连接的双振子 v-t 图像演示  /  v–t graphs for two oscillators coupled by a spring.">弹簧连接的双振子 v-t 图像演示</span></li>
+                <li class="project-item"><span class="project-name"><a href="./sand-pendulum.html">沙摆描绘振动图像</a><span class="title-en">Sand Pendulum Tracing the Oscillation Graph</span></span><span class="project-desc" title="沙摆运动，描出简谐振动图像  /  A sand pendulum traces out the graph of simple harmonic motion.">沙摆运动，描出简谐振动图像</span></li>
+                <li class="project-item"><span class="project-name"><a href="./wave-superposition.html">波的叠加演示</a><span class="title-en">Superposition of Waves</span></span><span class="project-desc" title="观察两列波叠加时的干涉加强与减弱  /  Watch constructive and destructive interference as two waves superpose.">观察两列波叠加时的干涉加强与减弱</span></li>
+                <li class="project-item"><span class="project-name"><a href="./conveyor-belt.html">传送带模型</a><span class="title-en">Conveyor Belt Model</span></span><span class="project-desc" title="调带速、初速、摩擦因数、带长与倾角，物块可选摆在带的最下方或最上方，看分段匀变速与 v-t 图；离开带端后按抛体运动落向地面，给出落地时间与水平位移  /  Set belt speed, initial speed, friction coefficient, belt length and inclination; place the block at the lower or the upper end; follow the piecewise acceleration and the v–t graph. Leaving the belt end, it falls as a projectile — the landing time and horizontal displacement are given.">调带速、初速、摩擦因数、带长与倾角，物块可选摆在带的最下方或最上方，看分段匀变速与 v-t 图；离开带端后按抛体运动落向地面，给出落地时间与水平位移</span></li>
+                <li class="project-item"><span class="project-name"><a href="./vertical-spring-oscillator.html">竖直弹簧振子</a><span class="title-en">Vertical Spring Oscillator</span></span><span class="project-desc" title="调质量、劲度系数与轴向恒力 F/mg，振球先静止在平衡位置，可选①给初速度或②拖球设定释放点后启动；标出平衡位置与最高/最低点，给出形变量 x、位移 y、振幅、周期，以及势能–位移图上的动能与势能分配  /  Set the mass, the spring constant and an axial constant force F/mg; the bob first rests at the equilibrium position, then either ① an initial velocity is given or ② the bob is dragged to set the release point. Equilibrium, highest and lowest positions are marked, together with deformation x, displacement y, amplitude and period, and the split of kinetic and potential energy on the energy–displacement graph.">调质量、劲度系数与轴向恒力 F/mg，振球先静止在平衡位置，可选①给初速度或②拖球设定释放点后启动；标出平衡位置与最高/最低点，给出形变量 x、位移 y、振幅、周期，以及势能–位移图上的动能与势能分配</span></li>
+                <li class="project-item"><span class="project-name"><a href="./clothesline-equilibrium.html">晾衣绳模型</a><span class="title-en">Clothesline Equilibrium</span></span><span class="project-desc" title="输入墙距、绳长、衣物质量与额外恒力的大小和方向，拖动两侧悬点；给出绳的位形与张力，并在结点处画出 T、mg、F 及合力的共点力系  /  Enter the wall distance, rope length, the mass of the laundry and the magnitude and direction of an extra force, then drag the two suspension points. The rope shape and tension are given, and T, mg, F with their resultant are drawn as a concurrent force system at the knot.">输入墙距、绳长、衣物质量与额外恒力的大小和方向，拖动两侧悬点；给出绳的位形与张力，并在结点处画出 T、mg、F 及合力的共点力系</span></li>
+                <li class="project-item"><span class="project-name"><a href="./boat-crossing.html">小船过河</a><span class="title-en">Boat Crossing a River</span></span><span class="project-desc" title="调河宽、水速与船速，在速度图中拖动 v合 端点改变船头方向；俯视图给出航迹与下游漂移，速度图给出速度圆与最短时间/最短位移方向，对比船速大于、等于、小于水速三种情形  /  Set river width, current speed and boat speed, and drag the tip of the resultant velocity to change the heading. The top view gives the path and the downstream drift; the velocity diagram gives the velocity circle together with the shortest-time and shortest-displacement directions. Compare boat speed greater than, equal to, and less than the current.">调河宽、水速与船速，在速度图中拖动 v合 端点改变船头方向；俯视图给出航迹与下游漂移，速度图给出速度圆与最短时间/最短位移方向，对比船速大于、等于、小于水速三种情形</span></li>
+                <li class="project-item"><span class="project-name"><a href="./force-decomposition.html">力的分解</a><span class="title-en">Decomposition of a Force</span></span><span class="project-desc" title="拖动设定合力的大小与方向，选择已知条件，用矢量圆作图法分步推出分力——交点个数就是解的个数  /  Drag to set the magnitude and direction of the resultant force, choose the given conditions, and derive the components step by step with the vector-circle construction — the number of intersection points is the number of solutions.">拖动设定合力的大小与方向，选择已知条件，用矢量圆作图法分步推出分力——交点个数就是解的个数</span></li>
+                <li class="project-item"><span class="project-name"><a href="./circular-track.html">光滑圆轨道上的小球</a><span class="title-en">Ball on a Smooth Circular Track</span></span><span class="project-desc" title="指定轨道半径、初速与上下端位置，可选单侧或双侧约束、重力场或等效力场；给出运动轨迹与 v-θ 图，对最大速率点、最小速率点与脱离点作逐步的详细计算，脱离后沿切线做抛体运动  /  Specify the radius, the initial speed and the lower and upper ends of the track; choose a single-sided or double-sided constraint and either a gravity field or an equivalent field. The trajectory and the v–θ graph are drawn, with step-by-step calculations for the maximum-speed point, the minimum-speed point and the detachment point; after detaching the ball follows projectile motion along the tangent.">指定轨道半径、初速与上下端位置，可选单侧或双侧约束、重力场或等效力场；给出运动轨迹与 v-θ 图，对最大速率点、最小速率点与脱离点作逐步的详细计算，脱离后沿切线做抛体运动</span></li>
+                <li class="project-item"><span class="project-name"><a href="./aileron-rudder-turn.html">飞机如何安全转弯</a><span class="title-en">How an Airplane Turns Safely</span></span><span class="project-desc" title="调节坡度角与速度，看副翼滚转、方向舵偏航与升力水平分量的配合  /  Adjust the bank angle and speed; see how aileron roll, rudder yaw and the horizontal component of lift work together.">调节坡度角与速度，看副翼滚转、方向舵偏航与升力水平分量的配合</span></li>
+                <li class="project-item"><span class="project-name"><a href="./locomotive-start.html">机车启动</a><span class="title-en">Locomotive Start-Up</span></span><span class="project-desc" title="对比恒定功率与恒定加速度两种启动模式的速度—时间图象  /  Compare the velocity–time graphs of constant-power and constant-acceleration start-up.">对比恒定功率与恒定加速度两种启动模式的速度—时间图象</span></li>
+                <li class="project-item"><span class="project-name"><a href="./raindrop-fall.html">雨滴竖直下落</a><span class="title-en">A Falling Raindrop with Air Resistance</span></span><span class="project-desc" title="空气阻力不可忽略时，看雨滴速度如何趋向收尾速度  /  With air resistance included, watch the raindrop's velocity approach its terminal value.">空气阻力不可忽略时，看雨滴速度如何趋向收尾速度</span></li>
+                <li class="project-item"><span class="project-name"><a href="./man-boat-model.html">人船模型</a><span class="title-en">Man–Boat Model</span></span><span class="project-desc" title="人在船上走动，系统质心不动，人与船反向移动  /  As the man walks on the boat, the centre of mass stays put while the two move in opposite directions.">人在船上走动，系统质心不动，人与船反向移动</span></li>
+                <li class="project-item"><span class="project-name"><a href="./fluid-impact.html">流体的连续作用</a><span class="title-en">Continuous Action of a Fluid</span></span><span class="project-desc" title="调节流量与流速，比较连续流体与颗粒流对挡板的冲击力  /  Adjust the flow rate and speed; compare the impact force of a continuous fluid and a stream of granules on a plate.">调节流量与流速，比较连续流体与颗粒流对挡板的冲击力</span></li>
+                <li class="project-item"><span class="project-name"><a href="./force-analysis.html">受力分析通用流程</a><span class="title-en">A General Procedure for Force Analysis</span></span><span class="project-desc" title="按场力、弹力、摩擦力三个层次逐步添力，走一遍完整的受力分析  /  Add forces layer by layer — field forces, normal forces, friction — and walk through a complete force analysis.">按场力、弹力、摩擦力三个层次逐步添力，走一遍完整的受力分析</span></li>
+                <li class="project-item"><span class="project-name"><a href="./self-locking.html">自锁现象</a><span class="title-en">Self-Locking</span></span><span class="project-desc" title="调节倾角与摩擦因数，看全反力何时落入摩擦角内、物体自锁  /  Adjust the incline angle and friction coefficient; see when the total reaction falls inside the friction angle and the object locks.">调节倾角与摩擦因数，看全反力何时落入摩擦角内、物体自锁</span></li>
+                <li class="project-item"><span class="project-name"><a href="./damped-oscillation.html">阻尼振动</a><span class="title-en">Damped Oscillation</span></span><span class="project-desc" title="调节阻尼大小，看位移—时间图象的包络如何衰减  /  Adjust the damping and watch the envelope of the displacement–time graph decay.">调节阻尼大小，看位移—时间图象的包络如何衰减</span></li>
+                <li class="project-item"><span class="project-name"><a href="./binary-star-system.html">双星系统</a><span class="title-en">Binary Star System</span></span><span class="project-desc" title="调节两星质量比，看双星绕共同质心的圆周运动  /  Adjust the mass ratio and watch the two stars circle their common centre of mass.">调节两星质量比，看双星绕共同质心的圆周运动</span></li>
+                <li class="project-item"><span class="project-name"><a href="./geostationary-satellite.html">静止卫星</a><span class="title-en">Geostationary Satellite</span></span><span class="project-desc" title="从太空俯瞰，看静止卫星如何与地面保持相对静止  /  Viewed from space, a geostationary satellite keeps pace with the ground directly below.">从太空俯瞰，看静止卫星如何与地面保持相对静止</span></li>
+                <li class="project-item"><span class="project-name"><a href="./orbit-plane-intersection.html?v=horizon-1">赤道面、轨道面与交点线</a><span class="title-en">Equatorial Plane, Orbital Plane &amp; Line of Nodes</span></span><span class="project-desc" title="三维视角观察观测站正上方射线、赤道面、倾斜卫星轨道面与两平面交线（交点线），调节倾角与地球自转，看射线何时沿交点线  /  View in 3D the station's zenith ray, the equatorial plane, an inclined satellite orbital plane and their line of intersection (line of nodes); adjust inclination and Earth's rotation to see when the ray aligns with the line of nodes.">三维视角观察观测站正上方射线、赤道面、倾斜卫星轨道面与两平面交线（交点线），调节倾角与地球自转，看射线何时沿交点线</span></li>
+                <li class="project-item"><span class="project-name"><a href="./lagrange-points.html">拉格朗日点</a><span class="title-en">Lagrange Points</span></span><span class="project-desc" title="在转动参考系里观察五个拉格朗日点的位置与稳定性  /  View the five Lagrange points and their stability in a rotating frame.">在转动参考系里观察五个拉格朗日点的位置与稳定性</span></li>
+            </ul>
+            <h3 class="branch-head" id="branch-cat-EM">电磁学模拟<span class="en-sub">Electromagnetism</span><span class="subject-count">9 items</span></h3>
+            <ul class="project-list">
+                <li class="project-item"><span class="project-name"><a href="./electric-field-superposition.html">电场强度的叠加</a><span class="title-en">Superposition of Electric Field</span></span><span class="project-desc" title="两个场源电荷对称置于 x 轴两侧，任取场点 P，按平行四边形定则分步合成 E₁、E₂；可拉网点出矢量场、画电场线、画等势面  /  Two source charges sit symmetrically on either side of the x-axis. Pick any field point P and combine E₁ and E₂ step by step by the parallelogram rule; plot the vector field, draw field lines and equipotential surfaces.">两个场源电荷对称置于 x 轴两侧，任取场点 P，按平行四边形定则分步合成 E₁、E₂；可拉网点出矢量场、画电场线、画等势面</span></li>
+                <li class="project-item"><span class="project-name"><a href="./charged-particle-bfield.html">带电粒子在有界磁场中的圆周运动</a><span class="title-en">Charged Particle in a Bounded Magnetic Field</span></span><span class="project-desc" title="调节磁场与粒子参数，观察圆周运动的半径、周期与出射方向  /  Adjust the magnetic field and the particle parameters; observe the radius, the period and the exit direction of the circular motion.">调节磁场与粒子参数，观察圆周运动的半径、周期与出射方向</span></li>
+                <li class="project-item"><span class="project-name"><a href="./potential-to-field.html">由三点电势求匀强电场</a><span class="title-en">Finding a Uniform Field from Three Potentials</span></span><span class="project-desc" title="在匀强场区任取三点，按电势差与距离求两个分场，再作垂线交点定出总场矢量，最后用圆内接四边形算出场强大小  /  Take any three points in a uniform field region, obtain two component fields from the potential differences and distances, locate the total field vector at the intersection of perpendiculars, and finally read off the field strength from a cyclic quadrilateral.">在匀强场区任取三点，按电势差与距离求两个分场，再作垂线交点定出总场矢量，最后用圆内接四边形算出场强大小</span></li>
+                <li class="project-item"><span class="project-name"><a href="./electrostatic-equilibrium.html">静电平衡的实现过程</a><span class="title-en">Reaching Electrostatic Equilibrium</span></span><span class="project-desc" title="看导体放入电场后电荷重新分布、达到静电平衡的过程  /  Watch charges redistribute until a conductor placed in an electric field reaches electrostatic equilibrium.">看导体放入电场后电荷重新分布、达到静电平衡的过程</span></li>
+                <li class="project-item"><span class="project-name"><a href="./steady-electric-field.html">恒定电场的建立</a><span class="title-en">Establishing a Steady Electric Field</span></span><span class="project-desc" title="看电路接通后电荷如何沿导线分布、建立恒定电场  /  See how charges distribute along the wire and set up a steady field once the circuit is closed.">看电路接通后电荷如何沿导线分布、建立恒定电场</span></li>
+                <li class="project-item"><span class="project-name"><a href="./half-deflection.html">电流半偏法</a><span class="title-en">Half-Deflection Method</span></span><span class="project-desc" title="半偏之后电流怎么分？动手操作半偏法测电表内阻  /  How does the current split after half-deflection? Measure a meter's internal resistance hands-on.">半偏之后电流怎么分？动手操作半偏法测电表内阻</span></li>
+                <li class="project-item"><span class="project-name"><a href="./cyclotron.html">回旋加速器</a><span class="title-en">Cyclotron</span></span><span class="project-desc" title="调节磁场与交变电压，看粒子在 D 形盒中一圈圈加速  /  Adjust the magnetic field and alternating voltage; watch the particle gain energy turn by turn in the dees.">调节磁场与交变电压，看粒子在 D 形盒中一圈圈加速</span></li>
+                <li class="project-item"><span class="project-name"><a href="./mass-spectrometer.html">质谱仪</a><span class="title-en">Mass Spectrometer</span></span><span class="project-desc" title="调节加速电压与磁场，看不同比荷的粒子在磁场中分开  /  Adjust the accelerating voltage and magnetic field; see particles of different charge-to-mass ratios separate.">调节加速电压与磁场，看不同比荷的粒子在磁场中分开</span></li>
+                <li class="project-item"><span class="project-name"><a href="./solenoid-magnetic-field.html">通电螺线管的磁场（3D 视角）</a><span class="title-en">Magnetic Field of a Solenoid (3D)</span></span><span class="project-desc" title="拖动画面改变视角，调电流方向、线圈绕向与电流大小；磁感线由圆环电流的毕奥–萨伐尔场叠加后沿场方向积分得到，两端标出等效磁极  /  Drag to rotate the view; change the current direction, the winding handedness and the current. Field lines are traced through the superposed Biot–Savart field of circular loops, with the equivalent poles marked at both ends.">拖动画面改变视角，调电流方向、线圈绕向与电流大小；磁感线由圆环电流的毕奥–萨伐尔场叠加后沿场方向积分得到，两端标出等效磁极</span></li>
+            </ul>
+            <h3 class="branch-head" id="branch-cat-optics">光学模拟<span class="en-sub">Optics</span><span class="subject-count">5 items</span></h3>
+            <ul class="project-list">
+                <li class="project-item"><span class="project-name"><a href="./light-refraction.html">光的折射与全反射</a><span class="title-en">Refraction and Total Internal Reflection</span></span><span class="project-desc" title="改变入射角，观察折射与全反射  /  Change the angle of incidence and watch refraction and total internal reflection.">改变入射角，观察折射与全反射</span></li>
+                <li class="project-item"><span class="project-name"><a href="./double-slit.html">杨氏双缝干涉</a><span class="title-en">Young's Double-Slit Interference</span></span><span class="project-desc" title="立体视角调节缝间距、缝屏距离与光的频率，观察屏上条纹疏密与颜色  /  In a three-dimensional view, adjust the slit separation, the slit-to-screen distance and the light frequency, and look at the fringe spacing and colour on the screen.">立体视角调节缝间距、缝屏距离与光的频率，观察屏上条纹疏密与颜色</span></li>
+                <li class="project-item"><span class="project-name"><a href="./single-slit-diffraction.html">单缝与圆孔衍射</a><span class="title-en">Single-Slit and Circular-Aperture Diffraction</span></span><span class="project-desc" title="立体视角观察单缝与圆孔衍射的图样变化  /  A three-dimensional view of how the diffraction patterns of a single slit and a circular aperture change.">立体视角观察单缝与圆孔衍射的图样变化</span></li>
+                <li class="project-item"><span class="project-name"><a href="./thin-lens-imaging.html">薄透镜成像</a><span class="title-en">Thin-Lens Imaging</span></span><span class="project-desc" title="拖动物体位置，光路图与立体视角同步变化  /  Drag the object; the ray diagram and the 3D view update together.">拖动物体位置，光路图与立体视角同步变化</span></li>
+                <li class="project-item"><span class="project-name"><a href="./grating-diffraction.html">光栅衍射</a><span class="title-en">Grating Diffraction</span></span><span class="project-desc" title="调节缝宽、缝数与光的频率，看主极强、缺级与色散  /  Adjust slit width, slit count and frequency; see principal maxima, missing orders and dispersion.">调节缝宽、缝数与光的频率，看主极强、缺级与色散</span></li>
+            </ul>
+            <h3 class="branch-head" id="branch-cat-thermal">热学模拟<span class="en-sub">Thermal Physics</span><span class="subject-count">0 items</span></h3>
+            <p class="empty">暂无演示，持续更新中。<span class="en-sub">No demos yet - more coming.</span></p>
+            <h3 class="branch-head" id="branch-cat-modern">近代物理模拟<span class="en-sub">Modern Physics</span><span class="subject-count">1 item</span></h3>
+            <ul class="project-list">
+                <li class="project-item"><span class="project-name"><a href="./rutherford-scattering.html">卢瑟福 α 粒子散射</a><span class="title-en">Rutherford Scattering</span></span><span class="project-desc" title="调节瞄准距离，看 α 粒子被原子核库仑力偏转的轨迹  /  Adjust the impact parameter and watch α particles deflected by the nucleus.">调节瞄准距离，看 α 粒子被原子核库仑力偏转的轨迹</span></li>
+            </ul>
         </section>
-
-        <section class="card" id="lecture-notes">
-            <h2>剥茧物理讲义<span class="en-sub">Bojian Physics Lecture Notes</span></h2>
-            <p class="about-line" style="margin: -8px 0 18px;">高中物理讲义正文，从 Obsidian 库直接发布。当前放出第一章「数学基础」前六篇，保留篇目互链、公式与转曲矢量插图，持续更新。<span class="en-block">High-school physics lecture notes published directly from the Obsidian vault. The first six chapters of "Mathematical Foundations" are live, with cross-linked notes, typeset formulas and outlined vector figures. More coming.</span></p>
-            <div class="project-grid">
-                <div class="project-card">
-                    <div>
-                        <div class="project-title"><a href="./physics-notes/index.html">高中物理 · 第一章 数学基础</a><span class="title-en">Ch.1 Mathematical Foundations</span></div>
-                        <div class="project-desc">数学在物理中的作用、函数与不等式、三角函数、指数与对数、单调性与凹凸性、矢量。篇目之间可双向跳转，公式与插图按原稿呈现。</div><div class="desc-en">The role of mathematics in physics; functions and inequalities; trigonometry; exponentials and logarithms; monotonicity and concavity; vectors. Notes are cross-linked, with original formulas and figures.</div>
-                    </div>
-                </div>
-            </div>
+        <section class="subject" id="subject-maths">
+            <h2 class="subject-head">数学<span class="en-sub">Mathematics</span><span class="subject-count">5 items</span></h2>
+            <ul class="project-list">
+                <li class="project-item"><span class="project-name"><a href="./sine-graph.html">正弦型函数</a><span class="title-en">Sinusoidal Functions</span></span><span class="project-desc" title="调节参数，观察正弦型函数图像变化  /  Adjust A, ω and φ, and watch how the graph of a sinusoidal function changes.">调节参数，观察正弦型函数图像变化</span></li>
+                <li class="project-item"><span class="project-name"><a href="./vector-addition.html">平面矢量的加法</a><span class="title-en">Addition of Plane Vectors</span></span><span class="project-desc" title="拖出任意多个矢量，按平行四边形或三角形法则分步求和  /  Pull out any number of vectors and add them step by step by the parallelogram or triangle rule.">拖出任意多个矢量，按平行四边形或三角形法则分步求和</span></li>
+                <li class="project-item"><span class="project-name"><a href="./vector-scaling.html">平面矢量的倍乘</a><span class="title-en">Scalar Multiplication of Vectors</span></span><span class="project-desc" title="在网格上拖出矢量，输入系数观察倍乘结果  /  Draw a vector on the grid, enter a scalar, and look at the scaled vector.">在网格上拖出矢量，输入系数观察倍乘结果</span></li>
+                <li class="project-item"><span class="project-name"><a href="./space-curve-frenet.html">空间曲线的曲率与挠率</a><span class="title-en">Curvature and Torsion of a Space Curve</span></span><span class="project-desc" title="拖动改变曲线，让一点沿曲线走动，观察切向量、主法向量、副法向量与密切圆的实时变化  /  Reshape the curve, walk a point along it, and watch the tangent, principal normal, binormal and osculating circle update in real time.">拖动改变曲线，让一点沿曲线走动，观察切向量、主法向量、副法向量与密切圆的实时变化</span></li>
+                <li class="project-item"><span class="project-name"><a href="./polar-coordinates.html">极坐标系</a><span class="title-en">Polar Coordinates</span></span><span class="project-desc" title="在平面上点取一点读出它的极坐标，或输入 ρ 与 θ 定位该点；ρ 取负值时画出关于极点对称的辅助作图  /  Click a point to read its polar coordinates, or enter ρ and θ to place it; a negative ρ also draws the point mirrored through the pole.">在平面上点取一点读出它的极坐标，或输入 ρ 与 θ 定位该点；ρ 取负值时画出关于极点对称的辅助作图</span></li>
+            </ul>
         </section>
-
-        <section class="card" id="concept-maps">
-            <h2>概念图大全<span class="en-sub">Interactive Concept Maps</span></h2>
-            <p class="about-line" style="margin: -8px 0 18px;">以诺瓦克概念图串联中学物理五大模块知识网络，厘清“概念—连接词—交叉连接”因果结构，并克制延伸一层大学普通物理视角；共 5 项，持续更新中。<span class="en-block">Interactive Novak concept maps linking high-school physics propositions and cross-links across five core modules, with a concise one-layer extension into university general physics (5 maps, continuously updated).</span></p>
-            <div class="project-grid">
-                <div class="project-card">
-                    <div>
-                        <div class="project-title"><a href="./mechanics-concept-map.html">经典力学全景概念图</a><span class="title-en">Classical Mechanics Panoramic Concept Map</span></div>
-                        <div class="project-desc">串联运动学与轨迹、牛顿动力学、功与机械能、冲量动量及质量引力场 28 个核心概念与 39 条有向命题；支持主线聚焦、交叉连接高亮、课堂挖空自测，并可一键切换纯高中与普物延伸层（力矩、角动量与引力势）</div><div class="desc-en">Connects 28 core concepts and 39 directed propositions across kinematics, Newtonian dynamics, work–energy, impulse–momentum and gravitation; includes storyline focus, cross-link highlighting, classroom cloze mode, and a one-click toggle for university-level extensions (torque, angular momentum and gravitational potential).</div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div>
-                        <div class="project-title"><a href="./electromagnetism-concept-map.html">电磁学全景概念图</a><span class="title-en">Electromagnetism Panoramic Concept Map</span></div>
-                        <div class="project-desc">串联静电场与保守功、电流与电路源、磁场与磁力、电磁感应双通路及麦克斯韦对称 29 个核心概念与 40 条有向命题；支持主线聚焦、交叉连接高亮、课堂挖空自测与普物延伸层（位移电流与电磁波）</div><div class="desc-en">Connects 29 core concepts and 40 directed propositions spanning electrostatics, electric currents, magnetism, electromagnetic induction and Maxwell symmetry; includes storyline focus, cross-link highlighting, classroom cloze mode, and university-level extensions (displacement current and electromagnetic waves).</div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div>
-                        <div class="project-title"><a href="./thermodynamics-concept-map.html">热学全景概念图</a><span class="title-en">Thermodynamics Panoramic Concept Map</span></div>
-                        <div class="project-desc">串联分子动理论、理想气体状态方程、热力学第一定律、物态变化与热力学第二定律 23 个核心概念与 31 条有向命题；支持主线聚焦、交叉连接高亮、课堂挖空，并可一键切换普物延伸层（麦克斯韦速率分布、卡诺效率与熵）</div><div class="desc-en">Links 23 core concepts and 31 directed propositions across kinetic theory, ideal-gas law, first &amp; second laws of thermodynamics and phase transitions; includes storyline focus, cross-links, classroom cloze mode, and university extensions (Maxwell speed distribution, Carnot efficiency and entropy).</div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div>
-                        <div class="project-title"><a href="./optics-concept-map.html">光学全景概念图</a><span class="title-en">Optics Panoramic Concept Map</span></div>
-                        <div class="project-desc">串联几何光学与成像、光的干涉与衍射、偏振与电磁波谱、色散及光子粒子性 22 个核心概念与 29 条有向命题；支持主线聚焦、交叉连接、课堂挖空与普物延伸层（费马原理、惠更斯—菲涅耳原理与马吕斯定律）</div><div class="desc-en">Connects 22 core concepts and 29 directed propositions spanning geometric optics, interference, diffraction, polarization, dispersion and photons; includes storyline focus, cross-links, classroom cloze mode, and university extensions (Fermat's principle, Huygens–Fresnel principle and Malus's law).</div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div>
-                        <div class="project-title"><a href="./modern-physics-concept-map.html">近代物理全景概念图</a><span class="title-en">Modern Physics Panoramic Concept Map</span></div>
-                        <div class="project-desc">串联能量量子化与光电效应、德布罗意物质波、玻尔原子能级与光谱、原子核衰变与质能方程 22 个核心概念与 27 条有向命题；支持主线聚焦、交叉连接、课堂挖空与普物延伸层（不确定关系、薛定谔方程与狭义相对论）</div><div class="desc-en">Maps 22 core concepts and 27 directed propositions across energy quantization, photoelectric effect, matter waves, Bohr atomic levels, radioactive decay and mass–energy equivalence; includes university extensions (uncertainty principle, Schrödinger equation and special relativity).</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="card" id="projects">
-            <h2>物理动态交互<span class="en-sub">Interactive Physics Simulations</span></h2>
-
-            <div class="cat-nav">
-                <a class="cat-chip" href="#cat-apparatus">实验器材<span class="en-sub">Apparatus</span> <span class="count">6</span></a>
-                <a class="cat-chip" href="#cat-math">数学知识<span class="en-sub">Maths</span> <span class="count">3</span></a>
-                <a class="cat-chip" href="#cat-mechanics">力学模拟<span class="en-sub">Mechanics</span> <span class="count">27</span></a>
-                <a class="cat-chip" href="#cat-EM">电磁学模拟<span class="en-sub">E&M</span> <span class="count">9</span></a>
-                <a class="cat-chip" href="#cat-optics">光学模拟<span class="en-sub">Optics</span> <span class="count">5</span></a>
-                <a class="cat-chip" href="#cat-thermal">热学模拟<span class="en-sub">Thermal</span> <span class="count">0</span></a>
-                <a class="cat-chip" href="#cat-modern">近代物理模拟<span class="en-sub">Modern</span> <span class="count">1</span></a>
-            </div>
-
-            <div class="cat-section" id="cat-apparatus">
-                <div class="cat-head">
-                    <span class="cat-title">实验器材<span class="en-sub">Laboratory Apparatus</span></span>
-                    <span class="cat-num">共 6 项 · 6 items</span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./vernier-caliper.html">游标卡尺读数</a><span class="title-en">Vernier Caliper Reading</span></div>
-                            <div class="project-desc">拖动游标，练习主尺与游标读数</div><div class="desc-en">Drag the vernier slider and practise reading the main scale and the vernier scale.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./micrometer-reading.html">螺旋测微器读数</a><span class="title-en">Micrometer Reading</span></div>
-                            <div class="project-desc">旋转微分筒，练习螺旋测微器读数</div><div class="desc-en">Turn the thimble and practise taking a reading from a micrometer screw gauge.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./optical-lever.html">光的反射放大：桌面微小形变</a><span class="title-en">Optical Lever: Micro-Deformation of a Tabletop</span></div>
-                            <div class="project-desc">调桌面下沉量、支架脚距与镜到墙距离，看极小倾角被长光路拉长成墙上光斑的可见位移</div><div class="desc-en">Set the tabletop sag, the support spacing and the mirror-to-wall distance; see a tiny tilt stretched by a long light path into a visible shift of the laser spot.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./balance-weighing.html">托盘天平的使用</a><span class="title-en">Using a Beam Balance</span></div>
-                            <div class="project-desc">待测物体质量随机给出，先调平衡螺母使空盘平衡，再放上物体、取放砝码、移动游码读数；另可切换左码右物、游码未归零调平两种反常操作</div><div class="desc-en">The mass of the object is set at random. Level the empty balance with the adjusting nuts, then place the object, add or remove weights and move the rider to read the result. Two faulty procedures are included: swapping the pans and levelling with the rider off zero.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./stopwatch-reading.html">机械秒表读数</a><span class="title-en">Mechanical Stopwatch Reading</span></div>
-                            <div class="project-desc">按动按钮启停指针，练习机械秒表的读数</div><div class="desc-en">Start and stop the hands and practise reading a mechanical stopwatch.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./circuit-lab.html">电路实验台</a><span class="title-en">Circuit Lab: Wiring, Meters &amp; Graphs</span></div>
-                            <div class="project-desc">在接线柱之间连线，自由组合电源、电表、电阻箱、二极管、电容器与电感器；自动生成标准电路图和 circuitikz 源码，画伏安特性曲线，横轴选时间还能看充放电的弛豫过程；一键规整把元件排整齐、导线不再交叉，曲线可保存后叠加对比</div><div class="desc-en">Connect terminals and build your own circuit from sources, meters, a resistance box, a diode, a capacitor and an inductor. The standard schematic and circuitikz source are generated automatically; plot I–U curves, pick time as the horizontal axis to watch charging and discharging, tidy the wiring with one click, and save curves to compare them on the same axes.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cat-section" id="cat-math">
-                <div class="cat-head">
-                    <span class="cat-title">数学知识<span class="en-sub">Mathematical Tools</span></span>
-                    <span class="cat-num">共 5 项 · 5 items</span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./sine-graph.html">正弦型函数</a><span class="title-en">Sinusoidal Functions</span></div>
-                            <div class="project-desc">调节参数，观察正弦型函数图像变化</div><div class="desc-en">Adjust A, ω and φ, and watch how the graph of a sinusoidal function changes.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./vector-addition.html">平面矢量的加法</a><span class="title-en">Addition of Plane Vectors</span></div>
-                            <div class="project-desc">拖出任意多个矢量，按平行四边形或三角形法则分步求和</div><div class="desc-en">Pull out any number of vectors and add them step by step by the parallelogram or triangle rule.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./vector-scaling.html">平面矢量的倍乘</a><span class="title-en">Scalar Multiplication of Vectors</span></div>
-                            <div class="project-desc">在网格上拖出矢量，输入系数观察倍乘结果</div><div class="desc-en">Draw a vector on the grid, enter a scalar, and look at the scaled vector.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./space-curve-frenet.html">空间曲线的曲率与挠率</a><span class="title-en">Curvature and Torsion of a Space Curve</span></div>
-                            <div class="project-desc">拖动改变曲线，让一点沿曲线走动，观察切向量、主法向量、副法向量与密切圆的实时变化</div><div class="desc-en">Reshape the curve, walk a point along it, and watch the tangent, principal normal, binormal and osculating circle update in real time.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./polar-coordinates.html">极坐标系</a><span class="title-en">Polar Coordinates</span></div>
-                            <div class="project-desc">在平面上点取一点读出它的极坐标，或输入 ρ 与 θ 定位该点；ρ 取负值时画出关于极点对称的辅助作图</div><div class="desc-en">Click a point to read its polar coordinates, or enter ρ and θ to place it; a negative ρ also draws the point mirrored through the pole.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cat-section" id="cat-mechanics">
-                <div class="cat-head">
-                    <span class="cat-title">力学模拟<span class="en-sub">Mechanics Simulations</span></span>
-                    <span class="cat-num">共 27 项 · 27 items</span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./line-pursuit.html">同一直线上的相遇与追及</a><span class="title-en">Meeting and Pursuit on a Straight Line</span></div>
-                            <div class="project-desc">调节初速度与加速度，可选减速到零后静止或反向加速，按钮切换地面参考系与以 1 号为参考系，观察追及、相遇与 v-t 图</div><div class="desc-en">Set initial velocities and accelerations; each object either stops at rest or reverses after slowing to zero; switch between the ground frame and the frame of No. 1; follow the pursuit, the meetings and the v–t graphs.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./reference-frame-drop.html">飞机投球与参考系</a><span class="title-en">Dropping a Ball from a Plane: Reference Frames</span></div>
-                            <div class="project-desc">水平飞行的飞机每隔 T 相对自身静止释放一小球，一键切换地面参考系与飞机参考系：单球轨迹随参考系改变，各球之间的相对运动不变</div><div class="desc-en">A plane in level flight releases a ball from rest relative to itself every T seconds. Switch between the ground frame and the plane frame with one click: a single ball’s trajectory depends on the frame, while the relative motion of the balls does not.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./oblique-projectile.html">斜抛运动</a><span class="title-en">Oblique Projectile Motion</span></div>
-                            <div class="project-desc">调节抛出高度、初速度大小与方向角，观察轨迹、位移与速度的斜交分解三角形、射程与包络线</div><div class="desc-en">Set launch height, initial speed and direction angle; view the trajectory, the oblique decomposition triangles of displacement and velocity, the range and the envelope.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./block-on-plank.html">板块模型</a><span class="title-en">Block-on-Plank Model</span></div>
-                            <div class="project-desc">木块—木板 v-t 图象，观察相对滑动与共速过程</div><div class="desc-en">v–t graphs for block and plank: watch relative sliding and how they reach a common speed.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./ball-groove-motion.html">小球与光滑球槽</a><span class="title-en">Ball in a Smooth Spherical Groove</span></div>
-                            <div class="project-desc">小球在光滑球槽内的运动演示</div><div class="desc-en">A demonstration of a ball moving inside a smooth spherical groove.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./spring-oscillator.html">水平弹簧振子</a><span class="title-en">Horizontal Spring Oscillator</span></div>
-                            <div class="project-desc">x-t、v-t、a-t 三图对比，观察简谐振动的相位关系</div><div class="desc-en">Compare the x–t, v–t and a–t graphs and read off the phase relations of simple harmonic motion.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./two-mass-spring.html">弹簧双振子</a><span class="title-en">Two Masses Coupled by a Spring</span></div>
-                            <div class="project-desc">弹簧连接的双振子 v-t 图像演示</div><div class="desc-en">v–t graphs for two oscillators coupled by a spring.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./sand-pendulum.html">沙摆描绘振动图像</a><span class="title-en">Sand Pendulum Tracing the Oscillation Graph</span></div>
-                            <div class="project-desc">沙摆运动，描出简谐振动图像</div><div class="desc-en">A sand pendulum traces out the graph of simple harmonic motion.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./wave-superposition.html">波的叠加演示</a><span class="title-en">Superposition of Waves</span></div>
-                            <div class="project-desc">观察两列波叠加时的干涉加强与减弱</div><div class="desc-en">Watch constructive and destructive interference as two waves superpose.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./conveyor-belt.html">传送带模型</a><span class="title-en">Conveyor Belt Model</span></div>
-                            <div class="project-desc">调带速、初速、摩擦因数、带长与倾角，物块可选摆在带的最下方或最上方，看分段匀变速与 v-t 图；离开带端后按抛体运动落向地面，给出落地时间与水平位移</div><div class="desc-en">Set belt speed, initial speed, friction coefficient, belt length and inclination; place the block at the lower or the upper end; follow the piecewise acceleration and the v–t graph. Leaving the belt end, it falls as a projectile — the landing time and horizontal displacement are given.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./vertical-spring-oscillator.html">竖直弹簧振子</a><span class="title-en">Vertical Spring Oscillator</span></div>
-                            <div class="project-desc">调质量、劲度系数与轴向恒力 F/mg，振球先静止在平衡位置，可选①给初速度或②拖球设定释放点后启动；标出平衡位置与最高/最低点，给出形变量 x、位移 y、振幅、周期，以及势能–位移图上的动能与势能分配</div><div class="desc-en">Set the mass, the spring constant and an axial constant force F/mg; the bob first rests at the equilibrium position, then either ① an initial velocity is given or ② the bob is dragged to set the release point. Equilibrium, highest and lowest positions are marked, together with deformation x, displacement y, amplitude and period, and the split of kinetic and potential energy on the energy–displacement graph.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./clothesline-equilibrium.html">晾衣绳模型</a><span class="title-en">Clothesline Equilibrium</span></div>
-                            <div class="project-desc">输入墙距、绳长、衣物质量与额外恒力的大小和方向，拖动两侧悬点；给出绳的位形与张力，并在结点处画出 T、mg、F 及合力的共点力系</div><div class="desc-en">Enter the wall distance, rope length, the mass of the laundry and the magnitude and direction of an extra force, then drag the two suspension points. The rope shape and tension are given, and T, mg, F with their resultant are drawn as a concurrent force system at the knot.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./boat-crossing.html">小船过河</a><span class="title-en">Boat Crossing a River</span></div>
-                            <div class="project-desc">调河宽、水速与船速，在速度图中拖动 v合 端点改变船头方向；俯视图给出航迹与下游漂移，速度图给出速度圆与最短时间/最短位移方向，对比船速大于、等于、小于水速三种情形</div><div class="desc-en">Set river width, current speed and boat speed, and drag the tip of the resultant velocity to change the heading. The top view gives the path and the downstream drift; the velocity diagram gives the velocity circle together with the shortest-time and shortest-displacement directions. Compare boat speed greater than, equal to, and less than the current.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./force-decomposition.html">力的分解</a><span class="title-en">Decomposition of a Force</span></div>
-                            <div class="project-desc">拖动设定合力的大小与方向，选择已知条件，用矢量圆作图法分步推出分力——交点个数就是解的个数</div><div class="desc-en">Drag to set the magnitude and direction of the resultant force, choose the given conditions, and derive the components step by step with the vector-circle construction — the number of intersection points is the number of solutions.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./circular-track.html">光滑圆轨道上的小球</a><span class="title-en">Ball on a Smooth Circular Track</span></div>
-                            <div class="project-desc">指定轨道半径、初速与上下端位置，可选单侧或双侧约束、重力场或等效力场；给出运动轨迹与 v-θ 图，对最大速率点、最小速率点与脱离点作逐步的详细计算，脱离后沿切线做抛体运动</div><div class="desc-en">Specify the radius, the initial speed and the lower and upper ends of the track; choose a single-sided or double-sided constraint and either a gravity field or an equivalent field. The trajectory and the v–θ graph are drawn, with step-by-step calculations for the maximum-speed point, the minimum-speed point and the detachment point; after detaching the ball follows projectile motion along the tangent.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./aileron-rudder-turn.html">飞机如何安全转弯</a><span class="title-en">How an Airplane Turns Safely</span></div>
-                            <div class="project-desc">调节坡度角与速度，看副翼滚转、方向舵偏航与升力水平分量的配合</div><div class="desc-en">Adjust the bank angle and speed; see how aileron roll, rudder yaw and the horizontal component of lift work together.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./locomotive-start.html">机车启动</a><span class="title-en">Locomotive Start-Up</span></div>
-                            <div class="project-desc">对比恒定功率与恒定加速度两种启动模式的速度—时间图象</div><div class="desc-en">Compare the velocity–time graphs of constant-power and constant-acceleration start-up.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./raindrop-fall.html">雨滴竖直下落</a><span class="title-en">A Falling Raindrop with Air Resistance</span></div>
-                            <div class="project-desc">空气阻力不可忽略时，看雨滴速度如何趋向收尾速度</div><div class="desc-en">With air resistance included, watch the raindrop's velocity approach its terminal value.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./man-boat-model.html">人船模型</a><span class="title-en">Man–Boat Model</span></div>
-                            <div class="project-desc">人在船上走动，系统质心不动，人与船反向移动</div><div class="desc-en">As the man walks on the boat, the centre of mass stays put while the two move in opposite directions.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./fluid-impact.html">流体的连续作用</a><span class="title-en">Continuous Action of a Fluid</span></div>
-                            <div class="project-desc">调节流量与流速，比较连续流体与颗粒流对挡板的冲击力</div><div class="desc-en">Adjust the flow rate and speed; compare the impact force of a continuous fluid and a stream of granules on a plate.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./force-analysis.html">受力分析通用流程</a><span class="title-en">A General Procedure for Force Analysis</span></div>
-                            <div class="project-desc">按场力、弹力、摩擦力三个层次逐步添力，走一遍完整的受力分析</div><div class="desc-en">Add forces layer by layer — field forces, normal forces, friction — and walk through a complete force analysis.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./self-locking.html">自锁现象</a><span class="title-en">Self-Locking</span></div>
-                            <div class="project-desc">调节倾角与摩擦因数，看全反力何时落入摩擦角内、物体自锁</div><div class="desc-en">Adjust the incline angle and friction coefficient; see when the total reaction falls inside the friction angle and the object locks.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./damped-oscillation.html">阻尼振动</a><span class="title-en">Damped Oscillation</span></div>
-                            <div class="project-desc">调节阻尼大小，看位移—时间图象的包络如何衰减</div><div class="desc-en">Adjust the damping and watch the envelope of the displacement–time graph decay.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./binary-star-system.html">双星系统</a><span class="title-en">Binary Star System</span></div>
-                            <div class="project-desc">调节两星质量比，看双星绕共同质心的圆周运动</div><div class="desc-en">Adjust the mass ratio and watch the two stars circle their common centre of mass.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./geostationary-satellite.html">静止卫星</a><span class="title-en">Geostationary Satellite</span></div>
-                            <div class="project-desc">从太空俯瞰，看静止卫星如何与地面保持相对静止</div><div class="desc-en">Viewed from space, a geostationary satellite keeps pace with the ground directly below.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./orbit-plane-intersection.html?v=horizon-1">赤道面、轨道面与交点线</a><span class="title-en">Equatorial Plane, Orbital Plane &amp; Line of Nodes</span></div>
-                            <div class="project-desc">三维视角观察观测站正上方射线、赤道面、倾斜卫星轨道面与两平面交线（交点线），调节倾角与地球自转，看射线何时沿交点线</div><div class="desc-en">View in 3D the station's zenith ray, the equatorial plane, an inclined satellite orbital plane and their line of intersection (line of nodes); adjust inclination and Earth's rotation to see when the ray aligns with the line of nodes.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./lagrange-points.html">拉格朗日点</a><span class="title-en">Lagrange Points</span></div>
-                            <div class="project-desc">在转动参考系里观察五个拉格朗日点的位置与稳定性</div><div class="desc-en">View the five Lagrange points and their stability in a rotating frame.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cat-section" id="cat-EM">
-                <div class="cat-head">
-                    <span class="cat-title">电磁学模拟<span class="en-sub">Electromagnetism Simulations</span></span>
-                    <span class="cat-num">共 9 项 · 9 items</span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./electric-field-superposition.html">电场强度的叠加</a><span class="title-en">Superposition of Electric Field</span></div>
-                            <div class="project-desc">两个场源电荷对称置于 x 轴两侧，任取场点 P，按平行四边形定则分步合成 E₁、E₂；可拉网点出矢量场、画电场线、画等势面</div><div class="desc-en">Two source charges sit symmetrically on either side of the x-axis. Pick any field point P and combine E₁ and E₂ step by step by the parallelogram rule; plot the vector field, draw field lines and equipotential surfaces.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./charged-particle-bfield.html">带电粒子在有界磁场中的圆周运动</a><span class="title-en">Charged Particle in a Bounded Magnetic Field</span></div>
-                            <div class="project-desc">调节磁场与粒子参数，观察圆周运动的半径、周期与出射方向</div><div class="desc-en">Adjust the magnetic field and the particle parameters; observe the radius, the period and the exit direction of the circular motion.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./potential-to-field.html">由三点电势求匀强电场</a><span class="title-en">Finding a Uniform Field from Three Potentials</span></div>
-                            <div class="project-desc">在匀强场区任取三点，按电势差与距离求两个分场，再作垂线交点定出总场矢量，最后用圆内接四边形算出场强大小</div><div class="desc-en">Take any three points in a uniform field region, obtain two component fields from the potential differences and distances, locate the total field vector at the intersection of perpendiculars, and finally read off the field strength from a cyclic quadrilateral.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./electrostatic-equilibrium.html">静电平衡的实现过程</a><span class="title-en">Reaching Electrostatic Equilibrium</span></div>
-                            <div class="project-desc">看导体放入电场后电荷重新分布、达到静电平衡的过程</div><div class="desc-en">Watch charges redistribute until a conductor placed in an electric field reaches electrostatic equilibrium.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./steady-electric-field.html">恒定电场的建立</a><span class="title-en">Establishing a Steady Electric Field</span></div>
-                            <div class="project-desc">看电路接通后电荷如何沿导线分布、建立恒定电场</div><div class="desc-en">See how charges distribute along the wire and set up a steady field once the circuit is closed.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./half-deflection.html">电流半偏法</a><span class="title-en">Half-Deflection Method</span></div>
-                            <div class="project-desc">半偏之后电流怎么分？动手操作半偏法测电表内阻</div><div class="desc-en">How does the current split after half-deflection? Measure a meter's internal resistance hands-on.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./cyclotron.html">回旋加速器</a><span class="title-en">Cyclotron</span></div>
-                            <div class="project-desc">调节磁场与交变电压，看粒子在 D 形盒中一圈圈加速</div><div class="desc-en">Adjust the magnetic field and alternating voltage; watch the particle gain energy turn by turn in the dees.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./mass-spectrometer.html">质谱仪</a><span class="title-en">Mass Spectrometer</span></div>
-                            <div class="project-desc">调节加速电压与磁场，看不同比荷的粒子在磁场中分开</div><div class="desc-en">Adjust the accelerating voltage and magnetic field; see particles of different charge-to-mass ratios separate.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./solenoid-magnetic-field.html">通电螺线管的磁场（3D 视角）</a><span class="title-en">Magnetic Field of a Solenoid (3D)</span></div>
-                            <div class="project-desc">拖动画面改变视角，调电流方向、线圈绕向与电流大小；磁感线由圆环电流的毕奥–萨伐尔场叠加后沿场方向积分得到，两端标出等效磁极</div><div class="desc-en">Drag to rotate the view; change the current direction, the winding handedness and the current. Field lines are traced through the superposed Biot–Savart field of circular loops, with the equivalent poles marked at both ends.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cat-section" id="cat-optics">
-                <div class="cat-head">
-                    <span class="cat-title">光学模拟<span class="en-sub">Optics Simulations</span></span>
-                    <span class="cat-num">共 5 项 · 5 items</span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./light-refraction.html">光的折射与全反射</a><span class="title-en">Refraction and Total Internal Reflection</span></div>
-                            <div class="project-desc">改变入射角，观察折射与全反射</div><div class="desc-en">Change the angle of incidence and watch refraction and total internal reflection.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./double-slit.html">杨氏双缝干涉</a><span class="title-en">Young's Double-Slit Interference</span></div>
-                            <div class="project-desc">立体视角调节缝间距、缝屏距离与光的频率，观察屏上条纹疏密与颜色</div><div class="desc-en">In a three-dimensional view, adjust the slit separation, the slit-to-screen distance and the light frequency, and look at the fringe spacing and colour on the screen.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./single-slit-diffraction.html">单缝与圆孔衍射</a><span class="title-en">Single-Slit and Circular-Aperture Diffraction</span></div>
-                            <div class="project-desc">立体视角观察单缝与圆孔衍射的图样变化</div><div class="desc-en">A three-dimensional view of how the diffraction patterns of a single slit and a circular aperture change.</div>
-                        </div>
-                    </div>
-                </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./thin-lens-imaging.html">薄透镜成像</a><span class="title-en">Thin-Lens Imaging</span></div>
-                            <div class="project-desc">拖动物体位置，光路图与立体视角同步变化</div><div class="desc-en">Drag the object; the ray diagram and the 3D view update together.</div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./grating-diffraction.html">光栅衍射</a><span class="title-en">Grating Diffraction</span></div>
-                            <div class="project-desc">调节缝宽、缝数与光的频率，看主极强、缺级与色散</div><div class="desc-en">Adjust slit width, slit count and frequency; see principal maxima, missing orders and dispersion.</div>
-                        </div>
-                    </div>
-            </div>
-
-            <div class="cat-section" id="cat-thermal">
-                <div class="cat-head">
-                    <span class="cat-title">热学模拟<span class="en-sub">Thermal Physics Simulations</span></span>
-                    <span class="cat-num">共 0 项 · 0 items</span>
-                </div>
-                <p class="cat-empty">暂无演示，持续更新中。<span class="en-block">No demos yet - more coming.</span></p>
-            </div>
-
-            <div class="cat-section" id="cat-modern">
-                <div class="cat-head">
-                    <span class="cat-title">近代物理模拟<span class="en-sub">Modern Physics Simulations</span></span>
-                    <span class="cat-num">共 1 项 · 1 item</span>
-                </div>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <div>
-                            <div class="project-title"><a href="./rutherford-scattering.html">卢瑟福 α 粒子散射</a><span class="title-en">Rutherford Scattering</span></div>
-                            <div class="project-desc">调节瞄准距离，看 α 粒子被原子核库仑力偏转的轨迹</div><div class="desc-en">Adjust the impact parameter and watch α particles deflected by the nucleus.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="card" id="english">
-            <h2>英语<span class="en-sub">English</span></h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <div>
-                        <div class="project-title"><a href="./sentence-builder.html">词块造句训练</a><span class="title-en">Chunk-Based Sentence Building</span></div>
-                        <div class="project-desc">初中英语词块组合造句训练</div><div class="desc-en">Sentence-building practice with junior-high English lexical chunks.</div>
-                    </div>
-                </div>
-            </div>
+        <section class="subject" id="subject-english">
+            <h2 class="subject-head">英语<span class="en-sub">English</span><span class="subject-count">1 item</span></h2>
+            <ul class="project-list">
+                <li class="project-item"><span class="project-name"><a href="./sentence-builder.html">词块造句训练</a><span class="title-en">Chunk-Based Sentence Building</span></span><span class="project-desc" title="初中英语词块组合造句训练  /  Sentence-building practice with junior-high English lexical chunks.">初中英语词块组合造句训练</span></li>
+            </ul>
         </section>
     </main>
 
